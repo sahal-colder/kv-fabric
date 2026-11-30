@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "integrations" / "vllm"))
 
 from bench_vllm_kv import (
-    directory, generate, kvfabric_config, model_path, read_events, server, wait_kvf_publication,
+    directory, generate, kvfabric_config, model_path, read_events, server, transfer_config, wait_kvf_publication,
 )
 from kvfabric_vllm.bridge import Bridge, Spec
 
@@ -79,10 +79,16 @@ def exercise_vllm(args, model, control, out, cases):
             config.update(cuda_batch=True, cuda_load_pipeline=True)
         if variant == "disk":
             config["disk_dir"] = str(out)
+        options = kvfabric_config(config)
+        env = None
         if variant == "timeout":
-            config["load_timeout_ms"] = 1
+            # A 1ms Worker RPC timeout also breaks the cold seed publication.
+            # Inject only the connector's per-load deadline after Worker open.
+            options = transfer_config("LoadTimeoutConnector", config, "load_timeout_connector")
+            env = {"PYTHONPATH": os.pathsep.join((str(ROOT / "tests/vllm"),
+                                                str(ROOT / "integrations/vllm")))}
         with server(model, out / f"{variant}.log", 1536, 256 << 20, 2,
-                    ["--no-enable-prefix-caching", *kvfabric_config(config)]) as url:
+                    ["--no-enable-prefix-caching", *options], env) as url:
             mode = next(event["io_mode"] for event in read_events(metrics) if event["event"] == "backend")
             check_io_mode(mode, variant == "disk", args.require_uring_fixed)
 

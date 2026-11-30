@@ -55,3 +55,5 @@ misses followed by regular or direct receives from CPU/disk sources into four
 CUDA chunks. It checks all GPU bytes, uses no RDMA device, and makes no physical
 RDMA or GPUDirect performance claim. All disk writes are confined to new private
 files in the requested results directory.
+
+The timeout roundtrip uses a test-only connector subclass to set a 1 ms load deadline after opening the Worker. Publication retains its normal RPC timeout so the seed cache is established before the intended receive failure.
