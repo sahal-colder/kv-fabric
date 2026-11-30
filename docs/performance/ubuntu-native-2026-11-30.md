@@ -182,3 +182,6 @@ int __wrap_nv_remote_poll(NvEngine *e, NvSequence *s) {
 ## 请求级指标与项目优势补测
 
 真实模型的TTFT/TTOT/QPS、P50/P95/P99、完整生成正确性及匹配基线见[请求级指标补测](ubuntu-native-2026-11-30-serving-metrics.md)。该页保留适用边界、保存跳过和未获收益的对照；原主报告数据不被覆盖。
+
+
+后续代码审查、GPU APC混合命中修复与双缓冲加载实测见[性能优化审查](ubuntu-native-2026-11-30-performance-audit.md)。该报告区分旧基线与优化版本，保留正确性失败重现和与native offload的请求级对照。

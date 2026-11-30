@@ -1,0 +1,7 @@
+mode,round,completed,wall_s,qps,output_tokens_s,load_failures,save_failures,save_skipped,token_sources,request_wall_sum_s,client_gap_ms,kvfabric_event_metrics_available
+fixed_serial_apc,1,15,61.167375791,0.24522876461551682,3.923660233848269,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 81360, 'external_kv_transfer': 41520}",61.093872274,73.50351699999891,True
+pipeline_apc,1,15,60.811635547,0.24666332133768748,3.9466131414029997,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 81360, 'external_kv_transfer': 41520}",60.739739727,71.89582000000172,True
+native_cpu_offload,1,15,60.641380803,0.24735584515677672,3.9576935225084275,,,,"{'local_compute': 122880, 'local_cache_hit': 81360, 'external_kv_transfer': 41520}",60.57468441,66.69639299999375,False
+native_cpu_offload,2,15,63.655618854,0.23564298439080258,3.7702877502528414,,,,"{'local_compute': 131072, 'local_cache_hit': 78704, 'external_kv_transfer': 35984}",63.290774918000004,364.84393599999265,False
+pipeline_apc,2,15,61.619625401,0.24342893846538333,3.8948630154461332,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 78704, 'external_kv_transfer': 44176}",60.820344073,799.2813279999993,True
+fixed_serial_apc,2,15,61.068821501,0.2456245205215623,3.929992328344997,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 78704, 'external_kv_transfer': 44176}",60.990433851,78.38765000000336,True
