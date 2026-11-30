@@ -9,8 +9,9 @@ KV-Fabric 是一套 C11 分布式 KV Cache。目录服务维护 KV 前缀、副�
 | [src/control](src/control/) | Wire V3、全局目录、心跳、租约与 C SDK |
 | [src/worker](src/worker/) | 设备传输、Segment 池、连接池、前缀索引和分层存储 |
 | [src/nanovllm](src/nanovllm/) | Nano-VLLM 推理调度、本地和跨 Worker 前缀复用 |
+| [integrations/vllm](integrations/vllm/) | vLLM V1 Connector 与共享 KV 缓存接入 |
 | [include](include/) | `kvfabric` 与 `miniinfer` 的 C API |
-| [tests](tests/) | 控制面、Worker 和通用 KVStore 回归 |
+| [tests](tests/) | 控制面、Worker、推理与 Connector 回归 |
 
 常驻 `kvf-cache-service` 可为多个 vLLM Worker 共享 SSD KV 页，支持 SPDK 和 io_uring。服务持续运行时，后续启动的同模型 Worker 可以复用已有前缀。
 
@@ -74,7 +75,6 @@ build-release/bin/nanovllm MODEL -z TOKENIZER -i 'The quick brown fox jumps' -n 
 - [常驻 SSD 缓存服务](docs/SHARED-KV-SERVICE.md)
 - [vLLM V1 Connector](integrations/vllm/README.md)
 - [MiniInfer 存储库与推理 CLI](docs/miniinfer.md)
-- [通用 KVStore 的 Make 构建与测试](docs/kvstore.md)
 - [源码阅读指南](docs/READING-GUIDE.md)
 
 TCP 推理服务静态链接 `third_party/NtyCo` 的协程调度器。第三方来源与版权见 [NtyCo](third_party/NtyCo/README.md) 和 [推理组件的第三方声明](third_party/nanovllm/README.md)。

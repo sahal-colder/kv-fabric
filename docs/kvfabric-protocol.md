@@ -74,4 +74,10 @@ response. `KVF_FETCH`, `KVF_FETCH_STREAM` and `KVF_BLOCK_META` are data-port
 operations. The control plane returns a protocol error for them.
 
 Build and run the golden wire, SHA-256, CRC32C, directory concurrency, eviction
-and fencing tests with `make KVFABRIC=1 test_kvfabric`.
+and fencing tests with the unified CMake build:
+
+```sh
+cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build-release -j
+ctest --test-dir build-release -R '^kvf_(protocol|directory)$' --output-on-failure
+```

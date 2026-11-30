@@ -32,11 +32,6 @@ jobs:
         run: |
           cmake --build build-ci -j2
           ctest --test-dir build-ci --output-on-failure
-      - name: Legacy and Connector method regression
+      - name: Connector method regression
         if: matrix.sanitize == 'OFF'
-        env:
-          KVS_TEST_BUILD_DIR: build-legacy-ci
-        run: |
-          make -j2 BUILD_DIR=build-legacy-ci
-          make BUILD_DIR=build-legacy-ci test_unit test_allocator
-          python3 -m pytest -q tests/kvstore/test_audit_security.py tests/vllm/test_audit.py
+        run: python3 -m pytest -q tests/vllm/test_audit.py

@@ -55,11 +55,12 @@ C Inference：独立记录冷/热缓存、SSD 回源、TTFT，不能与 A/B 混�
 
 ## 网络与存储边界（架构纠正）
 
-网络 `src/network/reactor.c`（epoll）、`proactor.c`（网络 io_uring）、`ntyco.c` 保持独立，
-`src/main.c:start_network()` 的配置选择、协议/TCP/复制/RDMA 不改动。
+推理网络入口位于 `src/nanovllm/nano_tcp.c`，由 `src/network/tcp_reactor.c`（epoll）、
+`src/nanovllm/nano_tcp_proactor.c`（网络 io_uring）及 `nano_tcp_ntyco.c` 提供三种后端。
 本文 Reactor 只指 SPDK 后端内部执行线程；存储 io_uring 位于 `src/worker/uring_io.c`，
 不复用网络 Proactor。迁移 worker 只协调 Block 与 CUDA/SSD 依赖，不能操作 SPDK channel。
-最终回归分别运行三种网络构建/测试以及 SSD 两后端；不能以 SPDK 测试替代网络回归。
+推理网络通过 `ctest --test-dir build-release -R nano_tcp_inference --output-on-failure` 回归；
+SSD 两后端单独验证，不能以 SPDK 测试替代网络回归。
 
 ## 同盘对照与记录兼容补充
 

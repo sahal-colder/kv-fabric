@@ -4,8 +4,6 @@
 *.so
 *.dll
 *.exe
-/kvstore
-/testcase
 /build/
 /build-*/
 /third_party/NtyCo/objs/
@@ -18,8 +16,6 @@
 
 # Runtime data
 *.log
-/kvs_aof.txt
-*.aof
 *.snapshot
 /data/*
 !/data/.gitkeep
