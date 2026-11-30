@@ -8,9 +8,9 @@
 
 原生 Ubuntu 22.04.5 LTS，Linux `6.8.0-149-generic` x86_64，`systemd-detect-virt=none`；i7-13700H，14 核 / 20 线程；RAM 16,090,580 KiB，约 15.35 GiB。RTX 4060 Laptop GPU，8188 MiB，CC 8.9；Driver 615.71.09，NVCC 13.4.92。GCC 11.4.0，CMake 3.22.1，Python 3.12.15，OpenBLAS 0.3.20（pthread；性能子进程 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`）。
 
-存储只有主机系统 NVMe：`UMIS RPEYJ1T24MKN2QWY`，953.9 GiB；测试私有文件位于该盘 Ubuntu ext4 分区，未分配专用裸盘/空闲 LBA 范围。保持内核驱动、系统盘和业务数据；没有解绑设备、格式化或执行裸设备读写。临时 benchmark 文件用独占新建的普通文件，结果保存后删除。
+主矩阵文件后端所在的系统 NVMe：`UMIS RPEYJ1T24MKN2QWY`，953.9 GiB；测试私有文件位于该盘 Ubuntu ext4 分区，主矩阵未使用裸盘区域。后续 PCIe 复查发现另有 VFIO 专用 Samsung 盘，真实只读对照见本报告末尾补测链接。该文件主矩阵保持系统盘原驱动和业务数据，没有对系统盘执行解绑、格式化或裸设备读写。临时 benchmark 文件用独占新建的普通文件，结果保存后删除。
 
-io_uring SDK 为 liburing 2.9（满足 >=2.3），实际 `direct-uring-fixed`；SPDK 日志为 v27.01-pre、git short SHA `4828014`，DPDK 25.11.0，使用已安装 `/opt/spdk` SDK。不能把 pkg-config 的单个 ABI 模块版本（如 spdk_bdev 20.1）写成 SPDK 发布版本。SPDK 本轮功能测试覆盖 Malloc bdev，性能使用 **AIO file bdev**，均 no-huge/no-pci；没有测 SPDK 直连 NVMe。
+io_uring SDK 为 liburing 2.9（满足 >=2.3），实际 `direct-uring-fixed`；SPDK 日志为 v27.01-pre、git short SHA `4828014`，DPDK 25.11.0，使用已安装 `/opt/spdk` SDK。不能把 pkg-config 的单个 ABI 模块版本（如 spdk_bdev 20.1）写成 SPDK 发布版本。SPDK 本轮功能测试覆盖 Malloc bdev，性能使用 **AIO file bdev**，均 no-huge/no-pci；本主矩阵未测 SPDK 直连 NVMe；追加只读实测见补测报告。
 
 RDMA SDK 可编译链接 rsockets。初始主机无 RDMA 设备；经主机 root 授权加载原生 `rdma_rxe`，创建本任务 veth 与 `kvf_audit_rxe`，IPv4 `198.19.77.1`，设备 ACTIVE / LINK_UP、Ethernet，veth MTU1500、RXE active_mtu1024。这是同机 Linux Soft-RoCE，数据端点为该地址、目录控制面仍为 TCP loopback；不是软件 iWARP、物理 HCA 或双机网络。测试结束已删除 RXE/veth、任务状态文件并卸载本次加载的 RXE 模块，原物理网卡和默认路由未修改。
 
@@ -84,7 +84,7 @@ KV 就绪有效吞吐按每样本 `276480 bytes / kv_ready_ns` 计算，含目�
 | uring | 1200 | 0.805 | 1.107 |
 | spdk | 1200 | 0.719 | 0.989 |
 
-本次 SPDK AIO 服务吞吐略高，服务 CPU 开销也更高。此结果包含不同引擎的 polling/threading/CRC/协议开销，不能作为 SPDK 直连 NVMe 优于 io_uring 的证据。专用裸盘对照因未分配专用测试盘/区域而未测；不存在同盘原始 LBA 的匹配测试。
+本次 SPDK AIO 服务吞吐略高，服务 CPU 开销也更高。此结果包含不同引擎的 polling/threading/CRC/协议开销，不能作为 SPDK 直连 NVMe 优于 io_uring 的证据。后续补测已在单独的专用 Samsung 盘同一区域完成 SPDK PCIe/io_uring 只读匹配测试，结果不与本文件服务基线混合。
 
 ## CUDA 传输（与完整推理解耦）
 
@@ -177,4 +177,4 @@ int __wrap_nv_remote_poll(NvEngine *e, NvSequence *s) {
 - [cuda-transfer-samples CSV](ubuntu-native-2026-11-30-cuda-transfer-samples.csv)
 - [rxe-samples CSV](ubuntu-native-2026-11-30-rxe-samples.csv)
 
-未验证：专用 NVMe 原始区域的 SPDK PCIe vs io_uring 匹配对照、双机物理 RoCE/IB、GPUDirect RDMA、vLLM/Qwen 的真实长上下文跨 Worker 生成和多 GPU。前两项分别受限于无明确分配的专用盘/区域、无物理 RDMA HCA/第二台主机；本轮完成可用文件后端和原生 RXE 软件路径，不外推硬件性能。
+专用 NVMe 的匹配只读对照已在 [硬件补测](ubuntu-native-2026-11-30-hardware-followup.md) 完成，并补充了单机 RXE 与单 GPU CUDA IPC 分进程实测。双机物理 RoCE/IB、GPUDirect RDMA、vLLM/Qwen 长上下文跨 Worker 生成和多 GPU 仍未验证；本机无物理 HCA、只枚举到1张GPU且GDR标志为0。
