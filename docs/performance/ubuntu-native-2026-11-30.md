@@ -58,7 +58,7 @@ KV 就绪有效吞吐按每样本 `276480 bytes / kv_ready_ns` 计算，含目�
 | cpu | 176.600 | 217.514 |
 | cuda | 168.711 | 206.558 |
 
-样本还保留 network receive、CRC、CPU staging、H2D/sync、KV commit、CPU 时间与独立的 page transfer trace（后者保留在本机）。这些阶段可能重叠，不能将阶段分位数相加当作总时间。未运行 vLLM/Qwen 服务、长上下文多机生成或真实生产多租户 workload，因此不能由此推出这些场景的 TTFT。
+样本还保留 network receive、CRC、CPU staging、H2D/sync、KV commit、CPU 时间与独立的 page transfer trace（后者保留在本机）。这些阶段可能重叠，不能将阶段分位数相加当作总时间。上述小模型主矩阵未运行 vLLM/Qwen 服务，不能用该表推导大模型 TTFT；后续已在[请求级补测](ubuntu-native-2026-11-30-serving-metrics.md)完成单机 Qwen2.5-3B 长上下文生成与跨 Worker 重启复用。长上下文多机生成及真实生产多租户 workload 仍未测试。
 
 ## 可重复文件后端基线（不是裸 NVMe 对比）
 
@@ -177,4 +177,8 @@ int __wrap_nv_remote_poll(NvEngine *e, NvSequence *s) {
 - [cuda-transfer-samples CSV](ubuntu-native-2026-11-30-cuda-transfer-samples.csv)
 - [rxe-samples CSV](ubuntu-native-2026-11-30-rxe-samples.csv)
 
-专用 NVMe 的匹配只读对照已在 [硬件补测](ubuntu-native-2026-11-30-hardware-followup.md) 完成，并补充了单机 RXE 与单 GPU CUDA IPC 分进程实测。双机物理 RoCE/IB、GPUDirect RDMA、vLLM/Qwen 长上下文跨 Worker 生成和多 GPU 仍未验证；本机无物理 HCA、只枚举到1张GPU且GDR标志为0。
+专用 NVMe 的匹配只读对照已在 [硬件补测](ubuntu-native-2026-11-30-hardware-followup.md) 完成，并补充了单机 RXE 与单 GPU CUDA IPC 分进程实测。单机 vLLM/Qwen 长上下文跨 Worker 生成现已在[请求级补测](ubuntu-native-2026-11-30-serving-metrics.md)验证。双机物理 RoCE/IB、GPUDirect RDMA 和多 GPU 仍未验证；本机无物理 HCA、只枚举到1张GPU且GDR标志为0。
+
+## 请求级指标与项目优势补测
+
+真实模型的TTFT/TTOT/QPS、P50/P95/P99、完整生成正确性及匹配基线见[请求级指标补测](ubuntu-native-2026-11-30-serving-metrics.md)。该页保留适用边界、保存跳过和未获收益的对照；原主报告数据不被覆盖。

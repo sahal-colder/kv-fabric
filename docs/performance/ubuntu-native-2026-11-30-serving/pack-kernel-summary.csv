@@ -1,0 +1,3 @@
+direction,samples,payload_bytes,host_device_payload_copies_in_timed_range,kernel_ms_p50,kernel_ms_p95,kernel_ms_p99,logical_GiB_s_at_p50
+scatter,30,75497472,0,0.7616,0.772096,0.772096,92.3220850840336
+gather,30,75497472,0,0.751616,0.759808,0.760832,93.54843430688011
