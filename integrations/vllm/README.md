@@ -122,3 +122,40 @@ python3 scripts/profile_vllm_kv.py recompute build-vllm /path/to/model /tmp/kvf-
 python3 scripts/profile_vllm_kv.py optimized build-vllm /path/to/model /tmp/kvf-batched --requests 4 \
   --reference /tmp/kvf-recompute/requests.json
 ```
+
+### Overlap cache reads with CUDA uploads
+
+With CUDA page packing enabled, set
+`kv_connector_extra_config.cuda_load_pipeline` to `true` to use two bounded read
+slots for CPU, local disk, or shared-service loads. While one slot uploads and
+scatters KV, the host fills the other. A slot is reused only after its CUDA event
+completes; success, timeout, and failure paths drain outstanding GPU writes before
+the scheduler receives a result. RDMA's existing `rdma_pipeline` continues to use
+direct receives and its configured `read_chunk_pages`.
+
+The option defaults to `false` because a second slot consumes additional pinned
+host and device memory. For 36 BF16 layers, 16 tokens/page, 2 KV heads, head size
+128, and a 2048-token scheduler budget, the extra slot costs about 72 MiB on each
+side plus block indices. Keep these buffers outside the model's GPU KV budget
+when sizing the service. `load_total` includes the final GPU drain; pipelined
+`load_chunk.receive_ms` measures host fetch only and is not a GPU-ready latency.
+
+The local disk `io_depth` controls the number of parallel owned-page readers,
+with one additional file slot reserved for background publication. Benchmark this
+setting on the actual storage device; increasing it also increases CPU/thread
+cost. CPU-only and disk-only cache arms can disable vLLM prefix caching to isolate
+external loads. For a combined GPU/host cache deployment, enable prefix caching
+and report GPU-hit and external-hit tokens separately so transferred bytes are
+comparable to native offload.
+
+`save_prefix_tokens` applies to both CUDA packing and the original per-layer copy
+path, including saves that begin partway through a prefix.
+
+
+The scheduler position returned by vLLM's GPU prefix lookup is retained until
+external block allocation completes. In vLLM 0.31.0 the request object's
+`num_computed_tokens` is still zero at that hook; using it would omit external
+blocks after a GPU hit and silently change generated tokens. The regression
+suite covers this mixed GPU/external-cache admission separately from CPU-only
+reuse. See the [native Ubuntu audit](../../docs/performance/ubuntu-native-2026-11-30-performance-audit.md)
+for correctness results and the measured scope of the pipeline optimization.

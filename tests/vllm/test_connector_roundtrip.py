@@ -75,6 +75,8 @@ def exercise_vllm(args, model, control, out, cases):
         metrics = out / f"{variant}.jsonl"
         config = {"library": str(args.library), "control": control, "tenant": variant,
                   "cache_pages": 160, "verify_gpu": True, "metrics_file": str(metrics)}
+        if args.cuda_load_pipeline:
+            config.update(cuda_batch=True, cuda_load_pipeline=True)
         if variant == "disk":
             config["disk_dir"] = str(out)
         if variant == "timeout":
@@ -122,6 +124,8 @@ def main():
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True, help="new output directory on Linux ext4")
     parser.add_argument("--bridge-only", action="store_true")
+    parser.add_argument("--cuda-load-pipeline", action="store_true",
+                        help="exercise double-buffered CUDA loads, including timeout fallback")
     parser.add_argument("--require-uring-fixed", action="store_true",
                         help="require direct-uring-fixed for disk round trips")
     parser.add_argument("--variants", nargs="+", choices=("cpu", "disk", "timeout"),
