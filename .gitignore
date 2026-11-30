@@ -1,0 +1,39 @@
+# Build outputs
+*.o
+*.a
+*.so
+*.dll
+*.exe
+/kvstore
+/testcase
+/build/
+/build-*/
+/third_party/NtyCo/objs/
+
+# Test and coverage outputs
+*.gcda
+*.gcno
+*.gcov
+/coverage/
+
+# Runtime data
+*.log
+/kvs_aof.txt
+*.aof
+*.snapshot
+/data/*
+!/data/.gitkeep
+
+# Editor and operating-system files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+__pycache__/
+*.pyc
+/.kvfabric-local/
+/models/
+/.env
+/.env.*
+/dist/

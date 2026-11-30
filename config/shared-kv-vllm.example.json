@@ -1,0 +1,19 @@
+{
+  "kv_connector": "KVFabricConnector",
+  "kv_connector_module_path": "kvfabric_vllm.connector",
+  "kv_role": "kv_both",
+  "kv_load_failure_policy": "recompute",
+  "kv_connector_extra_config": {
+    "library": "/absolute/KV-Fabric/build-restart/src/integration/libkvf_vllm.so",
+    "checkpoint_id": "REPLACE_WITH_IMMUTABLE_CHECKPOINT_SHA256",
+    "tenant": "shared-model-group",
+    "shared_store": {
+      "endpoint": "127.0.0.1:9100",
+      "timeout_ms": 1000
+    },
+    "lookup_timeout_ms": 300,
+    "load_timeout_ms": 5000,
+    "cuda_batch": true,
+    "metrics_file": "/absolute/per-worker-events.jsonl"
+  }
+}
