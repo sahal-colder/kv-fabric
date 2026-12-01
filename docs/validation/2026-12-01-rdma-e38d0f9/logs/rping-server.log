@@ -1,0 +1,180 @@
+created cm_id 0x557e1d5bfe80
+rdma_bind_addr successful
+rdma_listen
+cma_event type RDMA_CM_EVENT_CONNECT_REQUEST cma_id 0x7f0bf0000ce0 (child)
+child cma 0x7f0bf0000ce0
+created pd 0x557e1d5b5b20
+created channel 0x557e1d5b5b60
+created cq 0x557e1d5c1740
+created qp 0x557e1d5c18a0
+rping_setup_buffers called on cb 0x557e1d5b4830
+allocated & registered buffers...
+accepting client connection request
+cq_thread started.
+cma_event type RDMA_CM_EVENT_ESTABLISHED cma_id 0x7f0bf0000ce0 (child)
+ESTABLISHED
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write compleserver DISCONNECT EVENT...
+wait for RDMA_READ_ADV state 10
+tion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+recv completion
+Received rkey 3873 addr 61a880c25620 len 32768 from peer
+server received sink adv
+server posted rdma read req 
+rdma read completion
+server received read complete
+server posted go ahead
+send completion
+recv completion
+Received rkey 3711 addr 61a880c1d5d0 len 32768 from peer
+server received sink adv
+rdma write from lkey 3b09 laddr 557e1d5c1af0 len 32768
+rdma write completion
+server rdma write complete 
+server posted go ahead
+send completion
+cma_event type RDMA_CM_EVENT_DISCONNECTED cma_id 0x7f0bf0000ce0 (child)
+rping_free_buffers called on cb 0x557e1d5b4830
+destroy cm_id 0x557e1d5bfe80

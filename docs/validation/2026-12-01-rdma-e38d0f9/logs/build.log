@@ -1,0 +1,167 @@
+[  1%] Building C object src/control/CMakeFiles/kvfabric.dir/wire.c.o
+[  2%] Building C object src/nanovllm/CMakeFiles/nano_tcp_ntyco.dir/__/__/third_party/NtyCo/core/nty_coroutine.c.o
+[  3%] Building C object src/control/CMakeFiles/kvfabric.dir/identity.c.o
+[  4%] Building C object src/worker/CMakeFiles/kvf_spdk_pinned_probe.dir/__/__/tools/kvf_spdk_pinned_probe.c.o
+[  4%] Building C object src/control/CMakeFiles/kvfabric.dir/net.c.o
+[  4%] Building C object src/nanovllm/CMakeFiles/nano_tcp_ntyco.dir/__/__/third_party/NtyCo/core/nty_schedule.c.o
+[  4%] Linking C executable ../../bin/kvf_spdk_pinned_probe
+[  5%] Building C object src/control/CMakeFiles/kvfabric.dir/socket.c.o
+[  6%] Building C object src/control/CMakeFiles/kvfabric.dir/directory.c.o
+[  7%] Building C object src/control/CMakeFiles/kvfabric.dir/control.c.o
+[  7%] Built target kvf_spdk_pinned_probe
+[  8%] Building C object src/control/CMakeFiles/kvfabric.dir/client.c.o
+[  9%] Building C object src/control/CMakeFiles/kvfabric.dir/__/integration/cache_client.c.o
+[  9%] Building C object src/nanovllm/CMakeFiles/nano_tcp_ntyco.dir/__/__/third_party/NtyCo/core/nty_epoll.c.o
+[ 10%] Linking C static library libnano_tcp_ntyco.a
+[ 10%] Built target nano_tcp_ntyco
+[ 11%] Building C object src/control/CMakeFiles/kvfabric.dir/__/__/third_party/infer-io/src/base/crc32c.c.o
+[ 12%] Building C object src/nanovllm/CMakeFiles/nano_tcp_network.dir/__/network/tcp_reactor.c.o
+[ 13%] Linking C static library libnano_tcp_network.a
+[ 13%] Built target nano_tcp_network
+[ 14%] Linking C static library libkvfabric.a
+[ 14%] Built target kvfabric
+[ 15%] Building C object src/worker/CMakeFiles/test_cache_service.dir/__/__/tests/worker/test_cache_service.c.o
+[ 15%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/common.c.o
+[ 16%] Building C object src/control/CMakeFiles/test_kvf_directory.dir/__/__/tests/control/test_directory.c.o
+[ 16%] Building C object src/control/CMakeFiles/test_kvf_protocol.dir/__/__/tests/control/test_protocol.c.o
+[ 17%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/allocator.c.o
+[ 17%] Linking C executable ../../bin/test_kvf_protocol
+[ 17%] Built target test_kvf_protocol
+[ 18%] Linking C executable ../../bin/test_cache_service
+[ 19%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/cache.c.o
+[ 20%] Building C object src/control/CMakeFiles/test_kvf_directory.dir/directory.c.o
+[ 20%] Built target test_cache_service
+[ 21%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/device_transfer.c.o
+[ 22%] Building C object src/integration/CMakeFiles/kvf_vllm.dir/vllm_bridge.c.o
+[ 23%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/model_mapping.c.o
+[ 24%] Building C object src/integration/CMakeFiles/kvf_vllm.dir/cache_client.c.o
+[ 25%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/segment_pool.c.o
+[ 26%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/engine.c.o
+[ 26%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/graph_allocator.c.o
+[ 26%] Building CUDA object src/integration/CMakeFiles/kvf_vllm.dir/vllm_kv_cuda.cu.o
+[ 27%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/storage_backend.c.o
+[ 28%] Linking C executable ../../bin/test_kvf_directory
+[ 29%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/model.c.o
+[ 29%] Built target test_kvf_directory
+[ 30%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/sampler.c.o
+[ 30%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/tokenizer.c.o
+[ 31%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/nano_remote_kv.c.o
+[ 32%] Building CUDA object src/nanovllm/CMakeFiles/miniinfer_nano.dir/nano_cuda.cu.o
+[ 33%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/tiered_storage.c.o
+[ 34%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/file_io.c.o
+[ 35%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/direct_io.c.o
+[ 35%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/kv_cache.c.o
+[ 36%] Linking CUDA shared library libkvf_vllm.so
+[ 37%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/paged_kv.c.o
+[ 37%] Built target kvf_vllm
+[ 38%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/uring_io.c.o
+[ 39%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/spdk_bridge.c.o
+[ 39%] Building CUDA object src/integration/CMakeFiles/kvf_cuda_bench.dir/__/__/tools/kvf_cuda_bench.cu.o
+[ 39%] Building CUDA object src/worker/CMakeFiles/miniinfer_storage.dir/device_cuda.cu.o
+[ 40%] Linking CUDA static library libminiinfer_storage.a
+[ 40%] Built target miniinfer_storage
+[ 41%] Building C object src/worker/CMakeFiles/kvf_spdk_verify.dir/__/__/tools/kvf_spdk_verify.c.o
+[ 41%] Building C object src/worker/CMakeFiles/kvf-cache-service.dir/cache_service.c.o
+[ 42%] Linking CUDA executable ../../bin/kvf_spdk_verify
+[ 42%] Built target kvf_spdk_verify
+[ 43%] Linking CUDA executable ../../bin/kvf-cache-service
+[ 44%] Building C object src/worker/CMakeFiles/kvf_migration_bench.dir/__/__/tools/kvf_migration_bench.c.o
+[ 45%] Linking CUDA executable ../../bin/kvf_migration_bench
+[ 45%] Built target kvf-cache-service
+[ 46%] Building C object src/worker/CMakeFiles/kvf_async_bench.dir/__/__/tools/kvf_async_bench.c.o
+[ 46%] Built target kvf_migration_bench
+[ 47%] Building C object src/worker/CMakeFiles/kvf_native_ceiling.dir/__/__/tools/kvf_native_ceiling.c.o
+[ 48%] Linking CUDA executable ../../bin/kvf_async_bench
+[ 48%] Linking CUDA executable ../../bin/kvf_native_ceiling
+[ 48%] Built target kvf_async_bench
+[ 49%] Building C object src/worker/CMakeFiles/kvf_nvme_recovery_bench.dir/__/__/tools/kvf_nvme_recovery_bench.c.o
+[ 50%] Linking CUDA executable ../../bin/kvf_cuda_bench
+[ 50%] Built target kvf_native_ceiling
+[ 51%] Building C object src/worker/CMakeFiles/miniinfer_basic.dir/__/__/examples/basic.c.o
+[ 52%] Linking CUDA executable ../../bin/kvf_nvme_recovery_bench
+[ 52%] Linking CUDA executable ../../bin/miniinfer_basic
+[ 52%] Built target kvf_cuda_bench
+[ 53%] Building C object src/worker/CMakeFiles/test_pool.dir/__/__/tests/worker/test_pool.c.o
+[ 54%] Linking CUDA executable ../../bin/test_pool
+[ 54%] Built target kvf_nvme_recovery_bench
+[ 55%] Building C object src/worker/CMakeFiles/test_graph.dir/__/__/tests/worker/test_graph.c.o
+[ 55%] Built target miniinfer_basic
+[ 56%] Building C object src/worker/CMakeFiles/test_tiered.dir/__/__/tests/worker/test_tiered.c.o
+[ 57%] Linking CUDA executable ../../bin/test_graph
+[ 58%] Linking CUDA executable ../../bin/test_tiered
+[ 58%] Built target test_pool
+[ 59%] Building C object src/worker/CMakeFiles/test_kv_cache.dir/__/__/tests/worker/test_kv_cache.c.o
+[ 60%] Linking CUDA executable ../../bin/test_kv_cache
+[ 60%] Built target test_graph
+[ 60%] Building C object src/worker/CMakeFiles/test_paged_kv.dir/__/__/tests/worker/test_paged_kv.c.o
+[ 60%] Built target test_tiered
+[ 61%] Building C object src/worker/CMakeFiles/test_gpu_mock.dir/__/__/tests/worker/test_gpu_mock.c.o
+[ 62%] Linking CUDA executable ../../bin/test_paged_kv
+[ 62%] Linking CUDA executable ../../bin/test_gpu_mock
+[ 62%] Built target test_kv_cache
+[ 62%] Building C object src/worker/CMakeFiles/test_allocator_faults.dir/__/__/tests/worker/test_allocator_faults.c.o
+[ 62%] Built target test_paged_kv
+[ 63%] Linking CUDA executable ../../bin/test_allocator_faults
+[ 63%] Building C object src/worker/CMakeFiles/test_device_boundaries.dir/__/__/tests/worker/test_device_boundaries.c.o
+[ 63%] Built target test_gpu_mock
+[ 64%] Linking CUDA executable ../../bin/test_device_boundaries
+[ 65%] Building C object src/worker/CMakeFiles/test_storage_audit.dir/__/__/tests/worker/test_storage_audit.c.o
+[ 65%] Built target test_allocator_faults
+[ 66%] Building C object src/worker/CMakeFiles/test_spdk_lifecycle.dir/__/__/tests/worker/test_spdk_lifecycle.c.o
+[ 66%] Built target test_device_boundaries
+[ 67%] Building C object src/worker/CMakeFiles/test_uring_faults.dir/__/__/tests/worker/test_uring_faults.c.o
+[ 68%] Linking CUDA executable ../../bin/test_storage_audit
+[ 68%] Linking CUDA executable ../../bin/test_spdk_lifecycle
+[ 69%] Building C object src/worker/CMakeFiles/test_uring_faults.dir/uring_io.c.o
+[ 69%] Built target test_spdk_lifecycle
+[ 69%] Built target test_storage_audit
+[ 70%] Building C object src/worker/CMakeFiles/test_spdk_faults.dir/__/__/tests/worker/test_spdk_faults.c.o
+[ 71%] Building C object src/worker/CMakeFiles/test_spdk_async.dir/__/__/tests/worker/test_async_io.c.o
+[ 71%] Linking CUDA executable ../../bin/test_spdk_async
+[ 72%] Linking CUDA executable ../../bin/test_spdk_faults
+[ 72%] Built target test_spdk_async
+[ 73%] Linking CUDA executable ../../bin/test_uring_faults
+[ 73%] Built target test_spdk_faults
+[ 73%] Building C object src/worker/CMakeFiles/test_uring_async.dir/__/__/tests/worker/test_async_io.c.o
+[ 74%] Building C object src/worker/CMakeFiles/test_migration_parallel.dir/__/__/tests/worker/test_migration_parallel.c.o
+[ 75%] Linking CUDA executable ../../bin/test_uring_async
+[ 76%] Linking CUDA executable ../../bin/test_migration_parallel
+[ 76%] Built target test_uring_faults
+[ 77%] Building C object src/worker/CMakeFiles/test_migration_direct.dir/__/__/tests/worker/test_migration_parallel.c.o
+[ 77%] Built target test_uring_async
+[ 77%] Built target test_migration_parallel
+[ 78%] Linking CUDA executable ../../bin/test_migration_direct
+[ 78%] Building C object src/worker/CMakeFiles/test_migration_spdk.dir/__/__/tests/worker/test_migration_parallel.c.o
+[ 79%] Building C object src/worker/CMakeFiles/test_direct_io.dir/__/__/tests/worker/test_direct_io.c.o
+[ 81%] Linking CUDA executable ../../bin/test_direct_io
+[ 81%] Linking CUDA executable ../../bin/test_migration_spdk
+[ 81%] Built target test_migration_direct
+[ 82%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/main.c.o
+[ 83%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/cli.c.o
+[ 83%] Built target test_direct_io
+[ 83%] Built target test_migration_spdk
+[ 84%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/cache.c.o
+[ 84%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/engine.c.o
+[ 85%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/model.c.o
+[ 86%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/sampler.c.o
+[ 86%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/tokenizer.c.o
+[ 87%] Linking CUDA static library libminiinfer_nano.a
+[ 88%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_spill.c.o
+[ 88%] Built target miniinfer_nano
+[ 89%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_remote_kv.c.o
+[ 90%] Building CUDA object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_cuda.cu.o
+[ 91%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_tcp.c.o
+[ 91%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_tcp_ntyco.c.o
+[ 92%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_tcp_proactor.c.o
+[ 93%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/main.c.o
+[ 94%] Building C object src/nanovllm/CMakeFiles/test_nano_remote_worker.dir/__/__/tests/nanovllm/remote_worker.c.o
+[ 94%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/cli.c.o
+[ 95%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/nano_tcp.c.o
+[ 96%] Linking CUDA executable ../../bin/test_nano_remote_worker
+[ 97%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/nano_tcp_ntyco.c.o
+[ 98%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/nano_tcp_proactor.c.o
+[ 98%] Built target test_nano_remote_worker
+[ 99%] Linking CUDA executable ../../bin/nanovllm
+[ 99%] Built target nanovllm
+[100%] Linking CUDA executable ../../bin/miniinfer
+[100%] Built target miniinfer

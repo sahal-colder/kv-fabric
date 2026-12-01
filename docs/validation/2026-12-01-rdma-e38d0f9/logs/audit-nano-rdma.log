@@ -1,0 +1,2 @@
+$ env LD_PRELOAD=/home/wty/kvf-rdma-validation-20261201-1650/librsocket-audit.so KVF_RDMA_AUDIT_DIR=/home/wty/kvf-rdma-validation-20261201-1650/raw/rsocket-audit python3 tests/nanovllm/test_shared_inference.py --service ../build/bin/kvf-cache-service --worker ../build/bin/test_nano_remote_worker --device cpu --transport rdma --listen 192.0.2.201:0
+shared cache: cpu/rdma, 5 exact pages after publisher exit, misses and fallback passed

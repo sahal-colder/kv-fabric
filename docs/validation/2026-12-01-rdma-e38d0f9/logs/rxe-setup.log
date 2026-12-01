@@ -1,0 +1,1484 @@
+++ id -u
++ test 0 = 0
++ test '!' -e /sys/class/net/kvfrdma0
++ test '!' -e /sys/class/net/kvfrdma1
++ test '!' -e /sys/class/infiniband/kvfrxe0
++ ip -4 route show
++ tee /home/wty/kvf-rdma-validation-20261201-1650/environment/routes-before.txt
+default via 192.168.1.1 dev wlp9s0 proto dhcp metric 600 
+169.254.0.0/16 dev Meta scope link metric 1000 
+192.168.1.0/24 dev wlp9s0 proto kernel scope link src 192.168.1.9 metric 600 
+198.18.0.0/30 dev Meta proto kernel scope link src 198.18.0.1 
++ ip -4 route show
++ grep -q '192\.0\.2\.200/30'
++ lsmod
++ rdma link show
++ cat /proc/sys/kernel/tainted
++ trap cleanup EXIT INT TERM
++ modprobe rdma_rxe
++ modprobe rdma_ucm
++ modprobe ib_uverbs
++ ip link add kvfrdma0 type veth peer name kvfrdma1
++ ip addr add 192.0.2.201/30 dev kvfrdma0
++ ip addr add 192.0.2.202/30 dev kvfrdma1
++ ip link set kvfrdma0 up
++ ip link set kvfrdma1 up
++ rdma link add kvfrxe0 type rxe netdev kvfrdma0
++ udevadm settle
++ rdma -d link show
++ ibv_devinfo
++ ip -details link show kvfrdma0
++ ls -l /dev/infiniband
++ date -u
+++ seq 1 5400
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ sleep 2
++ for task_tick in $(seq 1 5400)
++ test '!' -e /home/wty/kvf-rdma-validation-20261201-1650/raw/request-cleanup
++ exit 0
++ cleanup
++ set +e
++ rdma link delete kvfrxe0
++ ip link delete kvfrdma0
++ rdma link show
++ ip -brief link
++ cat /proc/sys/kernel/tainted
++ date -u

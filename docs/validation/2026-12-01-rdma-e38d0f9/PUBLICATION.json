@@ -1,0 +1,8 @@
+{
+  "tested_commit": "e38d0f96fde24875066dc17f8cad26b1a3b9ad5e",
+  "local_raw_root": "/home/wty/kvf-rdma-validation-20261201-1650",
+  "prepared_utc": "2026-12-01T09:07:37.801934+00:00",
+  "network": "same-host stock RXE RoCE v2 over dedicated veth, IPv4 route lo",
+  "scope": "180 RDMA + 180 fresh TCP requests; no physical HCA or cross-host claims",
+  "raw_results_modified": false
+}

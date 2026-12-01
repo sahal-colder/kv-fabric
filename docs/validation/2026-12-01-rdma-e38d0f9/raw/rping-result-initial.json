@@ -1,0 +1,32 @@
+{
+  "server_command": [
+    "rping",
+    "-s",
+    "-a",
+    "192.0.2.201",
+    "-p",
+    "7471",
+    "-C",
+    "10",
+    "-S",
+    "65536",
+    "-V",
+    "-d"
+  ],
+  "client_command": [
+    "rping",
+    "-c",
+    "-a",
+    "192.0.2.201",
+    "-p",
+    "7471",
+    "-C",
+    "10",
+    "-S",
+    "65536",
+    "-V",
+    "-d"
+  ],
+  "transport": "same-host stock Soft-RoCE RXE over dedicated veth; no physical HCA",
+  "client_exit_code": 22
+}

@@ -1,0 +1,4 @@
+default via 192.168.1.1 dev wlp9s0 proto dhcp metric 600 
+169.254.0.0/16 dev Meta scope link metric 1000 
+192.168.1.0/24 dev wlp9s0 proto kernel scope link src 192.168.1.9 metric 600 
+198.18.0.0/30 dev Meta proto kernel scope link src 198.18.0.1 

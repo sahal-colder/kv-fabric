@@ -1,0 +1,2 @@
+{"event": "backend", "tier": "shared", "time_ns": 25717444102322, "process_cpu_ns": 6335800951, "pid": 52499, "io_mode": "shared-uring"}
+{"event": "kv_registered", "tier": "shared", "time_ns": 25717446624249, "process_cpu_ns": 6338424510, "pid": 52499}

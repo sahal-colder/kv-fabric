@@ -1,0 +1,78 @@
+client DISCONNECT EVENT...
+created cm_id 0x61a880c1be80
+cma_event type RDMA_CM_EVENT_ADDR_RESOLVED cma_id 0x61a880c1be80 (parent)
+cma_event type RDMA_CM_EVENT_ROUTE_RESOLVED cma_id 0x61a880c1be80 (parent)
+rdma_resolve_addr - rdma_resolve_route successful
+created pd 0x61a880c11be0
+created channel 0x61a880c11ba0
+created cq 0x61a880c1d220
+created qp 0x61a880c1d380
+rping_setup_buffers called on cb 0x61a880c10830
+allocated & registered buffers...
+cq_thread started.
+cma_event type RDMA_CM_EVENT_ESTABLISHED cma_id 0x61a880c1be80 (parent)
+ESTABLISHED
+rdma_connect successful
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+RDMA addr 61a880c25620 rkey 3873 len 32768
+send completion
+recv completion
+RDMA addr 61a880c1d5d0 rkey 3711 len 32768
+send completion
+recv completion
+cma_event type RDMA_CM_EVENT_DISCONNECTED cma_id 0x61a880c1be80 (parent)
+rping_free_buffers called on cb 0x61a880c10830
+destroy cm_id 0x61a880c1be80

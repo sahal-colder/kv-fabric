@@ -1,0 +1,18 @@
+{
+  "rdma_recvs": 87010,
+  "out_of_seq_request": 0,
+  "retry_exceeded_err": 0,
+  "lifespan": 10,
+  "completer_retry_err": 0,
+  "rcvd_seq_err": 0,
+  "retry_rnr_exceeded_err": 0,
+  "send_rnr_err": 0,
+  "duplicate_request": 0,
+  "send_err": 0,
+  "rcvd_pkts": 1460563,
+  "link_downed": 0,
+  "sent_pkts": 1469435,
+  "rcvd_rnr_err": 0,
+  "ack_deferred": 0,
+  "rdma_sends": 1859
+}

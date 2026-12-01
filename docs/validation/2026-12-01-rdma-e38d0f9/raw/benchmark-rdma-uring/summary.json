@@ -1,0 +1,41 @@
+[
+  {
+    "backend": "uring",
+    "network": "rdma",
+    "mode": "full",
+    "n": 30,
+    "ttft_p50_ms": 165.6435575,
+    "ttft_p95_ms": 167.809494,
+    "ttft_mean_ms": 165.4584842,
+    "req_s": 2.242269383454943,
+    "read_payload_bytes": 0,
+    "written_payload_bytes": 0,
+    "all_output_token_ids_match": true
+  },
+  {
+    "backend": "uring",
+    "network": "rdma",
+    "mode": "local",
+    "n": 30,
+    "ttft_p50_ms": 100.199404,
+    "ttft_p95_ms": 101.399092,
+    "ttft_mean_ms": 100.16051703333333,
+    "req_s": 2.609358259903993,
+    "read_payload_bytes": 0,
+    "written_payload_bytes": 0,
+    "all_output_token_ids_match": true
+  },
+  {
+    "backend": "uring",
+    "network": "rdma",
+    "mode": "shared",
+    "n": 30,
+    "ttft_p50_ms": 129.58478300000002,
+    "ttft_p95_ms": 131.968492,
+    "ttft_mean_ms": 129.37867136666668,
+    "req_s": 2.4559346900157952,
+    "read_payload_bytes": 283115520,
+    "written_payload_bytes": 283115520,
+    "all_output_token_ids_match": true
+  }
+]

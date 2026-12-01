@@ -1,0 +1,23 @@
+$ python3 ../repro/summarize.py
+{
+  "performance_requests": 360,
+  "rdma_requests": 180,
+  "tcp_requests": 180,
+  "unique_prompts": 30,
+  "comparisons_per_prompt": 12,
+  "all_output_ids_equal": true,
+  "all_expected_hit_sources_verified": true,
+  "all_expected_page_read_write_counts_verified": true,
+  "registered_tests": {
+    "ctest": {
+      "PASS": 49,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "pytest-audit": {
+      "PASS": 25,
+      "FAIL": 0,
+      "SKIP": 0
+    }
+  }
+}

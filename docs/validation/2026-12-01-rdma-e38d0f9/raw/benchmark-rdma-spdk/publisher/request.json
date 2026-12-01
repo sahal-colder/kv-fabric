@@ -1,0 +1,38 @@
+{
+  "request_id": "cmpl-b21f7fe5054b4e7c",
+  "prompt_tokens": 257,
+  "output_ids": [
+    198,
+    200,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208
+  ],
+  "start_monotonic_ns": 26056873463210,
+  "first_token_monotonic_ns": 26057039246081,
+  "prompt_sha256": "fcdc174278d6dde5a3de4c3afa347be918cb3807ee692cb5ea8e56642d5c1399",
+  "ttft_ms": 165.782871,
+  "tpot_ms": 37.004940714285716,
+  "itl_ms": [
+    22.246316,
+    39.297857,
+    39.83561,
+    39.485103,
+    39.678144,
+    39.454218,
+    39.037337
+  ],
+  "output_chunk_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

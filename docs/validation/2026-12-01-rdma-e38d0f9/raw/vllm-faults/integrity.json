@@ -1,0 +1,13 @@
+{
+  "network": "rdma",
+  "client_page_bytes": 8192,
+  "exact_source_service_pages": 32,
+  "checked_gpu_layer_blocks": 64,
+  "output_ids_match": true,
+  "prompt_token_sources": {
+    "local_compute": 1027,
+    "local_cache_hit": 0,
+    "external_kv_transfer": 512
+  },
+  "crc_failures_delta": 1
+}

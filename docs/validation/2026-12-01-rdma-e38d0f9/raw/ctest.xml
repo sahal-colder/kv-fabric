@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="49"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="13"
+	timestamp="2026-12-01T16:53:58"
+	>
+	<testcase name="kvf_protocol" classname="kvf_protocol" time="0.0419811" status="run">
+		<system-out>KV-Fabric protocol: PASS
+</system-out>
+	</testcase>
+	<testcase name="kvf_directory" classname="kvf_directory" time="0.678835" status="run">
+		<system-out>KV-Fabric directory and control RPC: PASS
+</system-out>
+	</testcase>
+	<testcase name="shared_cache_uring" classname="shared_cache_uring" time="0.386319" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS
+</system-out>
+	</testcase>
+	<testcase name="shared_cache_uring_event" classname="shared_cache_uring_event" time="0.385531" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS
+</system-out>
+	</testcase>
+	<testcase name="shared_cache_spdk" classname="shared_cache_spdk" time="0.727827" status="run">
+		<system-out>[2026-12-01 16:53:59.736949] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:53:59.737029] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid50785 ]
+[2026-12-01 16:53:59.746366] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:53:59.763513] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 16:54:00.093836] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:00.093922] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid50814 ]
+[2026-12-0...
+The rest of the test output was removed since it exceeds the threshold of 1024 bytes.
+</system-out>
+	</testcase>
+	<testcase name="shared_cache_spdk_threaded" classname="shared_cache_spdk_threaded" time="0.775581" status="run">
+		<system-out>[2026-12-01 16:54:00.464746] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:00.464834] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid50859 ]
+[2026-12-01 16:54:00.474939] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:00.491979] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 16:54:00.832491] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:00.832583] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid50892 ]
+[2026-12-0...
+The rest of the test output was removed since it exceeds the threshold of 1024 bytes.
+</system-out>
+	</testcase>
+	<testcase name="pool" classname="pool" time="0.299767" status="run">
+		<system-out>pool ok
+</system-out>
+	</testcase>
+	<testcase name="graph" classname="graph" time="0.00996541" status="run">
+		<system-out>graph ok
+</system-out>
+	</testcase>
+	<testcase name="tiered" classname="tiered" time="0.0182563" status="run">
+		<system-out>tiered ok
+</system-out>
+	</testcase>
+	<testcase name="kv_cache" classname="kv_cache" time="0.0111981" status="run">
+		<system-out>kv cache ok
+</system-out>
+	</testcase>
+	<testcase name="paged_kv" classname="paged_kv" time="0.0125108" status="run">
+		<system-out>paged kv ok
+</system-out>
+	</testcase>
+	<testcase name="gpu_mock" classname="gpu_mock" time="2.16224" status="run">
+		<system-out>CUDA leases, staging and reuse ok
+</system-out>
+	</testcase>
+	<testcase name="allocator_faults" classname="allocator_faults" time="0.0130548" status="run">
+		<system-out>allocator metadata allocation failure recovery: 10 points PASS
+</system-out>
+	</testcase>
+	<testcase name="device_boundaries_cpu" classname="device_boundaries_cpu" time="0.0105771" status="run">
+		<system-out>device boundaries + 4 streams x 100 bidirectional copies: PASS
+</system-out>
+	</testcase>
+	<testcase name="device_boundaries_cuda" classname="device_boundaries_cuda" time="0.187522" status="run">
+		<system-out>device boundaries + 4 streams x 100 bidirectional copies: PASS
+</system-out>
+	</testcase>
+	<testcase name="storage_audit" classname="storage_audit" time="0.0242277" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=64
+migration rollback + replica preservation; lease retirement; direct boundaries/CRC: PASS
+</system-out>
+	</testcase>
+	<testcase name="storage_retirement_cuda" classname="storage_retirement_cuda" time="0.19388" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+CUDA lease/snapshot/Direct retirement survives all parent destructors: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_lifecycle" classname="spdk_lifecycle" time="0.0942071" status="run">
+		<system-out>[2026-12-01 16:54:04.181101] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.181145] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 288 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x100000000 --file-prefix=spdk_pid51064 ]
+[2026-12-01 16:54:04.188458] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.206060] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+SPDK malloc bdev I/O + owning-thread close: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_init_failure" classname="spdk_init_failure" time="0.0858234" status="run">
+		<system-out>[2026-12-01 16:54:04.276739] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.276808] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 288 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51067 ]
+[2026-12-01 16:54:04.285793] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.303291] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 16:54:04.328326] bdev.c:9114:bdev_open_ext: *NOTICE*: Currently unable to find bdev with name: Absent
+SPDK initialization failure returned safely: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_faults" classname="uring_faults" time="0.0197627" status="run">
+		<system-out>MiniInfer: quarantining io_uring with unconfirmed I/O completion
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+uring SQE NULL, submit/wait EINTR/errors, CQE errors/zero/short/EINTR, accepted submit failure: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_faults" classname="spdk_faults" time="0.0922217" status="run">
+		<system-out>[2026-12-01 16:54:04.379512] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.379593] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 288 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51109 ]
+[2026-12-01 16:54:04.387793] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.404811] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+SPDK ENOMEM/wakeup, submit/completion errors, removal event, reclaim: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_async_qd1" classname="spdk_async_qd1" time="0.0932751" status="run">
+		<system-out>[2026-12-01 16:54:04.475002] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.475047] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51113 ]
+[2026-12-01 16:54:04.481649] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.498977] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=1 qd=1 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_async_qd4" classname="spdk_async_qd4" time="0.0904814" status="run">
+		<system-out>[2026-12-01 16:54:04.567805] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.567879] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51119 ]
+[2026-12-01 16:54:04.578768] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.595618] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=4 qd=4 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_async_qd8" classname="spdk_async_qd8" time="0.0938273" status="run">
+		<system-out>[2026-12-01 16:54:04.659059] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.659137] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51126 ]
+[2026-12-01 16:54:04.670091] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.687126] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=8 qd=8 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_async_qd16" classname="spdk_async_qd16" time="0.0909054" status="run">
+		<system-out>[2026-12-01 16:54:04.752751] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.752826] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51132 ]
+[2026-12-01 16:54:04.761595] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.778362] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=16 qd=16 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_async_qd32" classname="spdk_async_qd32" time="0.0876517" status="run">
+		<system-out>[2026-12-01 16:54:04.841945] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.842026] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51138 ]
+[2026-12-01 16:54:04.850726] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.867658] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=32 qd=32 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_async_qd64" classname="spdk_async_qd64" time="0.0934953" status="run">
+		<system-out>[2026-12-01 16:54:04.931543] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:04.931620] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51144 ]
+[2026-12-01 16:54:04.942602] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:04.960067] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=64 qd=64 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="spdk_async_qd128" classname="spdk_async_qd128" time="0.0936994" status="run">
+		<system-out>[2026-12-01 16:54:05.025277] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:05.025350] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51150 ]
+[2026-12-01 16:54:05.035671] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:05.053084] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=128 qd=128 queue_waits=3 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_async_qd1" classname="uring_async_qd1" time="0.0222165" status="run">
+		<system-out>submitted=1536 completed=1536 max_inflight=1 qd=1 queue_waits=129
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_async_qd4" classname="uring_async_qd4" time="0.0191329" status="run">
+		<system-out>submitted=1548 completed=1548 max_inflight=4 qd=4 queue_waits=91
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_async_qd8" classname="uring_async_qd8" time="0.0191102" status="run">
+		<system-out>submitted=1564 completed=1564 max_inflight=8 qd=8 queue_waits=53
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_async_qd16" classname="uring_async_qd16" time="0.0186786" status="run">
+		<system-out>submitted=1596 completed=1596 max_inflight=16 qd=16 queue_waits=25
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_async_qd32" classname="uring_async_qd32" time="0.020271" status="run">
+		<system-out>submitted=1660 completed=1660 max_inflight=32 qd=32 queue_waits=14
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_async_qd64" classname="uring_async_qd64" time="0.0156246" status="run">
+		<system-out>submitted=1788 completed=1788 max_inflight=64 qd=64 queue_waits=7
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_async_qd128" classname="uring_async_qd128" time="0.0239561" status="run">
+		<system-out>submitted=2044 completed=2044 max_inflight=128 qd=128 queue_waits=3
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_sqpoll_qd1" classname="uring_sqpoll_qd1" time="0.0300031" status="run">
+		<system-out>submitted=1536 completed=1536 max_inflight=1 qd=1 queue_waits=129
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_sqpoll_qd32" classname="uring_sqpoll_qd32" time="0.0169983" status="run">
+		<system-out>submitted=1660 completed=1660 max_inflight=32 qd=32 queue_waits=10
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="uring_sqpoll_qd128" classname="uring_sqpoll_qd128" time="0.0186837" status="run">
+		<system-out>submitted=2044 completed=2044 max_inflight=128 qd=128 queue_waits=3
+async pool/batch/concurrent windows/cancel/close: PASS
+</system-out>
+	</testcase>
+	<testcase name="migration_parallel" classname="migration_parallel" time="0.0208235" status="run">
+		<system-out>256-page parallel batch, actual running=4, CRC/version/lease: PASS
+</system-out>
+	</testcase>
+	<testcase name="migration_direct_backpressure" classname="migration_direct_backpressure" time="0.170128" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+</system-out>
+	</testcase>
+	<testcase name="migration_spdk" classname="migration_spdk" time="0.0912091" status="run">
+		<system-out>[2026-12-01 16:54:05.517374] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:05.517458] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 260 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51231 ]
+[2026-12-01 16:54:05.524876] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:05.542120] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+</system-out>
+	</testcase>
+	<testcase name="migration_spdk_strict" classname="migration_spdk_strict" time="0.088745" status="run">
+		<system-out>[2026-12-01 16:54:05.606205] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 16:54:05.606253] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 260 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid51238 ]
+[2026-12-01 16:54:05.612724] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 16:54:05.630481] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+</system-out>
+	</testcase>
+	<testcase name="direct_io_cpu" classname="direct_io_cpu" time="0.015914" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=2
+observed file mode: direct-uring-fixed
+</system-out>
+	</testcase>
+	<testcase name="direct_io_cuda" classname="direct_io_cuda" time="0.189299" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=2
+observed file mode: direct-uring-fixed
+</system-out>
+	</testcase>
+	<testcase name="nano_tcp_inference_reactor" classname="nano_tcp_inference_reactor" time="1.1649" status="run">
+		<system-out>nanovllm/reactor: framing, streaming and KV reuse passed
+miniinfer/reactor: framing, streaming and KV reuse passed
+</system-out>
+	</testcase>
+	<testcase name="nano_tcp_inference_ntyco" classname="nano_tcp_inference_ntyco" time="1.65645" status="run">
+		<system-out>nanovllm/ntyco: framing, streaming and KV reuse passed
+miniinfer/ntyco: framing, streaming and KV reuse passed
+</system-out>
+	</testcase>
+	<testcase name="nano_tcp_inference_proactor" classname="nano_tcp_inference_proactor" time="1.17254" status="run">
+		<system-out>nanovllm/proactor: framing, streaming and KV reuse passed
+miniinfer/proactor: framing, streaming and KV reuse passed
+</system-out>
+	</testcase>
+	<testcase name="nano_shared_inference_cpu" classname="nano_shared_inference_cpu" time="0.205014" status="run">
+		<system-out>shared cache: cpu/tcp, 5 exact pages after publisher exit, misses and fallback passed
+</system-out>
+	</testcase>
+	<testcase name="nano_shared_inference_cuda" classname="nano_shared_inference_cuda" time="1.28682" status="run">
+		<system-out>shared cache: cuda/tcp, 5 exact pages after publisher exit, misses and fallback passed
+</system-out>
+	</testcase>
+</testsuite>

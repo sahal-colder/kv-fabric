@@ -1,0 +1,5 @@
+$ ['free', '-h']
+exit=0
+               total        used        free      shared  buff/cache   available
+内存：       15Gi       4.2Gi       2.4Gi       382Mi       8.8Gi        10Gi
+交换：      2.0Gi       2.0Gi          0B

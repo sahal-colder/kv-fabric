@@ -1,3 +1,5 @@
+> 已新增 [同机 Soft-RoCE RDMA 补测报告](../2026-12-01-rdma-e38d0f9/REPORT.zh-CN.md)：180 个 RDMA + 180 个本轮 TCP 请求、真实页校验和重算均已完成。下文为先前 TCP 验证的历史记录。
+
 # KV-Fabric 独立验证 · 2026-12-01
 
 固定被测提交：`e38d0f96fde24875066dc17f8cad26b1a3b9ad5e`。测试完成后才准备本次上传，本地被测 checkout 保持原提交且无改动。

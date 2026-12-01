@@ -1,0 +1,1 @@
+Supplementary metadata validator incorrectly required >=6 active send/receive processes; observed 5. Original inference audit test exited 0. Raw per-PID counters retained.

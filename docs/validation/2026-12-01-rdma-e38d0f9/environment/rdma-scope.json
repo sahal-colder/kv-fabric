@@ -1,0 +1,13 @@
+{
+  "python": "3.12.15 (main, Oct 13 2026, 16:52:04) [GCC 15.3.0]",
+  "device_scope": "single Linux host; stock RXE RoCE v2 over private veth; same-host RDMA CM route",
+  "gid_types": {
+    "0": "RoCE v2\n",
+    "1": "RoCE v2\n"
+  },
+  "gid_values": {
+    "0": "fe80:0000:0000:0000:e4d7:86ff:fe40:1103\n",
+    "1": "0000:0000:0000:0000:0000:ffff:c000:02c9\n"
+  },
+  "netns": "init_net; not cross-host or cross-netns"
+}

@@ -1,0 +1,86 @@
+{
+  "processes": [
+    {
+      "pid": 51762,
+      "rsocket_calls": 1,
+      "rconnect_calls": 1,
+      "raccept_calls": 0,
+      "rsend_calls": 12,
+      "rrecv_calls": 18,
+      "sent_bytes": 21376,
+      "received_bytes": 240
+    },
+    {
+      "pid": 51732,
+      "rsocket_calls": 0,
+      "rconnect_calls": 0,
+      "raccept_calls": 0,
+      "rsend_calls": 0,
+      "rrecv_calls": 0,
+      "sent_bytes": 0,
+      "received_bytes": 0
+    },
+    {
+      "pid": 51780,
+      "rsocket_calls": 1,
+      "rconnect_calls": 1,
+      "raccept_calls": 0,
+      "rsend_calls": 16,
+      "rrecv_calls": 24,
+      "sent_bytes": 29888,
+      "received_bytes": 320
+    },
+    {
+      "pid": 51788,
+      "rsocket_calls": 1,
+      "rconnect_calls": 1,
+      "raccept_calls": 0,
+      "rsend_calls": 18,
+      "rrecv_calls": 27,
+      "sent_bytes": 34112,
+      "received_bytes": 360
+    },
+    {
+      "pid": 51734,
+      "rsocket_calls": 1,
+      "rconnect_calls": 0,
+      "raccept_calls": 4,
+      "rsend_calls": 56,
+      "rrecv_calls": 64,
+      "sent_bytes": 21596,
+      "received_bytes": 98624
+    },
+    {
+      "pid": 51730,
+      "rsocket_calls": 0,
+      "rconnect_calls": 0,
+      "raccept_calls": 0,
+      "rsend_calls": 0,
+      "rrecv_calls": 0,
+      "sent_bytes": 0,
+      "received_bytes": 0
+    },
+    {
+      "pid": 51772,
+      "rsocket_calls": 1,
+      "rconnect_calls": 1,
+      "raccept_calls": 0,
+      "rsend_calls": 10,
+      "rrecv_calls": 15,
+      "sent_bytes": 13248,
+      "received_bytes": 20676
+    },
+    {
+      "pid": 51796,
+      "rsocket_calls": 9,
+      "rconnect_calls": 9,
+      "raccept_calls": 0,
+      "rsend_calls": 0,
+      "rrecv_calls": 0,
+      "sent_bytes": 0,
+      "received_bytes": 0
+    }
+  ],
+  "active_rsocket_payload_processes": 5,
+  "scope": "separate correctness run with LD_PRELOAD function counters; excluded from performance timing"
+}

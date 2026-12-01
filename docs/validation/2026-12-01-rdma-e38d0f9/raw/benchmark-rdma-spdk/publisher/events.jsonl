@@ -1,0 +1,6 @@
+{"event": "backend", "tier": "shared", "time_ns": 26055719994611, "process_cpu_ns": 7658268328, "pid": 55401, "io_mode": "shared-spdk"}
+{"event": "kv_registered", "tier": "shared", "time_ns": 26055855060523, "process_cpu_ns": 7794391490, "pid": 55401}
+{"event": "save_queued", "tier": "shared", "time_ns": 26056986223445, "process_cpu_ns": 8355702641, "pid": 55401, "request_id": "cmpl-b21f7fe5054b4e7c-0-9dd2a116", "first": 0, "tokens": 256}
+{"event": "stored", "tier": "shared", "time_ns": 26057007189023, "process_cpu_ns": 8387634980, "pid": 55401, "request_id": "cmpl-b21f7fe5054b4e7c-0-9dd2a116", "tokens": 128}
+{"event": "stored", "tier": "shared", "time_ns": 26057019561930, "process_cpu_ns": 8408393478, "pid": 55401, "request_id": "cmpl-b21f7fe5054b4e7c-0-9dd2a116", "tokens": 128}
+{"event": "save_complete", "tier": "shared", "time_ns": 26057019730036, "process_cpu_ns": 8408542217, "pid": 55401, "request_id": "cmpl-b21f7fe5054b4e7c-0-9dd2a116", "first": 0, "tokens": 256}

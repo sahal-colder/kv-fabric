@@ -1,0 +1,2 @@
+local 192.0.2.201 dev lo table local src 192.0.2.201 uid 1000 
+    cache <local> 

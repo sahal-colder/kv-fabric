@@ -1,0 +1,2 @@
+$ python3 ../repro/rping_probe.py
+RXE rping 10 x 32768-byte verified roundtrips PASS

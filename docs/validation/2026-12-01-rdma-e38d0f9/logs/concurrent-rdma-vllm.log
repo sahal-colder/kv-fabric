@@ -1,0 +1,2 @@
+$ /usr/bin/python3 ../repro/run_concurrent.py
+two concurrent vLLM Workers and producer exit: PASS
