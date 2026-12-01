@@ -1,6 +1,6 @@
 # 常驻共享 SSD KV 缓存服务
 
-`kvf-cache-service` 是独立于推理 Worker 的常驻进程。多个 Worker 通过同一套 TCP 协议发布、查询和读取 KV 页；SSD、SPDK reactor 和缓存索引由服务持有。Worker 退出不会清空服务的缓存，新的同模型 Worker 可继续复用前缀。服务自身重启时冷启动，丢弃内存索引；本功能没有重新引入快照 save/load 或恢复磁盘索引。
+`kvf-cache-service` 是独立于推理 Worker 的常驻进程。vLLM、Nano-VLLM 和 MiniInfer 的 Worker 通过同一套 Wire V3 协议发布、查询和读取 KV 页；SSD、SPDK reactor 和缓存索引由服务持有。Worker 退出不会清空服务的缓存，新的同模型 Worker 可继续复用前缀。服务自身重启时冷启动，丢弃内存索引；本功能没有重新引入快照 save/load 或恢复磁盘索引。
 
 ```mermaid
 flowchart LR
@@ -21,9 +21,9 @@ flowchart LR
 - 队列总数、网络 lane 数、每客户端在途请求数及字节数均有界。超额返回 `KVF_LIMIT`；后台缓存写入可以放弃，前台请求继续推理。超时的 PUT 可能已完成，重试仍走幂等发布；已经提交的 I/O 排空后才回收缓冲区。
 - 普通缓存文件由单个服务持有独占 flock。原生 SPDK 由该服务统一拥有 NVMe，推理 Worker 无需 VFIO、大页或设备切换。
 
-第一版使用 8 个带短锁的元数据 shard 和一个生产 SPDK I/O owner，**没有实现每核无锁索引或多 reactor 扩展**。优先级作用于已接收的 I/O 作业，不提供网络带宽或 accept 队列的优先级保证。新服务自持有页目录，配置固定服务 endpoint；原有 peer 模式继续使用 `kvfabricd` 和租约目录。新协议是 TCP，未实现 NVMe-oF、RDMA、TLS、认证或服务自动故障转移，默认绑定 loopback，适用于受信环境。命名空间隔离不代替访问授权。
+第一版使用 8 个带短锁的元数据 shard 和一个生产 SPDK I/O owner，**没有实现每核无锁索引或多 reactor 扩展**。优先级作用于已接收的 I/O 作业，不提供网络带宽或 accept 队列的优先级保证。服务持有页目录，客户端配置一个固定 endpoint。TCP 和 RDMA rsockets 使用同一组 RPC、连接复用策略和存储队列。服务默认绑定 loopback，适用于受信环境，当前未提供 TLS、认证或自动故障转移。命名空间隔离不代替访问授权。
 
-默认启用客户端连接与缓冲池复用。每个 Worker 的 C 客户端最多有 4 个私有 lane，各自独占 socket 和可增长缓冲区；同一 socket 不并发收发。服务复用连接时最多处理 256 次 RPC，空闲 20 ms 后归还网络 lane；客户端在原截止时间内对失效的旧连接重试一次幂等请求。可用 `shared_store.transport` 的 `oneshot`、`connection`、`buffers`、`reuse` 分别消融，默认 `reuse`。固定网络 lane 仍会等待响应，尚未改为网络 epoll 状态机。
+默认启用客户端连接与缓冲池复用。vLLM 的 C 客户端用 4 个私有 lane，Nano-VLLM 用 2 个，各自独占 socket 和可增长缓冲区；同一 socket 不并发收发。服务复用连接时最多处理 256 次 RPC，空闲 20 ms 后归还网络 lane；客户端在原截止时间内对失效的旧连接重试一次幂等请求。可用 `shared_store.transport` 的 `oneshot`、`connection`、`buffers`、`reuse` 分别消融，默认 `reuse`。固定网络 lane 仍会等待响应，尚未改为网络 epoll 状态机。
 
 `--completion-mode auto` 为默认值：SPDK 采用 `event`，io_uring 采用 `threaded`。本轮完整负载顺序矩阵中，io_uring 的 64 KiB 页曾出现吞吐及 P99 回退；独立纯读复验未复现该回退，因此将负载历史与模式影响分开记录，并保留线程模式作为保守默认；两后端增量对照仍显式固定同一完成模式。
 
@@ -59,9 +59,15 @@ build-restart/bin/kvf-cache-service --backend spdk \
 
 两条命令是分时对照，不同时接管同一个区域。io_uring 原生裸盘使用额外的 `--raw --offset N`，从不创建或截断设备；设备身份、未挂载状态和备份由原生保护脚本核验。服务本身只按明确的区域参数读写，不会自动绑定驱动或备份整盘。
 
-各 Worker 使用 [配置示例](../config/shared-kv-vllm.example.json)，设置相同不可变 checkpoint 身份和 `shared_store.endpoint`，分别指定日志路径。该模式不设置本地 `disk_dir`，不需要另起 `kvfabricd`；不要启用 peer 专用的 `rdma_pipeline`。模型 KV 页须为 BF16 NHD、完整 16-token 页，TP=PP=1、单 full-attention group，延续现有 bridge 支持范围。服务最大页大小须为 4 KiB 倍数且不超过 1 MiB，至少配置 8 个记录槽；超出配置的模型会明确报错。
+各 Worker 使用 [配置示例](../config/shared-kv-vllm.example.json)，设置相同不可变 checkpoint 身份和 `shared_store.endpoint`，分别指定日志路径。外部缓存用共享服务 endpoint 配置。vLLM KV 页须为 BF16 NHD、完整 16-token 页，TP=PP=1、单 full-attention group，延续现有 bridge 支持范围。服务最大页大小须为 4 KiB 倍数且不超过 1 MiB，至少配置 8 个记录槽；超出配置的模型会明确报错。
 
 当服务不存在时 Worker 仍可启动，查询失败按缺页 Prefill；服务恢复后后续请求重新查询。服务字段 `backend` 和 `boot` 可经 `Bridge.store.stats()` 查询，Worker 的 `backend` 事件记录启动时发现的后端。
+
+Nano-VLLM 与 MiniInfer 使用 `--remote-kv --kv-cache-endpoint 127.0.0.1:9100`。模型和词表一致的 Worker 可共享完整 FP32 页。FP32 KV 页按 4 KiB 对齐后计入服务页大小。vLLM 与 Nano-VLLM 使用各自的 KV 布局身份。
+
+### RDMA
+
+具备 IB 或 RoCE 设备时，服务使用 RDMA 接口的 IPv4 地址，并设置 `--transport rdma`。vLLM 将 `shared_store.network` 设为 `rdma`。Nano-VLLM 和 MiniInfer 使用 `--kv-transport rdma`。服务和客户端都需要含 rsockets 支持的构建。每条连接只使用所选传输，明确配置 RDMA 时设备缺失会报错。rsockets 在主机缓冲区间传输，CUDA 页仍通过已有的搬运路径导入。
 
 ## 协议与观测
 

@@ -1,5 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include "kvfabric/cache_service.h"
+#include "../control/socket.h"
 #include <errno.h>
 #include <time.h>
 #include <stdlib.h>
@@ -10,7 +11,7 @@ kvf_status kvf_cache_call(const char *address, kvf_opcode op,
     const kvf_hash *keys, size_t count, uint32_t timeout, void *data, size_t *matched) {
     if (matched) *matched=0;
     if (!address || !client || kvf_uuid_zero(*client) || !space || !keys || !bytes ||
-        bytes%4096 || !count || !timeout ||
+        bytes%4096 || bytes>KVF_CACHE_MAX_PAGE_BYTES || !count || !timeout ||
         (op!=KVF_CACHE_LOOKUP && op!=KVF_CACHE_PUT && op!=KVF_CACHE_GET) ||
         count>(op==KVF_CACHE_LOOKUP?KVF_MAX_LOOKUP:KVF_MAX_BATCH_PAGES) ||
         (op!=KVF_CACHE_LOOKUP && !data)) return KVF_INVALID;
@@ -40,9 +41,7 @@ kvf_status kvf_cache_call(const char *address, kvf_opcode op,
     free(reply);free(request);return st;
 }
 kvf_status kvf_cache_stats(const char *address,uint32_t timeout,void *json,size_t capacity,size_t *size) {
-    if(!address || !json || !capacity || !size) return KVF_INVALID;
-    kvf_endpoint endpoint;kvf_status st=kvf_endpoint_parse(address,&endpoint);
-    return st==KVF_OK?kvf_rpc(endpoint,KVF_CACHE_STATS,NULL,json,capacity,size,timeout):st;
+    return kvf_cache_stats_transport(address,KVF_TRANSPORT_TCP,timeout,json,capacity,size);
 }
 
 /* Bounded reusable lanes: one socket and two grow-only buffers per active RPC.
@@ -50,11 +49,10 @@ kvf_status kvf_cache_stats(const char *address,uint32_t timeout,void *json,size_
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>
-#include <sys/socket.h>
-#include <unistd.h>
-typedef struct { int fd, busy; unsigned char *request,*reply; size_t request_capacity,reply_capacity; } cache_lane;
+typedef struct { mi_remote_socket socket; int busy; unsigned char *request,*reply; size_t request_capacity,reply_capacity; } cache_lane;
 struct kvf_cache_client {
     kvf_endpoint endpoint;
+    kvf_transport transport;
     pthread_mutex_t mutex;
     pthread_cond_t changed;
     unsigned flags,lanes,active,closing;
@@ -63,11 +61,18 @@ struct kvf_cache_client {
 };
 #define ADD(c,field,value) atomic_fetch_add_explicit(&(c)->field,(value),memory_order_relaxed)
 kvf_status kvf_cache_client_create(const char *address,unsigned flags,unsigned lanes,kvf_cache_client **out) {
-    if(!out || !address || flags>3 || !lanes || lanes>16)return KVF_INVALID;
-    *out=NULL;kvf_endpoint ep;kvf_status st=kvf_endpoint_parse(address,&ep);if(st!=KVF_OK)return st;
+    return kvf_cache_client_create_transport(address,flags,lanes,KVF_TRANSPORT_TCP,out);
+}
+kvf_status kvf_cache_client_create_transport(const char *address,unsigned flags,unsigned lanes,
+    kvf_transport transport,kvf_cache_client **out) {
+    if(!out || !address || flags>3 || !lanes || lanes>16 ||
+       (transport!=KVF_TRANSPORT_TCP && transport!=KVF_TRANSPORT_RDMA_RSOCKET))return KVF_INVALID;
+    *out=NULL;kvf_endpoint ep;kvf_status st=kvf_endpoint_parse(address,&ep);
+    if(st!=KVF_OK || !ep.port)return KVF_INVALID;
+    if(transport==KVF_TRANSPORT_RDMA_RSOCKET && remote_rdma_unavailable())return KVF_UNAVAILABLE;
     kvf_cache_client *c=calloc(1,sizeof(*c)+lanes*sizeof(cache_lane));if(!c)return KVF_LIMIT;
-    c->endpoint=ep;c->flags=flags;c->lanes=lanes;
-    for(unsigned i=0;i<lanes;++i)c->lane[i].fd=-1;
+    c->endpoint=ep;c->flags=flags;c->lanes=lanes;c->transport=transport;
+    for(unsigned i=0;i<lanes;++i)c->lane[i].socket.fd=-1;
     if(pthread_mutex_init(&c->mutex,NULL)){free(c);return KVF_IO;}
     pthread_condattr_t attr;pthread_condattr_init(&attr);pthread_condattr_setclock(&attr,CLOCK_MONOTONIC);
     int error=pthread_cond_init(&c->changed,&attr);pthread_condattr_destroy(&attr);
@@ -83,7 +88,7 @@ kvf_status kvf_cache_client_call(kvf_cache_client *c,kvf_opcode op,
     const kvf_uuid *client,const kvf_hash *space,uint32_t bytes,const kvf_hash *keys,
     size_t count,uint32_t timeout,void *data,size_t *matched) {
     if(matched)*matched=0;
-    if(!c || !client || kvf_uuid_zero(*client) || !space || !keys || !bytes || bytes%4096 || !count || !timeout ||
+    if(!c || !client || kvf_uuid_zero(*client) || !space || !keys || !bytes || bytes%4096 || bytes>KVF_CACHE_MAX_PAGE_BYTES || !count || !timeout ||
        (op!=KVF_CACHE_LOOKUP && op!=KVF_CACHE_PUT && op!=KVF_CACHE_GET) ||
        count>(op==KVF_CACHE_LOOKUP?KVF_MAX_LOOKUP:KVF_MAX_BATCH_PAGES) ||
        (op!=KVF_CACHE_LOOKUP && !data))return KVF_INVALID;
@@ -111,12 +116,12 @@ kvf_status kvf_cache_client_call(kvf_cache_client *c,kvf_opcode op,
     if(op==KVF_CACHE_PUT)kvf_put_bytes(&w,data,payload);
     ADD(c,encode_ns,kvf_now_ns()-t);
     for(unsigned attempt=0;attempt<2;++attempt) {
-        int reused=l->fd>=0;
-        if(l->fd<0){t=kvf_now_ns();st=kvf_connect(c->endpoint,deadline,&l->fd);ADD(c,connect_ns,kvf_now_ns()-t);
+        int reused=l->socket.fd>=0;
+        if(l->socket.fd<0){t=kvf_now_ns();st=remote_connect(c->endpoint,c->transport,deadline,&l->socket);ADD(c,connect_ns,kvf_now_ns()-t);
             if(st!=KVF_OK)break;
             ADD(c,connections,1);}
         size_t received=0;kvf_receive_timing timing={0};t=kvf_now_ns();
-        st=kvf_rpc_on_timed(l->fd,op,&w,l->reply,repbytes,&received,deadline,&timing);
+        st=kvf_socket_rpc(l->socket,op,&w,l->reply,repbytes,&received,deadline,&timing);
         ADD(c,rpc_ns,kvf_now_ns()-t);ADD(c,crc_ns,timing.crc_verify_ns);
         if(st==KVF_OK) {
             if(op==KVF_CACHE_GET){if(received!=payload)st=KVF_PROTOCOL;
@@ -125,16 +130,31 @@ kvf_status kvf_cache_client_call(kvf_cache_client *c,kvf_opcode op,
                 if(!kvf_reader_done(&r)||n>count)st=KVF_PROTOCOL;else if(matched)*matched=n;}
         }
         if(st==KVF_OK)break;
-        close(l->fd);l->fd=-1;
-        /* A peer may expire an idle keepalive before the next send. Retry the
+        remote_close(l->socket);l->socket.fd=-1;
+        /* The service may expire an idle keepalive before the next send. Retry the
          * immutable request once, within its original budget, never partial GET. */
         if(!reused || (st!=KVF_IO && st!=KVF_PROTOCOL) || kvf_now_ms()>=deadline)break;
         ADD(c,retries,1);
     }
 done:
-    if(!(c->flags&KVF_CACHE_REUSE_CONNECTION) || st!=KVF_OK){if(l->fd>=0)close(l->fd);l->fd=-1;}
+    if(!(c->flags&KVF_CACHE_REUSE_CONNECTION) || st!=KVF_OK){if(l->socket.fd>=0)remote_close(l->socket);l->socket.fd=-1;}
     if(!(c->flags&KVF_CACHE_REUSE_BUFFERS)){free(l->request);free(l->reply);l->request=l->reply=NULL;l->request_capacity=l->reply_capacity=0;}
     pthread_mutex_lock(&c->mutex);l->busy=0;--c->active;pthread_cond_broadcast(&c->changed);pthread_mutex_unlock(&c->mutex);return st;
+}
+kvf_status kvf_cache_stats_transport(const char *address,kvf_transport transport,
+    uint32_t timeout,void *json,size_t capacity,size_t *size) {
+    if(!address || !json || !capacity || !size || !timeout ||
+       (transport!=KVF_TRANSPORT_TCP && transport!=KVF_TRANSPORT_RDMA_RSOCKET))return KVF_INVALID;
+    kvf_endpoint endpoint;
+    kvf_status st=kvf_endpoint_parse(address,&endpoint);
+    if(st!=KVF_OK || !endpoint.port)return KVF_INVALID;
+    uint64_t deadline=kvf_now_ms()+timeout;
+    mi_remote_socket socket={.fd=-1};
+    st=remote_connect(endpoint,transport,deadline,&socket);
+    if(st==KVF_OK)
+        st=kvf_socket_rpc(socket,KVF_CACHE_STATS,NULL,json,capacity,size,deadline,NULL);
+    remote_close(socket);
+    return st;
 }
 kvf_status kvf_cache_client_stats(kvf_cache_client *c,void *json,size_t capacity,size_t *size) {
     if(!c||!json||!capacity||!size)return KVF_INVALID;
@@ -149,6 +169,6 @@ void kvf_cache_client_destroy(kvf_cache_client *c) {
     pthread_mutex_lock(&c->mutex);c->closing=1;pthread_cond_broadcast(&c->changed);
     while(c->active)pthread_cond_wait(&c->changed,&c->mutex);
     pthread_mutex_unlock(&c->mutex);
-    for(unsigned i=0;i<c->lanes;++i){if(c->lane[i].fd>=0)close(c->lane[i].fd);free(c->lane[i].request);free(c->lane[i].reply);}
+    for(unsigned i=0;i<c->lanes;++i){remote_close(c->lane[i].socket);free(c->lane[i].request);free(c->lane[i].reply);}
     pthread_cond_destroy(&c->changed);pthread_mutex_destroy(&c->mutex);free(c);
 }

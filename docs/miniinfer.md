@@ -73,23 +73,10 @@ See [build switches](#build-switches) for the independent io_uring, SPDK and CUD
 
 The root CMake build links the storage library to the in-tree `KVFabric::kvfabric` target.
 
-The build installs `libminiinfer_remote.a`, `miniinfer_worker` and `kvf_bench`.
-A producer publishes complete pages and serves layer bytes directly to the consumer.
-The consumer verifies each layer, imports it into the chosen tier, seals the page,
-and adds it to its local Prefix Trie.
-
-```text
-Control plane: Worker <-- Wire V3 metadata --> kvfabricd
-Data plane:    source tier -> aligned Segment -> pooled TCP -> target tier
-File tier:     accelerator <-> registered Segment <-> ext4 direct file
-```
-
-Set `MINIINFER_WITH_CUDA=ON` on hosts that run a CUDA Worker. The demo defaults
-to a CUDA producer and a CPU consumer. Use the same KV-Fabric revision on both hosts.
-For a CPU-only run, set `KVF_PRODUCER_DEVICE=cpu`.
-[Single-host and dual-host commands](kvfabric-data-plane.md)
-
-[Source reading guide](READING-GUIDE.md)
+The shared cache client API is declared in [cache_service.h](../include/kvfabric/cache_service.h).
+`miniinfer --remote-kv` uses this API to look up and read complete pages or to
+publish them to a resident [cache service](SHARED-KV-SERVICE.md). Its local
+storage APIs and spill settings apply within the inference process.
 
 ### Build switches
 
@@ -101,7 +88,7 @@ For a CPU-only run, set `KVF_PRODUCER_DEVICE=cpu`.
 | `MINIINFER_SANITIZE` | Enables the same ASan and UBSan build as `KVF_SANITIZE`. On Linux ASan also supports LSan. |
 | `MINIINFER_NANO_CUDA_POOL` | `MINIINFER` (default) allocates weights, KV and workspace from one preallocated region. `DIRECT` allocates the same buffers individually with `cudaMalloc`. CUDA support is implemented in this repository. |
 | `MINIINFER_WITH_URING` | Enables legacy buffered io_uring and the fixed-buffer path for aligned file records. |
-| `MINIINFER_WITH_KVFABRIC` | Default `ON`. Builds the directory service, C SDK and Worker together. |
+| `MINIINFER_WITH_KVFABRIC` | Default `ON`. Builds the shared cache service and C SDK. |
 | `MINIINFER_WITH_SPDK` | `ON` builds the independent SPDK reactor and bdev backend. Set `INFER_SPDK_ROOT` to an installed SDK or a compatible build tree. The SDK's link dependencies must be installed. |
 | `MINIINFER_NANO_BLAS` | Uses OpenBLAS when available through pkg-config. Set `OFF` for the scalar CPU kernel. |
 

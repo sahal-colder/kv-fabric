@@ -39,7 +39,7 @@ def connector():
     obj._lookups = {}
     obj._metrics = None
     obj._metrics_lock = Lock()
-    obj._tier = "cpu"
+    obj._tier = "shared"
     obj._scheduled_loads = []
     obj._receiving = {}
     obj._invalid = set()
@@ -165,23 +165,21 @@ def pipeline(connector):
         def synchronize(self):
             log.append(("stream_sync",))
             active.clear()
-    def load_owned(hashes, first, count, timeout, ptr):
+    def transfer(ids, hashes, first, count, ptr, timeout):
         assert ptr not in active, "host slot overwritten before its GPU copy completed"
         log.append(("fetch", first, count, ptr))
-        return count
+        return 0
     def load_async(slot, blocks, stream):
         ptr = slot[0].data_ptr()
         log.append(("enqueue", tuple(blocks), ptr))
         event = Event(ptr)
         pending.append(event)
         return event
-    connector._bridge = SimpleNamespace(chain=lambda _: ([], []), window=1,
-        spec=SimpleNamespace(layers=1, layer_bytes=4), load_owned=load_owned,
-        describe=lambda status: f"status {status}", transfer=lambda *a, **k: 0)
+    connector._bridge = SimpleNamespace(chain=lambda _: ([], []), window=2,
+        spec=SimpleNamespace(layers=1, layer_bytes=4),
+        describe=lambda status: f"status {status}", transfer=transfer)
     connector._cuda = SimpleNamespace(pages=2, load_async=load_async)
     connector._read_slots = [(Stage(4096),), (Stage(8192),)]
-    connector._rdma_pipeline = False
-    connector._direct_receive = False
     connector._load_ms = 10000
     connector._device = 0
     connector._load_stream = Stream()
@@ -204,21 +202,20 @@ def test_pipeline_overlaps_and_drains(pipeline):
 @pytest.mark.parametrize("failure", ["status", "fetch_exception", "enqueue_exception"])
 def test_pipeline_failure_drains_previous_copies(pipeline, failure):
     obj, item, log, active, _ = pipeline
-    owned = obj._bridge.load_owned
+    fetch = obj._bridge.transfer
     enqueue = obj._cuda.load_async
-    def load_owned(hashes, first, count, timeout, ptr):
+    def transfer(ids, hashes, first, count, ptr, timeout):
         if first == 5:
-            if failure == "status": return 0
+            if failure == "status": return 7
             if failure == "fetch_exception": raise ValueError("fetch failed")
-        return owned(hashes, first, count, timeout, ptr)
+        return fetch(ids, hashes, first, count, ptr, timeout)
     def load_async(slot, blocks, stream):
         result = enqueue(slot, blocks, stream)
         if blocks[0] == 2 and failure == "enqueue_exception":
             # Simulate H2D enqueued but event recording failing: stream drain is required.
             raise ValueError("event record failed")
         return result
-    obj._bridge.load_owned = load_owned
-    obj._bridge.transfer = lambda *a, **k: 7
+    obj._bridge.transfer = transfer
     obj._cuda.load_async = load_async
     if failure == "status": assert obj._load_pipeline(item) == ("status 7",0)
     else:
@@ -226,30 +223,15 @@ def test_pipeline_failure_drains_previous_copies(pipeline, failure):
     assert not active and log[-1] == ("stream_sync",)
 
 
-def test_pipeline_owned_miss_falls_back_with_correct_offsets(pipeline):
+def test_pipeline_chunks_shared_rpc_with_correct_offsets(pipeline):
     obj, item, log, active, _ = pipeline
-    calls = []
-    obj._bridge.load_owned = lambda *a: 1
-    obj._bridge.transfer = lambda ids, hashes, first, count, ptr, timeout, **kw: calls.append((first,count,ptr)) or 0
-    assert obj._load_pipeline(item) == (None,0)
-    assert calls == [(4,1,4100),(6,1,8196),(8,1,4100)]
+    obj._bridge.window = 1
+    assert obj._load_pipeline(item) == (None, 0)
+    assert [entry[1:] for entry in log if entry[0] == "fetch"] == [
+        (3, 1, 4096), (4, 1, 4100), (5, 1, 8192), (6, 1, 8196),
+        (7, 1, 4096), (8, 1, 4100), (9, 1, 8192),
+    ]
     assert not active
-
-
-def test_rdma_pipeline_keeps_direct_receive_path(pipeline):
-    obj, item, log, active, _ = pipeline
-    obj._rdma_pipeline = True
-    obj._read_chunk_pages = 2
-    def unexpected_owned(*args): raise AssertionError("RDMA must use direct receive")
-    def transfer(ids, hashes, first, count, ptr, timeout, *, direct):
-        assert direct
-        log.append(("direct",first,count,ptr))
-        return 0
-    obj._bridge.load_owned = unexpected_owned
-    obj._bridge.transfer = transfer
-    assert obj._load_pipeline(item) == (None,0)
-    assert [x[1:3] for x in log if x[0] == "direct"] == [(3,2),(5,2),(7,2),(9,1)]
-    assert not active and log[-1] == ("stream_sync",)
 
 
 def test_pipeline_timeout_still_drains(pipeline):

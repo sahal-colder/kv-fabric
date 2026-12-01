@@ -231,9 +231,9 @@ endif()
 install(TARGETS miniinfer_storage ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
 install(DIRECTORY "${PROJECT_SOURCE_DIR}/include/miniinfer" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
 
-if(MINIINFER_WITH_KVFABRIC)
+if(MINIINFER_WITH_KVFABRIC AND KVF_BUILD_LEGACY_PEER)
     add_library(miniinfer_remote STATIC remote/worker.c remote/transfer.c
-        remote/cache.c remote/peer.c remote/prefetch.c remote/remote_sock.c)
+        remote/cache.c remote/peer.c remote/prefetch.c)
     target_link_libraries(miniinfer_remote PUBLIC miniinfer_storage)
     target_compile_options(miniinfer_remote PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_definitions(miniinfer_remote PRIVATE KVF_HAS_RSOCKETS=${KVF_HAS_RSOCKETS})

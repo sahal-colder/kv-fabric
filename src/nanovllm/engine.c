@@ -121,10 +121,6 @@ static void free_requests(NvEngine *e) {
 int nv_engine_clear_requests(NvEngine *e) {
     if (nv_engine_has_work(e))
         return 0;
-#ifdef NANO_WITH_REMOTE_KV
-    if (e->remote)
-        nv_remote_detach_sequences(e->remote);
-#endif
     free_requests(e);
     return 1;
 }

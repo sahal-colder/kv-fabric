@@ -7,7 +7,7 @@
 #define MINIINFER_REMOTE_INTERNAL_H
 
 #include "miniinfer/remote_cache.h"
-#include "remote_sock.h"
+#include "../../control/socket.h"
 #include "../segment_pool.h"
 #include <pthread.h>
 #include <stdatomic.h>

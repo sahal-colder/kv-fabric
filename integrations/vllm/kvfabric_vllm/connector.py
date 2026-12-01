@@ -7,7 +7,6 @@ import logging
 import math
 import os
 from pathlib import Path
-import tempfile
 import time
 from threading import Lock
 
@@ -77,25 +76,19 @@ class KVFabricConnector(KVConnectorBase_V1):
             raise ValueError("restart_snapshot was removed; configure the online KV cache instead")
         self._lookup_ms = int(extra.get("lookup_timeout_ms", 300))
         self._load_ms = int(extra.get("load_timeout_ms", 10_000))
-        self._rdma_pipeline = bool(extra.get("rdma_pipeline", False))
         self._cuda_load_pipeline = bool(extra.get("cuda_load_pipeline", False))
-        self._direct_receive = bool(extra.get("direct_receive", self._rdma_pipeline))
-        self._read_chunk_pages = int(extra.get("read_chunk_pages", 32))
-        if not 1 <= self._read_chunk_pages <= 128:
-            raise ValueError("read_chunk_pages must be 1..128")
         self._save_prefix_pages = int(extra.get("save_prefix_tokens", 0)) // self._block
         self._disable_save = bool(extra.get("disable_save", False))
         self._snapshot_export = extra.get("snapshot_export_dir")
         self._verify = bool(extra.get("verify_gpu", False))
         self._metrics = extra.get("metrics_file")
         self._metrics_lock = Lock()
-        disk_dir = extra.get("disk_dir")
         shared_store = extra.get("shared_store")
-        if shared_store is not None and (not isinstance(shared_store, dict) or not shared_store.get("endpoint")):
-            raise ValueError("shared_store must specify an endpoint")
-        if shared_store and (disk_dir or self._rdma_pipeline or not extra.get("checkpoint_id")):
-            raise ValueError("shared_store requires immutable checkpoint_id, no local disk_dir, and TCP mode")
-        self._tier = "shared" if shared_store else "disk" if disk_dir else "cpu"
+        if not isinstance(shared_store, dict) or not shared_store.get("endpoint") or not extra.get("checkpoint_id"):
+            raise ValueError("KV-Fabric requires shared_store.endpoint and immutable checkpoint_id")
+        if extra.keys() & {"control", "disk_dir", "listen", "transport", "rdma_pipeline", "direct_receive"}:
+            raise ValueError("use shared_store.endpoint and shared_store.network for external KV")
+        self._tier = "shared"
         model = vllm_config.model_config
         tokenizer_file = Path(model.tokenizer or model.model) / "tokenizer.json"
         model_key = json.dumps(
@@ -105,13 +98,12 @@ class KVFabricConnector(KVConnectorBase_V1):
              self._layers, self._page_shape],
             sort_keys=True, default=str,
         )
-        # Keep source tiers homogeneous so a successfully committed page can be attributed.
         tenant = f"{extra.get('tenant', 'default')}:{self._tier}".encode()
         library = extra.get("library") or os.environ.get("KVF_VLLM_LIBRARY")
         if not library:
             raise ValueError("set KVF_VLLM_LIBRARY or connector extra_config.library")
         self._bridge = Bridge(
-            library, Spec(extra.get("control", "127.0.0.1:9000").encode(), model_key.encode(),
+            library, Spec(shared_store["endpoint"].encode(), model_key.encode(),
                           tenant, self._block, len(self._layers), page_bytes), shared_store
         )
         if not self._bridge.window or min(self._load_ms, self._lookup_ms) < 1:
@@ -129,19 +121,7 @@ class KVFabricConnector(KVConnectorBase_V1):
         self._receiving = {}
         self._invalid = set()
         if role == KVConnectorRole.WORKER:
-            disk_path = None
-            if disk_dir:
-                fd, disk_path = tempfile.mkstemp(prefix="kvfabric-", dir=disk_dir)
-                os.close(fd)
-            try:
-                self._io_mode = self._bridge.open(
-                    f"vllm-{os.getpid()}", os.fsencode(disk_path) if disk_path else None,
-                    int(extra.get("cache_pages", 2048)), int(extra.get("io_depth", 4)),
-                    extra.get("listen"), extra.get("transport"), self._load_ms,
-                )
-            finally:
-                if disk_path:
-                    os.unlink(disk_path)
+            self._io_mode = self._bridge.open(None, None, 0, 0)
             self._record("backend", io_mode=self._io_mode)
 
     def _record(self, event, **data):
@@ -268,7 +248,7 @@ class KVFabricConnector(KVConnectorBase_V1):
             self._load_stream.wait_stream(torch.cuda.current_stream(self._device))
             self._read_slot = self._cuda.slot()
             self._read_slots = ([self._read_slot, self._cuda.slot()]
-                                if self._rdma_pipeline or self._cuda_load_pipeline else [self._read_slot])
+                                if self._cuda_load_pipeline else [self._read_slot])
             self._write_stream = torch.cuda.Stream(device=self._device)
             self._publisher = ThreadPoolExecutor(max_workers=1, thread_name_prefix="kvfabric-publish")
             self._write_slots = [(self._cuda.slot(), None) for _ in range(4)]
@@ -295,7 +275,7 @@ class KVFabricConnector(KVConnectorBase_V1):
         return result
 
     def _load_impl(self, item):
-        if self._rdma_pipeline or (self._cuda and self._cuda_load_pipeline):
+        if self._cuda and self._cuda_load_pipeline:
             return self._load_pipeline(item)
         ids, hashes = self._bridge.chain(item.tokens)
         deadline = time.monotonic() + self._load_ms / 1000
@@ -306,21 +286,10 @@ class KVFabricConnector(KVConnectorBase_V1):
             for start in range(0, len(item.blocks), window):
                 fetch_start = time.perf_counter()
                 blocks = item.blocks[start:start + window]
-                loaded = 0
-                if self._cuda:
-                    loaded = self._bridge.load_owned(
-                        hashes, item.first + start, len(blocks), self._remaining_ms(deadline), stage.data_ptr()
-                    )
+                error = self._fetch(ids, hashes, item.first + start, len(blocks), stage, deadline)
+                if error:
+                    return error, blocks_checked
                 page_bytes = self._bridge.spec.layers * self._bridge.spec.layer_bytes
-                for offset in range(loaded, len(blocks), self._bridge.window):
-                    status = self._bridge.transfer(
-                        ids, hashes, item.first + start + offset,
-                        min(self._bridge.window, len(blocks) - offset),
-                        stage.data_ptr() + offset * page_bytes, self._remaining_ms(deadline),
-                        direct=self._direct_receive
-                    )
-                    if status:
-                        return self._bridge.describe(status), blocks_checked
                 fetch_end = time.perf_counter()
                 if self._cuda:
                     self._cuda.load(self._read_slot, blocks, self._load_stream)
@@ -346,6 +315,20 @@ class KVFabricConnector(KVConnectorBase_V1):
                     return "timeout", blocks_checked
         return None, blocks_checked
 
+    def _fetch(self, ids, hashes, first, pages, stage, deadline):
+        page_bytes = self._bridge.spec.layers * self._bridge.spec.layer_bytes
+        for offset in range(0, pages, self._bridge.window):
+            timeout = self._remaining_ms(deadline)
+            if not timeout:
+                return "timeout"
+            status = self._bridge.transfer(
+                ids, hashes, first + offset, min(self._bridge.window, pages - offset),
+                stage.data_ptr() + offset * page_bytes, timeout
+            )
+            if status:
+                return self._bridge.describe(status)
+        return None
+
     def _load_pipeline(self, item):
         if not self._cuda:
             raise RuntimeError("Load pipeline requires CUDA page packing")
@@ -354,8 +337,7 @@ class KVFabricConnector(KVConnectorBase_V1):
         pending = [None, None]
         checked = 0
         page_bytes = self._bridge.spec.layers * self._bridge.spec.layer_bytes
-        window = (min(self._read_chunk_pages, self._cuda.pages)
-                  if self._rdma_pipeline else self._cuda.pages)
+        window = self._cuda.pages
         with gpu_sync_allowed(), torch.cuda.device(self._device), torch.cuda.stream(self._load_stream):
             try:
                 for chunk, start in enumerate(range(0, len(item.blocks), window)):
@@ -366,24 +348,10 @@ class KVFabricConnector(KVConnectorBase_V1):
                             pending[index].synchronize()
                     blocks = item.blocks[start:start + window]
                     begin = time.perf_counter_ns()
-                    status = 0
-                    if self._rdma_pipeline:
-                        with nvtx.annotate("kvfabric.rdma.chunk"):
-                            status = self._bridge.transfer(ids, hashes, item.first + start,
-                                len(blocks), slot[0].data_ptr(), self._remaining_ms(deadline), direct=True)
-                    else:
-                        loaded = self._bridge.load_owned(hashes, item.first + start, len(blocks),
-                            self._remaining_ms(deadline), slot[0].data_ptr())
-                        for offset in range(loaded, len(blocks), self._bridge.window):
-                            status = self._bridge.transfer(ids, hashes, item.first + start + offset,
-                                min(self._bridge.window, len(blocks) - offset),
-                                slot[0].data_ptr() + offset * page_bytes,
-                                self._remaining_ms(deadline), direct=self._direct_receive)
-                            if status:
-                                break
+                    error = self._fetch(ids, hashes, item.first + start, len(blocks), slot[0], deadline)
                     end = time.perf_counter_ns()
-                    if status:
-                        return self._bridge.describe(status), checked
+                    if error:
+                        return error, checked
                     pending[index] = self._cuda.load_async(slot, blocks, self._load_stream)
                     if self._verify:
                         pending[index].synchronize()
@@ -393,7 +361,7 @@ class KVFabricConnector(KVConnectorBase_V1):
                                     return "GPU block mismatch", checked
                                 checked += 1
                     if os.environ.get("KVF_PERF_TRACE") == "1":
-                        self._record("rdma_chunk" if self._rdma_pipeline else "load_chunk",
+                        self._record("load_chunk",
                             request_id=item.request_id, start=start,
                             pages=len(blocks), payload_bytes=len(blocks)*page_bytes,
                             begin_ns=begin, end_ns=end, receive_ms=(end-begin)/1e6)

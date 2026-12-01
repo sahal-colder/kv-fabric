@@ -9,6 +9,7 @@
     "tenant": "shared-model-group",
     "shared_store": {
       "endpoint": "127.0.0.1:9100",
+      "network": "tcp",
       "timeout_ms": 1000
     },
     "lookup_timeout_ms": 300,

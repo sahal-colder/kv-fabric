@@ -9,7 +9,6 @@
 #include "nano_tcp.h"
 #endif
 #ifdef NANO_WITH_REMOTE_KV
-#include "miniinfer/remote_cache.h"
 #endif
 #ifdef NANO_WITH_STORAGE
 #include "miniinfer/model_mapping.h"
@@ -80,18 +79,15 @@ static void usage(FILE *file) {
 #endif
 #ifdef NANO_WITH_REMOTE_KV
     fputs(
-        "  --remote-kv                enable cross-worker KV prefix reuse\n"
-        "  --kv-control-endpoint IP:PORT    directory (default 127.0.0.1:9000)\n"
-        "  --kv-listen-endpoint IP:PORT     worker bind (default 127.0.0.1:0)\n"
-        "  --kv-advertise-endpoint IP:PORT  reachable worker address\n"
-        "  --kv-transport tcp|rdma  worker data transport (default tcp)\n"
-        "  --[no-]kv-rdma-fallback  allow TCP fallback when RDMA is selected (default on)\n"
+        "  --remote-kv                enable shared KV prefix reuse\n"
+        "  --kv-cache-endpoint IP:PORT shared service (default 127.0.0.1:9100)\n"
+        "  --kv-transport tcp|rdma    shared cache transport (default tcp)\n"
         "  --kv-tenant NAME           cache namespace (default default)\n"
         "  --kv-page-size N           tokens per page, same as --block-size\n"
-        "  --kv-cache-capacity N      worker export pages (default --blocks)\n"
+        "  --kv-cache-capacity N      pending write pages (default 32)\n"
+        "  --kv-save-prefix-tokens N  write back up to N prefix tokens\n"
         "  --kv-prefetch-timeout MS   timeout in milliseconds (default 1000)\n"
         "  --kv-publish-generated    export complete pages of forwarded generated tokens\n"
-        "  --kv-worker-name NAME      override the worker registry name\n"
         "  --kv-tp-size N --kv-pp-size N    Nano-VLLM supports 1 for both\n", file);
 #endif
 #ifdef NANO_WITH_STORAGE
@@ -119,17 +115,16 @@ static int integer(const char *s) {
 
 #ifdef NANO_WITH_REMOTE_KV
 static int parse_remote(NvRemoteOptions *o, const char *flag, const char *value) {
-    if (strcmp(flag, "--kv-control-endpoint") == 0)
-        o->control_endpoint = value;
-    else if (strcmp(flag, "--kv-listen-endpoint") == 0)
-        o->listen_endpoint = value;
-    else if (strcmp(flag, "--kv-advertise-endpoint") == 0)
-        o->advertise_endpoint = value;
+    if (strcmp(flag, "--kv-cache-endpoint") == 0)
+        o->cache_endpoint = value;
     else if (strcmp(flag, "--kv-transport") == 0) {
-        if (mi_remote_transport_parse(value, &o->transport_mode) != KVF_OK)
+        if (!strcmp(value, "tcp"))
+            o->transport_mode = KVF_TRANSPORT_TCP;
+        else if (!strcmp(value, "rdma"))
+            o->transport_mode = KVF_TRANSPORT_RDMA_RSOCKET;
+        else
             nv_fatal("--kv-transport must be tcp or rdma");
-    }
-    else if (strcmp(flag, "--kv-tenant") == 0)
+    } else if (strcmp(flag, "--kv-tenant") == 0)
         o->tenant = value;
     else if (strcmp(flag, "--kv-page-size") == 0)
         o->page_size = (unsigned)integer(value);
@@ -137,8 +132,8 @@ static int parse_remote(NvRemoteOptions *o, const char *flag, const char *value)
         o->cache_capacity = (unsigned)integer(value);
     else if (strcmp(flag, "--kv-prefetch-timeout") == 0)
         o->prefetch_timeout_ms = (unsigned)integer(value);
-    else if (strcmp(flag, "--kv-worker-name") == 0)
-        o->worker_name = value;
+    else if (strcmp(flag, "--kv-save-prefix-tokens") == 0)
+        o->save_prefix_tokens = (unsigned)integer(value);
     else if (strcmp(flag, "--kv-tp-size") == 0)
         o->tp_size = (unsigned)integer(value);
     else if (strcmp(flag, "--kv-pp-size") == 0)
@@ -445,11 +440,6 @@ int nv_cli_run(int argc, char **argv) {
             remote.publish_generated = remote_configured = 1;
             continue;
         }
-        if (!strcmp(flag, "--kv-rdma-fallback") || !strcmp(flag, "--no-kv-rdma-fallback")) {
-            remote.rdma_strict = !strcmp(flag, "--no-kv-rdma-fallback");
-            remote_configured = 1;
-            continue;
-        }
 #endif
         if (strcmp(flag, "--remote-kv") == 0) {
 #ifdef NANO_WITH_REMOTE_KV
@@ -571,7 +561,7 @@ int nv_cli_run(int argc, char **argv) {
         int status = nv_engine_enable_remote(&engine, &tokenizer, remote);
         if (status < 0)
             nv_fatal("invalid remote KV options or unsupported layout; see --help");
-        if (!status && remote.transport_mode == KVF_TRANSPORT_RDMA_RSOCKET && remote.rdma_strict) {
+        if (!status && remote.transport_mode == KVF_TRANSPORT_RDMA_RSOCKET) {
             fputs("remote KV could not start with required RDMA transport\n", stderr);
             ok = 0;
             goto done;

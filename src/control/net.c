@@ -1,9 +1,9 @@
 /*
- * TCP framing and bounded listeners. Servers own listening and accepted sockets.
+ * Wire framing and bounded listeners. Servers own listening and accepted sockets.
  * Frames borrow bytes only for the call. No Directory/Storage locks enter this layer.
  */
 #define _GNU_SOURCE
-#include "kvfabric/wire.h"
+#include "socket.h"
 #include <arpa/inet.h>
 #include <errno.h>
 #include <limits.h>
@@ -18,16 +18,21 @@
 #include <time.h>
 #include <unistd.h>
 
+#if KVF_HAS_RSOCKETS
+#include <rdma/rsocket.h>
+#endif
+
 #define KVF_MAGIC UINT32_C(0x4b564631)
 
 struct kvf_server {
-    struct sockaddr_in address;
-    int fd;
+    kvf_endpoint endpoint;
+    mi_remote_socket listener;
     unsigned started;
     uint32_t timeout_ms;
     atomic_int stopping;
     pthread_mutex_t accept_lock;  /* Only one listener lane polls the accept queue at a time. */
-    kvf_connection_fn handle;
+    kvf_connection_fn handle_tcp;
+    kvf_socket_connection_fn handle;
     void *context;
     struct lane {
         pthread_t thread;
@@ -95,12 +100,18 @@ kvf_status kvf_connect(kvf_endpoint ep, uint64_t deadline, int *out) {
     return st;
 }
 
-static kvf_status receive(int fd, void *dst, size_t size, uint64_t deadline, uint64_t *received) {
+static kvf_status receive(mi_remote_socket socket, void *dst, size_t size, uint64_t deadline, uint64_t *received) {
     size_t offset = 0;
     while (offset < size) {
         if (deadline <= kvf_now_ms())
             return KVF_TIMEOUT;
-        ssize_t n = recv(fd, (uint8_t *)dst + offset, size - offset, MSG_DONTWAIT);
+        ssize_t n =
+#if KVF_HAS_RSOCKETS
+            socket.transport == KVF_TRANSPORT_RDMA_RSOCKET
+                ? rrecv(socket.fd, (uint8_t *)dst + offset, size - offset, MSG_DONTWAIT)
+                :
+#endif
+            recv(socket.fd, (uint8_t *)dst + offset, size - offset, MSG_DONTWAIT);
         if (n > 0) {
             offset += (size_t)n;
             if (received)
@@ -113,7 +124,7 @@ static kvf_status receive(int fd, void *dst, size_t size, uint64_t deadline, uin
             continue;
         if (errno != EAGAIN && errno != EWOULDBLOCK)
             return KVF_IO;
-        kvf_status st = wait_for(fd, POLLIN, deadline);
+        kvf_status st = remote_wait(socket, POLLIN, deadline);
         if (st != KVF_OK)
             return st;
     }
@@ -156,7 +167,7 @@ kvf_status kvf_frame_encode_header(kvf_frame f, const void *payload, uint8_t hea
     return KVF_OK;
 }
 
-kvf_status kvf_send_frame(int fd, kvf_frame f, const void *payload, uint64_t deadline) {
+kvf_status kvf_socket_send_frame(mi_remote_socket socket, kvf_frame f, const void *payload, uint64_t deadline) {
     uint8_t header[KVF_HEADER_BYTES];
     kvf_status encoded = kvf_frame_encode_header(f, payload, header);
     if (encoded != KVF_OK)
@@ -166,7 +177,13 @@ kvf_status kvf_send_frame(int fd, kvf_frame f, const void *payload, uint64_t dea
     while (msg.msg_iovlen) {
         if (deadline <= kvf_now_ms())
             return KVF_TIMEOUT;
-        ssize_t n = sendmsg(fd, &msg, MSG_NOSIGNAL | MSG_DONTWAIT);
+        ssize_t n =
+#if KVF_HAS_RSOCKETS
+            socket.transport == KVF_TRANSPORT_RDMA_RSOCKET
+                ? rsend(socket.fd, msg.msg_iov->iov_base, msg.msg_iov->iov_len, MSG_NOSIGNAL | MSG_DONTWAIT)
+                :
+#endif
+            sendmsg(socket.fd, &msg, MSG_NOSIGNAL | MSG_DONTWAIT);
         if (n > 0) {
             size_t consumed = (size_t)n;
             while (msg.msg_iovlen && consumed >= msg.msg_iov->iov_len) {
@@ -181,12 +198,16 @@ kvf_status kvf_send_frame(int fd, kvf_frame f, const void *payload, uint64_t dea
         } else if (n == 0 || (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK)) {
             return KVF_IO;
         } else if (errno != EINTR) {
-            kvf_status st = wait_for(fd, POLLOUT, deadline);
+            kvf_status st = remote_wait(socket, POLLOUT, deadline);
             if (st != KVF_OK)
                 return st;
         }
     }
     return KVF_OK;
+}
+
+kvf_status kvf_send_frame(int fd, kvf_frame frame, const void *payload, uint64_t deadline) {
+    return kvf_socket_send_frame((mi_remote_socket){fd, KVF_TRANSPORT_TCP}, frame, payload, deadline);
 }
 
 kvf_status kvf_frame_decode_header(const uint8_t header[KVF_HEADER_BYTES], kvf_frame *frame,
@@ -219,13 +240,13 @@ kvf_status kvf_frame_decode_header(const uint8_t header[KVF_HEADER_BYTES], kvf_f
     return KVF_OK;
 }
 
-static kvf_status recv_frame(int fd, kvf_frame *frame, void *payload, size_t capacity,
+kvf_status kvf_socket_recv_frame(mi_remote_socket socket, kvf_frame *frame, void *payload, size_t capacity,
                              uint64_t deadline, kvf_receive_timing *timing) {
     if (!frame)
         return KVF_INVALID;
     uint8_t header[KVF_HEADER_BYTES];
     uint64_t start = timing ? kvf_now_ns() : 0;
-    kvf_status st = receive(fd, header, sizeof(header), deadline, NULL);
+    kvf_status st = receive(socket, header, sizeof(header), deadline, NULL);
     if (timing) {
         uint64_t elapsed = kvf_now_ns() - start;
         timing->net_recv_ns += elapsed;
@@ -241,7 +262,7 @@ static kvf_status recv_frame(int fd, kvf_frame *frame, void *payload, size_t cap
     if (f.size > capacity || (f.size && !payload))
         return KVF_PROTOCOL;
     start = timing ? kvf_now_ns() : 0;
-    st = receive(fd, payload, f.size, deadline, timing ? &timing->received_bytes : NULL);
+    st = receive(socket, payload, f.size, deadline, timing ? &timing->received_bytes : NULL);
     if (timing)
         timing->net_recv_ns += kvf_now_ns() - start;
     if (st != KVF_OK)
@@ -257,10 +278,10 @@ static kvf_status recv_frame(int fd, kvf_frame *frame, void *payload, size_t cap
 }
 
 kvf_status kvf_recv_frame(int fd, kvf_frame *frame, void *payload, size_t capacity, uint64_t deadline) {
-    return recv_frame(fd, frame, payload, capacity, deadline, NULL);
+    return kvf_socket_recv_frame((mi_remote_socket){fd, KVF_TRANSPORT_TCP}, frame, payload, capacity, deadline, NULL);
 }
 
-kvf_status kvf_rpc_on_timed(int fd, kvf_opcode op, const kvf_writer *request,
+kvf_status kvf_socket_rpc(mi_remote_socket socket, kvf_opcode op, const kvf_writer *request,
                             void *reply, size_t capacity, size_t *reply_size, uint64_t deadline,
                             kvf_receive_timing *timing) {
     static _Atomic uint64_t next = 1;
@@ -269,9 +290,9 @@ kvf_status kvf_rpc_on_timed(int fd, kvf_opcode op, const kvf_writer *request,
         return KVF_INVALID;
     uint64_t id = atomic_fetch_add_explicit(&next, 1, memory_order_relaxed);
     kvf_frame f = {.opcode = op, .request_id = id, .size = request ? (uint32_t)request->size : 0};
-    kvf_status st = kvf_send_frame(fd, f, request ? request->buffer : NULL, deadline);
+    kvf_status st = kvf_socket_send_frame(socket, f, request ? request->buffer : NULL, deadline);
     if (st == KVF_OK)
-        st = recv_frame(fd, &f, reply, capacity, deadline, timing);
+        st = kvf_socket_recv_frame(socket, &f, reply, capacity, deadline, timing);
     if (st != KVF_OK)
         return st;
     if (!f.response || f.opcode != op || f.request_id != id)
@@ -279,6 +300,13 @@ kvf_status kvf_rpc_on_timed(int fd, kvf_opcode op, const kvf_writer *request,
     if (reply_size)
         *reply_size = f.size;
     return f.status;
+}
+
+kvf_status kvf_rpc_on_timed(int fd, kvf_opcode op, const kvf_writer *request,
+                            void *reply, size_t capacity, size_t *reply_size, uint64_t deadline,
+                            kvf_receive_timing *timing) {
+    return kvf_socket_rpc((mi_remote_socket){fd, KVF_TRANSPORT_TCP}, op, request, reply, capacity,
+                          reply_size, deadline, timing);
 }
 
 kvf_status kvf_rpc_on(int fd, kvf_opcode op, const kvf_writer *request,
@@ -310,14 +338,14 @@ static void *serve(void *arg) {
             pthread_mutex_unlock(&s->accept_lock);
             break;
         }
-        if (wait_for(s->fd, POLLIN, kvf_now_ms() + 100) != KVF_OK) {
+        if (remote_wait(s->listener, POLLIN, kvf_now_ms() + 100) != KVF_OK) {
             pthread_mutex_unlock(&s->accept_lock);
             continue;
         }
-        int fd = accept4(s->fd, NULL, NULL, SOCK_NONBLOCK | SOCK_CLOEXEC);
-        int accept_error = fd < 0 ? errno : 0;
+        mi_remote_socket socket = remote_accept(s->listener);
+        int accept_error = socket.fd < 0 ? errno : 0;
         pthread_mutex_unlock(&s->accept_lock);
-        if (fd < 0) {
+        if (socket.fd < 0) {
             if (accept_error == EINTR || accept_error == EAGAIN || accept_error == EWOULDBLOCK ||
                 accept_error == ECONNABORTED)
                 continue;
@@ -325,17 +353,21 @@ static void *serve(void *arg) {
             nanosleep(&delay, NULL);
             continue;
         }
-        int enabled = 1;
-        if (setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &enabled, sizeof(enabled)) == 0)
-            s->handle(s->context, lane->index, fd, kvf_now_ms() + s->timeout_ms);
-        close(fd);
+        uint64_t deadline = kvf_now_ms() + s->timeout_ms;
+        if (s->handle)
+            s->handle(s->context, lane->index, socket, deadline);
+        else
+            s->handle_tcp(s->context, lane->index, socket.fd, deadline);
+        remote_close(socket);
     }
     return NULL;
 }
 
-kvf_status kvf_server_start(kvf_endpoint listen_on, unsigned lanes, uint32_t timeout_ms,
-                             kvf_connection_fn handle, void *context, kvf_server **out) {
-    if (!lanes || lanes > 64 || !timeout_ms || timeout_ms > 30000 || !handle || !out)
+static kvf_status server_start(kvf_endpoint listen_on, kvf_transport transport, unsigned lanes,
+                               uint32_t timeout_ms, kvf_connection_fn handle_tcp,
+                               kvf_socket_connection_fn handle, void *context, kvf_server **out) {
+    if (!lanes || lanes > 64 || !timeout_ms || timeout_ms > 30000 ||
+        (!handle && !handle_tcp) || !out)
         return KVF_INVALID;
     kvf_server *s = calloc(1, sizeof(*s) + lanes * sizeof(*s->lane));
     if (!s)
@@ -344,18 +376,15 @@ kvf_status kvf_server_start(kvf_endpoint listen_on, unsigned lanes, uint32_t tim
         free(s);
         return KVF_INTERNAL;
     }
-    s->fd = socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
-    s->address = address_for(listen_on);
+    s->listener.fd = -1;
+    s->endpoint = listen_on;
+    s->handle_tcp = handle_tcp;
     s->handle = handle;
     s->context = context;
     s->timeout_ms = timeout_ms;
     atomic_init(&s->stopping, 0);
-    int enabled = 1;
-    socklen_t len = sizeof(s->address);
-    kvf_status st = KVF_IO;
-    if (s->fd < 0 || setsockopt(s->fd, SOL_SOCKET, SO_REUSEADDR, &enabled, sizeof(enabled)) < 0 ||
-        bind(s->fd, (struct sockaddr *)&s->address, len) < 0 ||
-        listen(s->fd, (int)lanes) < 0 || getsockname(s->fd, (struct sockaddr *)&s->address, &len) < 0)
+    kvf_status st = remote_listen(&s->endpoint, lanes, transport, &s->listener);
+    if (st != KVF_OK)
         goto failed;
 
     st = KVF_INTERNAL;
@@ -374,10 +403,19 @@ failed:
     return st;
 }
 
+kvf_status kvf_server_start(kvf_endpoint endpoint, unsigned lanes, uint32_t timeout,
+                             kvf_connection_fn handle, void *context, kvf_server **out) {
+    return server_start(endpoint, KVF_TRANSPORT_TCP, lanes, timeout, handle, NULL, context, out);
+}
+
+kvf_status kvf_socket_server_start(kvf_endpoint endpoint, kvf_transport transport, unsigned lanes,
+                                   uint32_t timeout, kvf_socket_connection_fn handle, void *context,
+                                   kvf_server **out) {
+    return server_start(endpoint, transport, lanes, timeout, NULL, handle, context, out);
+}
+
 kvf_endpoint kvf_server_endpoint(const kvf_server *s) {
-    kvf_endpoint e = {.port = ntohs(s->address.sin_port)};
-    memcpy(e.ipv4, &s->address.sin_addr, sizeof(e.ipv4));
-    return e;
+    return s->endpoint;
 }
 
 void kvf_server_stop(kvf_server *s) {
@@ -386,8 +424,7 @@ void kvf_server_stop(kvf_server *s) {
     atomic_store_explicit(&s->stopping, 1, memory_order_release);
     for (unsigned i = 0; i < s->started; ++i)
         pthread_join(s->lane[i].thread, NULL);
-    if (s->fd >= 0)
-        close(s->fd);
+    remote_close(s->listener);
     pthread_mutex_destroy(&s->accept_lock);
     free(s);
 }

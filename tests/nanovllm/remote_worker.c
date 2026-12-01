@@ -1,7 +1,6 @@
 /* An independent Worker process driven through the Nano-VLLM scheduling API. */
 #define _POSIX_C_SOURCE 200809L
 #include "nano_cache.h"
-#include "miniinfer/remote_cache.h"
 #ifdef NANO_WITH_CUDA
 #include <cuda_runtime_api.h>
 #endif
@@ -209,7 +208,7 @@ static void request(NvEngine *e, NvTokenizer *t, int max_new, size_t gpu_free_in
     size_t sample_count;
     const uint64_t *samples = nv_engine_remote_take_transfer_samples(e, &sample_count);
     if (sample_count != after.remote_transfer_samples - before.remote_transfer_samples)
-        nv_fatal("incomplete page transfer trace");
+        nv_fatal("incomplete fetch trace");
     printf(",\"page_transfer_ns\":[");
     for (size_t i = 0; i < sample_count; ++i)
         printf("%s%" PRIu64, i ? "," : "", samples[i]);
@@ -218,9 +217,9 @@ static void request(NvEngine *e, NvTokenizer *t, int max_new, size_t gpu_free_in
 }
 
 int main(int argc, char **argv) {
-    if (argc != 15)
-        nv_fatal("test worker expects MODEL TOKENIZER DEVICE MODE CONTROL LISTEN ADVERTISE NAME TENANT PAGE BLOCKS CAPACITY TIMEOUT NEW");
-    NvOptions options = {.block_size = atoi(argv[10]), .num_blocks = atoi(argv[11]),
+    if (argc != 11)
+        nv_fatal("test worker expects MODEL TOKENIZER DEVICE MODE CACHE TENANT PAGE BLOCKS TIMEOUT NEW");
+    NvOptions options = {.block_size = atoi(argv[7]), .num_blocks = atoi(argv[8]),
         .max_sequences = 4, .token_budget = 16, .max_requests = 4096,
         .prefix_cache = strcmp(argv[4], "cold") != 0};
     const int use_cuda = strcmp(argv[3], "cuda") == 0;
@@ -249,20 +248,13 @@ int main(int argc, char **argv) {
     if (strcmp(argv[4], "remote") == 0) {
         NvRemoteOptions remote;
         nv_remote_options_defaults(&remote);
-        remote.control_endpoint = argv[5];
-        remote.listen_endpoint = argv[6];
-        remote.advertise_endpoint = strcmp(argv[7], "-") ? argv[7] : NULL;
-        remote.worker_name = argv[8];
-        remote.tenant = argv[9];
-        remote.cache_capacity = (unsigned)atoi(argv[12]);
-        remote.prefetch_timeout_ms = (unsigned)atoi(argv[13]);
+        remote.cache_endpoint = argv[5];
+        remote.tenant = argv[6];
+        remote.prefetch_timeout_ms = (unsigned)atoi(argv[9]);
         remote.transfer_sample_capacity = (size_t)options.max_sequences * (size_t)options.num_blocks;
-        const char *generated = getenv("NV_TEST_PUBLISH_GENERATED");
-        remote.publish_generated = generated && strcmp(generated, "1") == 0;
         const char *transport = getenv("NV_TEST_KV_TRANSPORT");
-        if (transport && mi_remote_transport_parse(transport, &remote.transport_mode) != KVF_OK)
-            nv_fatal("invalid test transport");
-        remote.rdma_strict = 1;
+        if (transport && !strcmp(transport, "rdma"))
+            remote.transport_mode = KVF_TRANSPORT_RDMA_RSOCKET;
         if (nv_engine_enable_remote(&engine, &tokenizer, remote) != 1)
             nv_fatal("could not start Nano-VLLM KV worker");
     }
@@ -275,7 +267,7 @@ int main(int argc, char **argv) {
         char *state;
         char *command = strtok_r(line, "\t\r\n", &state);
         if (command)
-            request(&engine, &tokenizer, atoi(argv[14]), gpu_free_initial, command, state);
+            request(&engine, &tokenizer, atoi(argv[10]), gpu_free_initial, command, state);
     }
     free(line);
     nv_engine_free(&engine);

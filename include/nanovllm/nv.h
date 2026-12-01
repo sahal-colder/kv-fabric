@@ -250,16 +250,14 @@ typedef struct {
 } NvOptions;
 
 typedef struct {
-    const char *control_endpoint, *listen_endpoint, *advertise_endpoint;
-    const char *tenant, *worker_name;
-    unsigned page_size, cache_capacity, prefetch_timeout_ms;
+    const char *cache_endpoint, *tenant;
+    unsigned page_size, cache_capacity, prefetch_timeout_ms, save_prefix_tokens;
     unsigned tp_size, pp_size;
-    /* Optional capacity for individual verified page transfer samples. */
+    /* Optional capacity for verified prefix fetch samples. */
     size_t transfer_sample_capacity;
     int publish_generated;
 #ifdef NANO_WITH_REMOTE_KV
     kvf_transport transport_mode;
-    int rdma_strict;
 #endif
 } NvRemoteOptions;
 
@@ -317,9 +315,9 @@ void nv_remote_options_defaults(NvRemoteOptions *options);
 /* Call before adding requests. Returns 1 on success, 0 if unavailable, -1 for invalid options. */
 int nv_engine_enable_remote(NvEngine *engine, const NvTokenizer *tokenizer, NvRemoteOptions options);
 void nv_engine_remote_stats(const NvEngine *engine, NvRemoteStats *out);
-/* Drain the recorded page durations. The returned view lasts until the next engine call. */
+/* Drain the recorded successful transfer durations. The returned view lasts until the next engine call. */
 const uint64_t *nv_engine_remote_take_transfer_samples(NvEngine *engine, size_t *count);
-/* Wait for queued exports and invalidations outside the scheduling loop. */
+/* Wait for queued cache writes outside the scheduling loop. */
 void nv_engine_remote_flush(NvEngine *engine);
 #endif
 

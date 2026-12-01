@@ -17,6 +17,8 @@ class SharedStore:
         self.client = (C.c_ubyte * 16).from_buffer_copy(os.urandom(16))
         self.space = (C.c_ubyte * 32)()
         self.bytes = spec.layers * spec.layer_bytes
+        if self.bytes % 4096 or not 0 < self.bytes <= 1024 * 1024:
+            raise ValueError("shared KV pages must be 4 KiB aligned and at most 1 MiB")
         lib.kvf_vllm_namespace.argtypes = [C.c_void_p, C.c_void_p]
         lib.kvf_vllm_namespace.restype = C.c_int
         if lib.kvf_vllm_namespace(C.byref(spec), self.space):
@@ -33,6 +35,12 @@ class SharedStore:
         flags = {"oneshot": 0, "connection": 1, "buffers": 2, "reuse": 3}.get(mode)
         if flags is None:
             raise ValueError("shared_store.transport must be oneshot, connection, buffers or reuse")
+        network = options.get("network", "tcp")
+        if network not in ("tcp", "rdma"):
+            raise ValueError("shared_store.network must be tcp or rdma")
+        self.network = network
+        if network == "rdma" and not hasattr(lib, "kvf_cache_client_create_transport"):
+            raise ValueError("this library lacks shared-cache RDMA support")
         if hasattr(lib, "kvf_cache_client_create"):
             lib.kvf_cache_client_create.argtypes = [C.c_char_p, C.c_uint, C.c_uint, C.POINTER(C.c_void_p)]
             lib.kvf_cache_client_create.restype = C.c_int
@@ -42,8 +50,17 @@ class SharedStore:
             lib.kvf_cache_client_destroy.restype = None
             lib.kvf_cache_client_stats.argtypes = [C.c_void_p, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
             lib.kvf_cache_client_stats.restype = C.c_int
-            if lib.kvf_cache_client_create(self.endpoint, flags, 4, C.byref(self.context)):
-                raise ValueError("invalid shared_store endpoint or client pool")
+            if network == "rdma":
+                create = lib.kvf_cache_client_create_transport
+                create.argtypes = [C.c_char_p, C.c_uint, C.c_uint, C.c_int, C.POINTER(C.c_void_p)]
+                create.restype = C.c_int
+                lib.kvf_cache_stats_transport.argtypes = [C.c_char_p, C.c_int] + lib.kvf_cache_stats.argtypes[1:]
+                lib.kvf_cache_stats_transport.restype = C.c_int
+                status = create(self.endpoint, flags, 4, 1, C.byref(self.context))
+            else:
+                status = lib.kvf_cache_client_create(self.endpoint, flags, 4, C.byref(self.context))
+            if status:
+                raise ValueError(f"invalid or unavailable shared cache transport/endpoint (status {status})")
         elif mode != "oneshot":
             # Old frozen binaries are retained for the measured baseline.
             raise ValueError("this library requires shared_store.transport=oneshot")
@@ -69,7 +86,10 @@ class SharedStore:
     def stats(self):
         data = C.create_string_buffer(8192)
         size = C.c_size_t()
-        status = self.lib.kvf_cache_stats(self.endpoint, self.timeout, data, len(data), C.byref(size))
+        if self.network == "rdma":
+            status = self.lib.kvf_cache_stats_transport(self.endpoint, 1, self.timeout, data, len(data), C.byref(size))
+        else:
+            status = self.lib.kvf_cache_stats(self.endpoint, self.timeout, data, len(data), C.byref(size))
         if status == 1:
             raise ValueError("shared_store.endpoint must be an IPv4 address and port")
         if status:

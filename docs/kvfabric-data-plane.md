@@ -1,5 +1,7 @@
 # KV-Fabric 数据面部署与复测
 
+> 本文记录旧 Peer C SDK 的对照路径（`KVF_BUILD_LEGACY_PEER=ON`）。当前推理接入见[共享服务指南](SHARED-KV-SERVICE.md)。
+
 ```text
                    kvfabricd
                 ↗ 元数据 RPC ↖

@@ -1,13 +1,15 @@
 #define _POSIX_C_SOURCE 200809L
 #include "kvfabric/vllm_bridge.h"
+#include "../control/socket.h"
+#include <string.h>
+
+#ifdef KVF_LEGACY_PEER
 #include "miniinfer/remote_cache.h"
-#include "../worker/remote/remote_sock.h"
 #include <nvtx3/nvToolsExt.h>
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 struct kvf_vllm_worker {
     mi_mempool *pool;
@@ -18,6 +20,7 @@ struct kvf_vllm_worker {
     size_t window;
     unsigned read_lanes;
 };
+#endif
 
 static kvf_status identity_for(const kvf_vllm_spec *spec, kvf_identity *identity) {
     static const char layout[] = "vLLM V1 BF16: each layer K,V[token,kv_head,head_dim]; le";
@@ -63,6 +66,7 @@ kvf_status kvf_vllm_hashes(const kvf_vllm_spec *spec, const int32_t *tokens,
     return st;
 }
 
+#ifdef KVF_LEGACY_PEER
 kvf_status kvf_vllm_lookup(const kvf_vllm_spec *spec, const kvf_hash *hashes,
                           size_t pages, uint32_t timeout_ms, size_t *matched) {
     if (!hashes || !matched || !timeout_ms)
@@ -392,5 +396,7 @@ kvf_status kvf_vllm_load_direct(kvf_vllm_worker *w, const kvf_hash *parent,
                 mi_remote_transport_name(mi_remote_worker_active_transport(w->remote)));
     return st;
 }
+
+#endif
 
 unsigned kvf_vllm_pending_closes(void) { return remote_rdma_pending_closes(); }

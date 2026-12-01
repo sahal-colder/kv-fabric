@@ -3,6 +3,7 @@
  * Network lanes own bounded buffers until queued work has actually drained. */
 #define _POSIX_C_SOURCE 200809L
 #include "kvfabric/cache_service.h"
+#include "../control/socket.h"
 #include "miniinfer/storage_backend.h"
 #include "storage_internal.h"
 #include <errno.h>
@@ -323,12 +324,12 @@ static size_t stats(service *c,void *buffer,size_t capacity) {
         A(connections),A(rpc_count),A(receive_ns),A(send_ns),cpu.tv_sec*1000.+cpu.tv_nsec/1e6,(kvf_now_ns()-c->started_ns)/1e6);
     pthread_mutex_unlock(&c->queue_lock);return n>0 && (size_t)n<capacity?(size_t)n:0;
 }
-static void handle(void *context,unsigned lane,int fd,uint64_t deadline) {
+static void handle(void *context,unsigned lane,mi_remote_socket socket,uint64_t deadline) {
     service *c=context;unsigned char *buf=c->buffers[lane];kvf_frame f;
     atomic_fetch_add(&c->connections,1);
     for(unsigned requests=0;requests<256 && !quitting;++requests) {
     uint64_t wire_start=kvf_now_ns();
-    kvf_status st=kvf_recv_frame(fd,&f,buf,KVF_MAX_BATCH_BYTES,deadline);
+    kvf_status st=kvf_socket_recv_frame(socket,&f,buf,KVF_MAX_BATCH_BYTES,deadline,NULL);
     if(st!=KVF_OK || f.response) return;
     atomic_fetch_add(&c->receive_ns,kvf_now_ns()-wire_start);atomic_fetch_add(&c->rpc_count,1);
     size_t result=0;
@@ -363,11 +364,10 @@ static void handle(void *context,unsigned lane,int fd,uint64_t deadline) {
         }
     } else st=KVF_PROTOCOL;
     f.response=1;f.status=st;f.size=st==KVF_OK?(uint32_t)result:0;
-    wire_start=kvf_now_ns();st=kvf_send_frame(fd,f,buf,deadline);
+    wire_start=kvf_now_ns();st=kvf_socket_send_frame(socket,f,buf,deadline);
     atomic_fetch_add(&c->send_ns,kvf_now_ns()-wire_start);
     if(st!=KVF_OK || !c->keepalive_ms || quitting)return;
-    struct pollfd next={.fd=fd,.events=POLLIN};
-    if(poll(&next,1,(int)c->keepalive_ms)<=0)return;
+    if(remote_wait(socket,POLLIN,kvf_now_ms()+c->keepalive_ms)!=KVF_OK)return;
     deadline=kvf_now_ms()+c->timeout_ms;
     }
 }
@@ -399,16 +399,22 @@ static void cleanup(service *c,kvf_server *server,unsigned initialized,int repor
 }
 int main(int argc,char **argv) {
     const char *backend="uring",*target=NULL,*bdev="Samsungn1",*listen="127.0.0.1:9100",*mask="0x4";
+    kvf_transport transport=KVF_TRANSPORT_TCP;
     uint64_t capacity=134217728,offset=0;unsigned depth=16,no_huge=0,raw=0,timeout=3000;
     service c={.page_bytes=589824,.lanes=16,.io_count=8,.queue_capacity=32,.client_limit=4,.client_bytes=16*1024*1024,.file_lock=-1,.keepalive_ms=20,.wake_fd=-1,.event_mode=2};
     static const struct option opts[]={
-        {"backend",1,0,'b'},{"target",1,0,'t'},{"bdev",1,0,'d'},{"listen",1,0,'l'},
+        {"backend",1,0,'b'},{"transport",1,0,'N'},{"target",1,0,'t'},{"bdev",1,0,'d'},{"listen",1,0,'l'},
         {"capacity",1,0,'c'},{"offset",1,0,'o'},{"page-bytes",1,0,'p'},{"depth",1,0,'q'},
         {"lanes",1,0,'n'},{"io-workers",1,0,'w'},{"write-workers",1,0,'W'},
         {"queue",1,0,'Q'},{"client-limit",1,0,'C'},{"client-bytes",1,0,'B'},
         {"completion-mode",1,0,'E'},{"keepalive-ms",1,0,'K'},{"timeout-ms",1,0,'T'},{"reactor-mask",1,0,'m'},{"no-huge",0,0,'H'},{"raw",0,0,'R'},{0}};
     int opt;while((opt=getopt_long(argc,argv,"",opts,NULL))!=-1) switch(opt) {
         case 'b':backend=optarg;break;case 't':target=optarg;break;case 'd':bdev=optarg;break;case 'l':listen=optarg;break;
+        case 'N':
+            if(!strcmp(optarg,"rdma"))transport=KVF_TRANSPORT_RDMA_RSOCKET;
+            else if(!strcmp(optarg,"tcp"))transport=KVF_TRANSPORT_TCP;
+            else { fprintf(stderr,"cache transport must be tcp or rdma\n");return 2; }
+            break;
         case 'c':capacity=number(optarg);break;case 'o':offset=number(optarg);break;case 'p':c.page_bytes=number(optarg);break;
         case 'q':depth=u_number(optarg);break;case 'n':c.lanes=u_number(optarg);break;
         case 'w':c.io_count=u_number(optarg);break;case 'W':c.max_writes=u_number(optarg);break;
@@ -416,15 +422,19 @@ int main(int argc,char **argv) {
         case 'B':c.client_bytes=number(optarg);break;case 'T':timeout=u_number(optarg);break;
         case 'E':if(strcmp(optarg,"event") && strcmp(optarg,"threaded") && strcmp(optarg,"auto"))return 2;c.event_mode=!strcmp(optarg,"auto")?2:!strcmp(optarg,"event");break;case 'K':c.keepalive_ms=u_number(optarg);break;case 'm':mask=optarg;break;case 'H':no_huge=1;break;case 'R':raw=1;break;default:return 2;
     }
+    if(transport==KVF_TRANSPORT_RDMA_RSOCKET) {
+        const char *why=remote_rdma_unavailable();
+        if(why){fprintf(stderr,"cache RDMA unavailable: %s\n",why);return 1;}
+    }
     if(c.event_mode==2)c.event_mode=!strcmp(backend,"spdk");
     c.timeout_ms=timeout;
     if(c.keepalive_ms>1000)return 2;
-    if(!target || !c.page_bytes || c.page_bytes%4096 || c.page_bytes>1024*1024 || !capacity || capacity%4096 ||
+    if(!target || !c.page_bytes || c.page_bytes%4096 || c.page_bytes>KVF_CACHE_MAX_PAGE_BYTES || !capacity || capacity%4096 ||
         offset%4096 || capacity/(c.page_bytes+4096)<SHARDS || capacity/(c.page_bytes+4096)>1000000 ||
         !c.lanes || c.lanes>128 || c.io_count<2 || c.io_count>64 || !depth || depth>128 || !c.queue_capacity ||
         c.queue_capacity>1024 || !c.client_limit || !c.client_bytes || !timeout || timeout>30000 ||
         (raw && strcmp(backend,"uring"))) {
-        fprintf(stderr,"Usage: kvf-cache-service --backend uring|spdk --target FILE|SPDK_JSON [--raw --offset N] [--page-bytes N --capacity N --depth N --listen IPv4:port]\n");return 2;
+        fprintf(stderr,"Usage: kvf-cache-service --backend uring|spdk --target FILE|SPDK_JSON [--transport tcp|rdma] [--raw --offset N] [--page-bytes N --capacity N --depth N --listen IPv4:port]\n");return 2;
     }
     if(!c.max_writes)c.max_writes=c.io_count/2;
     if(c.max_writes>=c.io_count)return 2;
@@ -474,10 +484,11 @@ int main(int argc,char **argv) {
         if(pthread_create(&c.threads[0],NULL,dispatch_events,&c))goto failed;
         c.started=1;
     } else for(unsigned i=0;i<c.io_count;++i) { if(pthread_create(&c.threads[i],NULL,dispatch,&c))goto failed;++c.started; }
-    kvf_status ks=kvf_server_start(ep,c.lanes,timeout,handle,&c,&server);
+    kvf_status ks=kvf_socket_server_start(ep,transport,c.lanes,timeout,handle,&c,&server);
     if(ks!=KVF_OK){fprintf(stderr,"cache listener: %s\n",kvf_status_string(ks));goto failed;}
     signal(SIGINT,quit);signal(SIGTERM,quit);ep=kvf_server_endpoint(server);
-    printf("READY %u.%u.%u.%u:%u backend=%s boot=%s pages=%zu\n",ep.ipv4[0],ep.ipv4[1],ep.ipv4[2],ep.ipv4[3],ep.port,backend,c.boot,c.slots);fflush(stdout);
+    printf("READY %u.%u.%u.%u:%u backend=%s boot=%s pages=%zu transport=%s\n",ep.ipv4[0],ep.ipv4[1],ep.ipv4[2],ep.ipv4[3],ep.port,backend,c.boot,c.slots,
+        transport==KVF_TRANSPORT_TCP?"tcp":"rdma");fflush(stdout);
     while(!quitting)nanosleep(&(struct timespec){.tv_nsec=100000000},NULL);
     cleanup(&c,server,initialized,1);return 0;
 failed:

@@ -1,4 +1,4 @@
-"""Framed TCP serving against the real Nano-VLLM engine and KV-Fabric directory."""
+"""Framed TCP serving against the real Nano-VLLM engine and shared KV cache."""
 
 import argparse
 import os
@@ -12,9 +12,10 @@ import threading
 import time
 
 from test_remote_inference import Child, PAGE, Proxy, SOURCE, TARGET, exact, fixtures
+from test_shared_inference import service
 
 PROMPT, DELTA, DONE, ERROR = range(1, 5)
-ACQUIRE_BATCH = 16
+LOOKUP = 64
 ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", LC_ALL="C")
 
 
@@ -102,7 +103,7 @@ def local(base, backend):
         return generated, int(cold[1])
 
 
-class PauseFirstAcquire(Proxy):
+class PauseFirstLookup(Proxy):
     def __init__(self, target):
         super().__init__(target)
         self.arrived = threading.Event()
@@ -111,50 +112,48 @@ class PauseFirstAcquire(Proxy):
 
     def fault(self, opcode):
         self.opcodes.append(opcode)
-        if opcode == ACQUIRE_BATCH and not self.arrived.is_set():
+        if opcode == LOOKUP and not self.arrived.is_set():
             self.arrived.set()
             self.release.wait(timeout=12)
         return "pass"
 
 
-def remote(base, args, expected, cold_prefill):
+def remote(base, args, work, expected, cold_prefill):
     serving = [*base, "--tcp-listen", "127.0.0.1:0", "--tcp-backend", args.backend,
                "--remote-kv", "--kv-prefetch-timeout", "8000"]
-    with Child([args.directory, "--listen", "127.0.0.1:0"], directory=True, env=ENV) as directory:
-        control = [args.control, "--control", directory.endpoint]
-        target = int(directory.endpoint.rsplit(":", 1)[1])
-        with Child([*serving, "--kv-control-endpoint", directory.endpoint, "--kv-worker-name", "tcp-publisher"],
-                   directory=True, env=ENV) as producer:
-            request(producer, SOURCE)
-            eventually(lambda: b" pages=5 " in subprocess.check_output([*control, "stats"], timeout=2))
-            with PauseFirstAcquire(target) as proxy:
-                command = [*serving, "--kv-control-endpoint", proxy.endpoint, "--kv-worker-name", "tcp-consumer"]
-                with Child(command, directory=True, env=ENV) as consumer, connect(consumer) as queued:
-                    try:
-                        with connect(consumer) as cancelled:
-                            cancelled.sendall(packet(PROMPT, TARGET.encode()))
-                            assert proxy.arrived.wait(4), (proxy.opcodes, trace(consumer))
-                            queued.sendall(packet(PROMPT, TARGET.encode()))
-                            with connect(consumer) as invalid:
-                                invalid.sendall(packet(DELTA))
-                                assert result(invalid)[0] == ERROR
-                        eventually(lambda: "tcp_request=cancelled" in trace(consumer))
-                    finally:
-                        proxy.release.set()
-                    kind, payload, pieces = result(queued)
-                    assert kind == DONE and not payload and b"".join(pieces) == expected
-                    metrics = trace(consumer)
-                    match = re.search(r"tcp_request=done reused=0 prefilled=(\d+) remote_prefill_skipped_tokens=(\d+)", metrics)
-                    assert match, metrics
-                    prefilled, reused = map(int, match.groups())
-                    assert reused == 20 and prefilled + reused == cold_prefill, metrics
+    with service(args.service, work, ENV) as cache:
+        endpoint = cache.endpoint.split()[0]
+        target = int(endpoint.rsplit(":", 1)[1])
+        producer = subprocess.run([*base, "--remote-kv", "--kv-cache-endpoint", endpoint, "-i", SOURCE],
+                                  env=ENV, capture_output=True, check=True, timeout=15)
+        assert b"remote_published_pages=5 " in producer.stderr, producer.stderr
+        with PauseFirstLookup(target) as proxy:
+            command = [*serving, "--kv-cache-endpoint", proxy.endpoint]
+            with Child(command, directory=True, env=ENV) as consumer, connect(consumer) as queued:
+                try:
+                    with connect(consumer) as cancelled:
+                        cancelled.sendall(packet(PROMPT, TARGET.encode()))
+                        assert proxy.arrived.wait(4), (proxy.opcodes, trace(consumer))
+                        queued.sendall(packet(PROMPT, TARGET.encode()))
+                        with connect(consumer) as invalid:
+                            invalid.sendall(packet(DELTA))
+                            assert result(invalid)[0] == ERROR
+                    eventually(lambda: "tcp_request=cancelled" in trace(consumer))
+                finally:
+                    proxy.release.set()
+                kind, payload, pieces = result(queued)
+                assert kind == DONE and not payload and b"".join(pieces) == expected
+                metrics = trace(consumer)
+                match = re.search(r"tcp_request=done reused=0 prefilled=(\d+) remote_prefill_skipped_tokens=(\d+)", metrics)
+                assert match, metrics
+                prefilled, reused = map(int, match.groups())
+                assert reused == 20 and prefilled + reused == cold_prefill, metrics
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cli", action="append", required=True)
-    parser.add_argument("--directory", required=True)
-    parser.add_argument("--control", required=True)
+    parser.add_argument("--service")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--backend", choices=("reactor", "proactor", "ntyco"), default="reactor")
     args = parser.parse_args()
@@ -171,8 +170,9 @@ def main():
                     print(exc)
                     raise SystemExit(77) from None
                 raise
-            remote(base, args, expected, cold_prefill)
-            print(f"{Path(binary).name}/{args.backend}: framing, streaming, local and remote KV reuse, cancellation passed")
+            if args.service:
+                remote(base, args, Path(work), expected, cold_prefill)
+            print(f"{Path(binary).name}/{args.backend}: framing, streaming and KV reuse passed")
 
 
 if __name__ == "__main__":

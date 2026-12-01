@@ -1,5 +1,5 @@
 #define _GNU_SOURCE
-#include "remote_sock.h"
+#include "socket.h"
 #include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>

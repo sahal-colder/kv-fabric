@@ -22,8 +22,20 @@ class Bridge:
         self.spec = spec
         self.worker = C.c_void_p()
         self.lib = C.CDLL(library)
+        self.lib.kvf_vllm_hashes.argtypes = [C.POINTER(Spec), C.c_void_p, C.c_size_t, C.c_void_p]
+        self.lib.kvf_vllm_hashes.restype = C.c_int
+        self.lib.kvf_status_string.argtypes = [C.c_int]
+        self.lib.kvf_status_string.restype = C.c_char_p
+        self.window = min(8, (8 * 1024 * 1024) // (spec.layers * spec.layer_bytes))
+        self.store = None
+        if shared_store:
+            from .shared_store import SharedStore
+            self.store = SharedStore(self.lib, spec, shared_store)
+            self.window = min(self.window, (8*1024*1024-60)//(self.store.bytes+32))
+            return
+        if not hasattr(self.lib, "kvf_vllm_open"):
+            raise ValueError("shared_store.endpoint is required by this bridge")
         for name, result, arguments in (
-            ("hashes", C.c_int, [C.POINTER(Spec), C.c_void_p, C.c_size_t, C.c_void_p]),
             ("lookup", C.c_int, [C.POINTER(Spec), C.c_void_p, C.c_size_t, C.c_uint32, C.POINTER(C.c_size_t)]),
             ("open", C.c_int, [C.POINTER(Spec), C.c_char_p, C.c_char_p, C.c_size_t, C.c_uint32,
                                C.POINTER(C.c_void_p)]),
@@ -38,8 +50,6 @@ class Bridge:
                 continue
             function.argtypes = arguments
             function.restype = result
-        self.lib.kvf_status_string.argtypes = [C.c_int]
-        self.lib.kvf_status_string.restype = C.c_char_p
         if hasattr(self.lib, "kvf_vllm_open_remote"):
             self.lib.kvf_vllm_open_remote.argtypes = [C.POINTER(Spec), C.c_char_p, C.c_char_p,
                 C.c_size_t, C.c_uint32, C.c_char_p, C.c_char_p, C.c_uint32, C.POINTER(C.c_void_p)]
@@ -47,12 +57,6 @@ class Bridge:
         if hasattr(self.lib, "kvf_vllm_load_direct"):
             self.lib.kvf_vllm_load_direct.argtypes = self.lib.kvf_vllm_load.argtypes
             self.lib.kvf_vllm_load_direct.restype = C.c_int
-        self.window = min(8, (8 * 1024 * 1024) // (spec.layers * spec.layer_bytes))
-        self.store = None
-        if shared_store:
-            from .shared_store import SharedStore
-            self.store = SharedStore(self.lib, spec, shared_store)
-            self.window = min(self.window, (8*1024*1024-60)//(self.store.bytes+32))
 
     def describe(self, status):
         return self.lib.kvf_status_string(status).decode()

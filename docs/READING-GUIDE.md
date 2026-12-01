@@ -1,5 +1,7 @@
 # KV-Fabric 从 0 阅读代码指南
 
+> 本文记录旧 Peer C SDK 的对照路径（`KVF_BUILD_LEGACY_PEER=ON`）。当前推理接入见[共享服务指南](SHARED-KV-SERVICE.md)。
+
 从 4 KiB、两页、每页两层的 CPU 闭环开始。先运行
 `ctest --test-dir build-release -R remote_e2e_cpu -V`，看进程入口、
 TCP 导入和本地再次命中的顺序，再把设备切到 CUDA。部署命令见

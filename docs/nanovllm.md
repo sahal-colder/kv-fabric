@@ -31,7 +31,7 @@ build-release/bin/nanovllm "$MODEL" -z "$TOKENIZER" \
 
 构建 Proactor 需要 liburing 开发包，运行时需要内核允许 io_uring。显式选择 Proactor 时，初始化失败会报告错误。三种后端使用相同的推理帧和客户端。
 
-客户端从其他主机访问时，将监听地址设为服务机对客户端可达的 IPv4 地址。接口使用明文 TCP。使用 `--remote-kv` 和 `--kv-control-endpoint` 可连接 KV-Fabric 目录。`miniinfer` 同时支持现有的 SSD 选项。
+客户端从其他主机访问时，将监听地址设为服务机对客户端可达的 IPv4 地址。接口使用明文 TCP。使用 `--remote-kv` 和 `--kv-cache-endpoint` 可连接共享缓存服务。`miniinfer` 同时支持现有的 SSD 选项。
 
 每个帧为 `uint32` 大端长度、`uint8` 类型、负载。长度包含类型字节。每条连接发送一个 `PROMPT`，并保持连接双向打开，直到收到终止帧。
 
@@ -69,24 +69,19 @@ with socket.create_connection(('127.0.0.1', 7000)) as conn, conn.makefile('rb') 
 
 ## 跨 Worker 前缀复用
 
-使用默认 CMake 构建同时启用 KV-Fabric 和 MiniInfer Storage，即可为 `nanovllm` 与 `miniinfer` 传入 `--remote-kv`。`MODEL` 与 `-z PATH` 分别提供检查点和词表，Worker 从实际加载的数据生成身份摘要。
+`nanovllm` 和 `miniinfer` 通过 `--remote-kv` 访问 [共享缓存服务](SHARED-KV-SERVICE.md)。Worker 对相同模型、词表、KV 布局和租户计算相同页键。读取和写回在后台执行。Worker 退出前排空已排队的写回，缓存随后由常驻服务持有。
 
 | 选项 | 含义 |
 | --- | --- |
-| `--remote-kv` | 启用后在本地前缀未覆盖完整页时尝试远程预取。默认关闭 |
-| `--stdin` | 每行处理一个提示词并保留缓存，读到 EOF 后退出。与 `-i` 二选一 |
-| `--kv-control-endpoint IP:PORT` | 目录地址，默认 `127.0.0.1:9000` |
-| `--kv-listen-endpoint IP:PORT` | 本地 Worker 监听地址，默认 `127.0.0.1:0` |
-| `--kv-advertise-endpoint IP:PORT` | 其他 Worker 可访问的地址，省略时使用绑定地址 |
+| `--kv-cache-endpoint IP:PORT` | 服务地址，默认 `127.0.0.1:9100` |
+| `--kv-transport tcp\|rdma` | 服务传输类型，默认 TCP |
 | `--kv-tenant NAME` | 命名空间租户，默认 `default` |
 | `--kv-page-size N` | 每页 Token 数。与 `--block-size` 同时提供时须相等 |
-| `--kv-cache-capacity N` | Worker 的导出页容量，缺省取 `--blocks` |
-| `--kv-prefetch-timeout MS` | 预取时间上限，默认 `1000` 毫秒，支持 `1` 到 `30000` |
-| `--kv-worker-name NAME` | 固定注册名，适合在重启时替换旧进程注册 |
-| `--kv-tp-size N`、`--kv-pp-size N` | 两项均要求为 `1` |
+| `--kv-cache-capacity N` | 待完成的写回页数，默认 32，同时受 64 MiB 限制 |
+| `--kv-save-prefix-tokens N` | 将写回限制在前 N 个 Token 内的完整页 |
+| `--kv-prefetch-timeout MS` | 缓存操作时间上限，默认 1000 毫秒 |
+| `--kv-publish-generated` | 允许写回已前向计算的完整生成页。默认只写 Prompt 页 |
 
-远程 KV 需要本地前缀索引。使用 `-i` 时，CLI 在最后一个请求结束后注销 Worker。使用 `--stdin` 时，CLI 在每条请求后输出本批次前向计数和 Worker 累计远程指标，保留模型、已缓存页和 Worker 注册直到 EOF。在 Linux 交互终端用 `Ctrl+D` 结束输入。
+本地前缀缺页时，Worker 请求最长连续的外部前缀，并留最后一个 Prompt Token 用于生成 logits。服务未命中或不可用时继续本地 Prefill。Nano-VLLM 的 FP32 页会填充至 4 KiB 对齐，服务端 `--page-bytes` 应至少覆盖填充后的页大小。
 
-嵌入式服务可让同一个 `NvEngine` 持续接收请求。启用远程 KV 后，用 `nv_engine_has_work()` 判断是否还有在途请求。`nv_engine_step()` 等待远程页时可以返回零。读取完请求结果后，可在引擎空闲时调用 `nv_engine_clear_requests()` 释放结果和回收请求 ID，保留 KV 缓存。
-
-端到端测试见 [远程推理测试](../tests/nanovllm/test_remote_inference.py)。
+嵌入式引擎启用远程 KV 后，`nv_engine_step()` 等待远程页时可以返回零，用 `nv_engine_has_work()` 判断是否还有在途请求。端到端验证运行 `ctest -R nano_shared_inference`，测试检查发布者退出后的完整页、生成 ID 和实际 Prefill 计数。
