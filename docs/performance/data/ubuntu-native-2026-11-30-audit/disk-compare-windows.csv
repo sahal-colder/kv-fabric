@@ -1,5 +1,0 @@
-mode,round,completed,wall_s,qps,output_tokens_s,load_failures,save_failures,save_skipped,token_sources,request_wall_sum_s,client_gap_ms,kvfabric_event_metrics_available
-original_disk,1,15,68.237217048,0.21982139144755233,3.5171422631608373,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 0, 'external_kv_transfer': 122880}",68.166818141,70.39890700001195,True
-pipeline_disk16,1,15,63.656624258,0.23563926260376405,3.770228201660225,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 0, 'external_kv_transfer': 122880}",63.286364229,370.26002900000066,True
-pipeline_disk16,2,15,63.308694283,0.23693428161616473,3.7909485058586356,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 0, 'external_kv_transfer': 122880}",63.11770294800001,190.99133499999255,True
-original_disk,2,15,68.299742845,0.21962015338829496,3.5139224542127194,0,0,0,"{'local_compute': 122880, 'local_cache_hit': 0, 'external_kv_transfer': 122880}",68.224092416,75.65042899999241,True

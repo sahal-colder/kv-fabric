@@ -35,5 +35,4 @@ with cache salts, adapters or multimodal features.
 
 Use [the two-worker fixture](../../scripts/test_shared_kv_concurrent.py) to
 check that an independent consumer can load exact KV pages after the
-publisher exits. [Recorded performance](../../docs/performance/ubuntu-native-2026-11-30-serving-metrics.md)
-includes the tested workload and comparisons at that revision.
+publisher exits.

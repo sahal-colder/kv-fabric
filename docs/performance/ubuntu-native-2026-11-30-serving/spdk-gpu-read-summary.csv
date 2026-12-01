@@ -1,2 +1,0 @@
-samples,payload_bytes,block_bytes,qd,verified_samples,direct_registered_spdk_dma_all,fallback_pinned_staging_any,mean_cpu_cores,throughput_MiB_s,wall_ms_p50,wall_ms_p95,wall_ms_p99,process_cpu_ms_p50,process_cpu_ms_p95,process_cpu_ms_p99,crc_ms_p50,crc_ms_p95,crc_ms_p99,cpu_staging_ms_p50,cpu_staging_ms_p95,cpu_staging_ms_p99
-30,16777216,524288,32,30,True,False,1.1657977203799714,2095.650711399414,7.632356,7.68255,7.690762,9.099948,9.393583,9.420565,0.963605,1.217948,1.273192,0.0,0.0,0.0
