@@ -1,0 +1,15 @@
+$ strace -f -qq -e trace=io_uring_setup,io_uring_register,io_uring_enter,io_setup,io_submit,io_getevents,socket,connect,bind,openat -o ../output/raw/strace-spdk-aio.log ../build-full/bin/test_cache_service ../build-full/bin/kvf-cache-service spdk
+[2026-12-01 13:09:25.768837] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 13:09:25.769107] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid37902 ]
+[2026-12-01 13:09:25.805827] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 13:09:25.823878] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 13:09:26.267230] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 13:09:26.267481] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid37941 ]
+[2026-12-01 13:09:26.313837] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 13:09:26.332666] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 13:09:26.584587] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 13:09:26.584777] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid37965 ]
+[2026-12-01 13:09:26.637381] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 13:09:26.656504] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 13:09:26.715771] bdev_aio.c: 406:bdev_aio_try_hot_remove: *ERROR*: [CacheTest,fdisk:0x73fcb0023230,filename:/tmp/kvf-shared-test-dPLpOk/ssd.bin] hot-remove detected, unregistering bdev...
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS

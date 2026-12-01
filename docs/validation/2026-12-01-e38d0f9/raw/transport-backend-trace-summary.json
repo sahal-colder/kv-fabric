@@ -1,0 +1,42 @@
+{
+  "uring": {
+    "call_line_counts": {
+      "io_uring_setup": 6,
+      "io_uring_register": 15,
+      "io_uring_enter": 2215,
+      "io_setup": 0,
+      "io_submit": 0,
+      "io_getevents": 0
+    },
+    "first_examples": {
+      "io_uring_setup": "37814 io_uring_setup(4096, {flags=0x10000 /* IORING_SETUP_??? */, sq_thread_cpu=0, sq_thread_idle=0, sq_entries=4096, cq_entries=8192, features=IORING_FEAT_SINGLE_MMAP|IORING_FEAT_NODROP|IORING_FEAT_SUBMIT_STABLE|IORING_FEAT_RW_CUR_POS|IORING_FEAT_CUR_PERSONALITY|IORING_FEAT_FAST_POLL|IORING_FEAT_POLL_32BITS|IORING_FEAT_SQPOLL_NONFIXED|IORING_FEAT_EXT_ARG|IORING_FEAT_NATIVE_WORKERS|IORING_FEAT_RSRC_TAGS|0x3800, sq_off={head=0, tail=4, ring_mask=16, ring_entries=24, flags=36, dropped=32, array=0}, cq_off={head=8, tail=12, ring_mask=20, ring_entries=28, overflow=44, cqes=64, flags=40}}) = 4",
+      "io_uring_register": "37814 io_uring_register(4, 0x16 /* IORING_REGISTER_??? */, 0x7ffef274cbb0, 1) = -1 EINVAL (\u65e0\u6548\u7684\u53c2\u6570)",
+      "io_uring_enter": "37836 io_uring_enter(6, 1, 0, 0, NULL, 8) = 1",
+      "io_setup": null,
+      "io_submit": null,
+      "io_getevents": null
+    },
+    "tcp_socket_example": "37814 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 7",
+    "odirect_file_example": null
+  },
+  "spdk_aio": {
+    "call_line_counts": {
+      "io_uring_setup": 3,
+      "io_uring_register": 3,
+      "io_uring_enter": 0,
+      "io_setup": 6,
+      "io_submit": 1446,
+      "io_getevents": 0
+    },
+    "first_examples": {
+      "io_uring_setup": "37902 io_uring_setup(4096, {flags=0x10000 /* IORING_SETUP_??? */, sq_thread_cpu=0, sq_thread_idle=0, sq_entries=4096, cq_entries=8192, features=IORING_FEAT_SINGLE_MMAP|IORING_FEAT_NODROP|IORING_FEAT_SUBMIT_STABLE|IORING_FEAT_RW_CUR_POS|IORING_FEAT_CUR_PERSONALITY|IORING_FEAT_FAST_POLL|IORING_FEAT_POLL_32BITS|IORING_FEAT_SQPOLL_NONFIXED|IORING_FEAT_EXT_ARG|IORING_FEAT_NATIVE_WORKERS|IORING_FEAT_RSRC_TAGS|0x3800, sq_off={head=0, tail=4, ring_mask=16, ring_entries=24, flags=36, dropped=32, array=0}, cq_off={head=8, tail=12, ring_mask=20, ring_entries=28, overflow=44, cqes=64, flags=40}}) = 4",
+      "io_uring_register": "37902 io_uring_register(4, 0x16 /* IORING_REGISTER_??? */, 0x7ffc47d13080, 1) = -1 EINVAL (\u65e0\u6548\u7684\u53c2\u6570)",
+      "io_uring_enter": null,
+      "io_setup": "37903 io_setup(128, [0x76575666e000])   = 0",
+      "io_submit": "37903 io_submit(0x76575666e000, 1, [{aio_data=0x20000c19db40, aio_lio_opcode=IOCB_CMD_PREADV, aio_fildes=19, aio_buf=[{iov_base=0x20000bdee000, iov_len=4096}], aio_offset=0}]) = 1",
+      "io_getevents": null
+    },
+    "tcp_socket_example": "37902 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 16",
+    "odirect_file_example": "37903 openat(AT_FDCWD, \"/tmp/kvf-shared-test-dPLpOk/ssd.bin\", O_RDWR|O_DIRECT) = 19"
+  }
+}

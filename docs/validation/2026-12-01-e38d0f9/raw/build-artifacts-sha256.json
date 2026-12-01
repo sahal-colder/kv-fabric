@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service",
+    "bytes": 197496,
+    "sha256": "29f32fb93ed7bf83571ffa62e01e1df3a2af334cca69fe5842060e8f4f7ddd5b"
+  },
+  {
+    "path": "/home/wty/kvf-validation-20261201-1300/build-full/bin/nanovllm",
+    "bytes": 1363176,
+    "sha256": "50e384ac01f361dce675ddbfcc5252d6a56841716caf0571aa4472e92b812b0e"
+  },
+  {
+    "path": "/home/wty/kvf-validation-20261201-1300/build-full/bin/miniinfer",
+    "bytes": 425256,
+    "sha256": "b7d9922daf6f9bc777bc1e421e953c0dd4f3d7f7f31e3b6a48e08e9a3a1aed65"
+  },
+  {
+    "path": "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_nano_remote_worker",
+    "bytes": 251056,
+    "sha256": "a7f2ca77991d02a76ee4369a9fbd70584ef65f9d947f454f8e73d6daa76eba3f"
+  },
+  {
+    "path": "/home/wty/kvf-validation-20261201-1300/build-full/src/integration/libkvf_vllm.so",
+    "bytes": 1169904,
+    "sha256": "6941991a818c6921204c5fa0f389f1b4d4085bd020afb6e234aaf5fe96c7c6bb"
+  },
+  {
+    "path": "/home/wty/kvf-validation-20261201-1300/build-default/bin/kvf-cache-service",
+    "bytes": 145848,
+    "sha256": "75768a05260894127c967371b926d5c3894bf89d58d2b36787a733171bfb04ef"
+  }
+]

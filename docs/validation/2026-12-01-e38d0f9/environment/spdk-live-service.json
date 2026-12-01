@@ -1,0 +1,23 @@
+{
+  "pid": 36269,
+  "cmdline": "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service --backend spdk --target /home/wty/kvf-validation-20261201-1300/output/raw/benchmark-qwen-spdk/spdk.json --listen 127.0.0.1:0 --page-bytes 589824 --capacity 536870912 --depth 8 --io-workers 8 --write-workers 4 --completion-mode threaded --bdev ValidationAio --reactor-mask 0x1 --no-huge ",
+  "status": "Name:\tkvf-cache-servi\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t36269\nNgid:\t0\nPid:\t36269\nPPid:\t36241\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 120 131 132 1000 \nNStgid:\t36269\nNSpid:\t36269\nNSpgid:\t36269\nNSsid:\t36269\nKthread:\t0\nVmPeak:\t  737064 kB\nVmSize:\t  737064 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   86496 kB\nVmRSS:\t   86496 kB\nRssAnon:\t   15564 kB\nRssFile:\t   11108 kB\nRssShmem:\t   59824 kB\nVmData:\t  398328 kB\nVmStk:\t     136 kB\nVmExe:\t     112 kB\nVmLib:\t   10960 kB\nVmPTE:\t     548 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t27\nSigQ:\t0/62093\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000100004042\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tfffff\nCpus_allowed_list:\t0-19\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t258\nnonvoluntary_ctxt_switches:\t1\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+  "fds": {
+    "0": "/dev/null",
+    "1": "/home/wty/kvf-validation-20261201-1300/output/raw/benchmark-qwen-spdk/service.log",
+    "2": "/home/wty/kvf-validation-20261201-1300/output/raw/benchmark-qwen-spdk/service.log",
+    "3": "socket:[1084232]",
+    "4": "pipe:[1078104]",
+    "5": "pipe:[1078104]",
+    "6": "anon_inode:[eventpoll]",
+    "7": "anon_inode:[timerfd]",
+    "8": "/dev/vfio/vfio",
+    "9": "/memfd:nohuge (deleted)",
+    "10": "/var/tmp/spdk_cpu_lock_000",
+    "11": "anon_inode:[eventpoll]",
+    "12": "anon_inode:[eventfd]",
+    "13": "anon_inode:[eventfd]",
+    "14": "socket:[1082093]",
+    "18": "/home/wty/kvf-validation-20261201-1300/output/raw/benchmark-qwen-spdk/cache.bin"
+  }
+}

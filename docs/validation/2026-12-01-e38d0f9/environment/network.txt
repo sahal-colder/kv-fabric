@@ -1,0 +1,6 @@
+$ ['ip', '-brief', 'link']
+exit=0
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp8s0           DOWN           08:8f:c3:e0:8f:fc <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+wlp9s0           UP             d0:39:57:09:17:99 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Meta             UNKNOWN        <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> 

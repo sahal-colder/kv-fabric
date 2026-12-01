@@ -1,0 +1,12 @@
+{
+  "client_page_bytes": 8192,
+  "published_pages_match_service": 32,
+  "imported_layer_blocks_checked": 64,
+  "consumer_prompt_token_sources": {
+    "local_compute": 1027,
+    "local_cache_hit": 0,
+    "external_kv_transfer": 512
+  },
+  "crc_failures_delta": 1,
+  "all_output_token_ids_match": true
+}

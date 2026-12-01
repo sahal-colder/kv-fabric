@@ -1,0 +1,2 @@
+$ /usr/bin/python3 ../output/repro/vllm_faults.py
+real vLLM namespace miss, publisher exit, physical-file CRC GET failure and unavailable service: recompute IDs PASS

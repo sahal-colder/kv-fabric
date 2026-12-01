@@ -1,0 +1,125 @@
+$ cmake --build ../build-default -j 6
+[  1%] Building C object src/nanovllm/CMakeFiles/nano_tcp_ntyco.dir/__/__/third_party/NtyCo/core/nty_schedule.c.o
+[  3%] Building C object src/control/CMakeFiles/kvfabric.dir/net.c.o
+[  3%] Building C object src/control/CMakeFiles/kvfabric.dir/wire.c.o
+[  5%] Building C object src/nanovllm/CMakeFiles/nano_tcp_ntyco.dir/__/__/third_party/NtyCo/core/nty_coroutine.c.o
+[  5%] Building C object src/nanovllm/CMakeFiles/nano_tcp_ntyco.dir/__/__/third_party/NtyCo/core/nty_epoll.c.o
+[  6%] Building C object src/control/CMakeFiles/kvfabric.dir/identity.c.o
+[  7%] Building C object src/control/CMakeFiles/kvfabric.dir/socket.c.o
+[  8%] Building C object src/control/CMakeFiles/kvfabric.dir/directory.c.o
+[ 10%] Building C object src/control/CMakeFiles/kvfabric.dir/control.c.o
+[ 11%] Building C object src/control/CMakeFiles/kvfabric.dir/client.c.o
+[ 12%] Building C object src/control/CMakeFiles/kvfabric.dir/__/integration/cache_client.c.o
+[ 13%] Building C object src/control/CMakeFiles/kvfabric.dir/__/__/third_party/infer-io/src/base/crc32c.c.o
+[ 14%] Linking C static library libnano_tcp_ntyco.a
+[ 14%] Built target nano_tcp_ntyco
+[ 15%] Building C object src/nanovllm/CMakeFiles/nano_tcp_network.dir/__/network/tcp_reactor.c.o
+[ 16%] Linking C static library libnano_tcp_network.a
+[ 16%] Built target nano_tcp_network
+[ 17%] Linking C static library libkvfabric.a
+[ 17%] Built target kvfabric
+[ 20%] Building C object src/control/CMakeFiles/test_kvf_directory.dir/__/__/tests/control/test_directory.c.o
+[ 20%] Building C object src/control/CMakeFiles/test_kvf_directory.dir/directory.c.o
+[ 21%] Building C object src/worker/CMakeFiles/test_cache_service.dir/__/__/tests/worker/test_cache_service.c.o
+[ 23%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/common.c.o
+[ 22%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/cache.c.o
+[ 24%] Building C object src/control/CMakeFiles/test_kvf_protocol.dir/__/__/tests/control/test_protocol.c.o
+[ 25%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/allocator.c.o
+[ 26%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/engine.c.o
+[ 27%] Linking C executable ../../bin/test_kvf_protocol
+[ 28%] Linking C executable ../../bin/test_cache_service
+[ 28%] Built target test_kvf_protocol
+[ 30%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/model.c.o
+[ 31%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/device_transfer.c.o
+[ 31%] Built target test_cache_service
+[ 32%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/sampler.c.o
+[ 33%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/model_mapping.c.o
+[ 34%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/nano_remote_kv.c.o
+[ 35%] Building C object src/nanovllm/CMakeFiles/miniinfer_nano.dir/tokenizer.c.o
+[ 36%] Linking C executable ../../bin/test_kvf_directory
+[ 37%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/segment_pool.c.o
+[ 38%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/graph_allocator.c.o
+[ 40%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/storage_backend.c.o
+[ 40%] Built target test_kvf_directory
+/home/wty/kvf-validation-20261201-1300/source/src/worker/storage_backend.c: In function ‘mi_backend_record_submit’:
+/home/wty/kvf-validation-20261201-1300/source/src/worker/storage_backend.c:992:17: warning: unused variable ‘range’ [-Wunused-variable]
+  992 |     mi_io_range range={r->header,sizeof(r->header),data,m->size,slot_index(handle)*b->stride};
+      |                 ^~~~~
+/home/wty/kvf-validation-20261201-1300/source/src/worker/storage_backend.c:980:65: warning: unused parameter ‘notify’ [-Wunused-parameter]
+  980 |     const mi_block_meta *m,void *data,int write,mi_io_notify_fn notify,void *arg) {
+      |                                                 ~~~~~~~~~~~~~~~~^~~~~~
+/home/wty/kvf-validation-20261201-1300/source/src/worker/storage_backend.c:980:78: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  980 |     const mi_block_meta *m,void *data,int write,mi_io_notify_fn notify,void *arg) {
+      |                                                                        ~~~~~~^~~
+[ 41%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/tiered_storage.c.o
+[ 42%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/file_io.c.o
+[ 43%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/direct_io.c.o
+[ 44%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/kv_cache.c.o
+[ 45%] Building C object src/worker/CMakeFiles/miniinfer_storage.dir/paged_kv.c.o
+[ 46%] Linking C static library libminiinfer_nano.a
+[ 46%] Built target miniinfer_nano
+[ 48%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/main.c.o
+[ 48%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/cli.c.o
+[ 50%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/nano_tcp.c.o
+[ 51%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/nano_tcp_ntyco.c.o
+[ 52%] Building C object src/nanovllm/CMakeFiles/nanovllm.dir/nano_tcp_proactor.c.o
+[ 53%] Linking C static library libminiinfer_storage.a
+[ 54%] Linking C executable ../../bin/nanovllm
+[ 54%] Built target miniinfer_storage
+[ 55%] Building C object src/worker/CMakeFiles/miniinfer_basic.dir/__/__/examples/basic.c.o
+[ 56%] Building C object src/worker/CMakeFiles/test_graph.dir/__/__/tests/worker/test_graph.c.o
+[ 57%] Building C object src/worker/CMakeFiles/test_pool.dir/__/__/tests/worker/test_pool.c.o
+[ 58%] Building C object src/worker/CMakeFiles/test_tiered.dir/__/__/tests/worker/test_tiered.c.o
+[ 60%] Building C object src/worker/CMakeFiles/kvf-cache-service.dir/cache_service.c.o
+[ 61%] Linking C executable ../../bin/miniinfer_basic
+[ 62%] Linking C executable ../../bin/test_graph
+[ 63%] Linking C executable ../../bin/test_tiered
+[ 63%] Built target nanovllm
+[ 63%] Built target test_graph
+[ 64%] Building C object src/worker/CMakeFiles/test_kv_cache.dir/__/__/tests/worker/test_kv_cache.c.o
+[ 64%] Built target miniinfer_basic
+[ 65%] Linking C executable ../../bin/test_pool
+[ 66%] Building C object src/worker/CMakeFiles/test_paged_kv.dir/__/__/tests/worker/test_paged_kv.c.o
+[ 67%] Building C object src/worker/CMakeFiles/test_gpu_mock.dir/__/__/tests/worker/test_gpu_mock.c.o
+[ 67%] Built target test_tiered
+[ 67%] Built target test_pool
+[ 68%] Building C object src/worker/CMakeFiles/test_allocator_faults.dir/__/__/tests/worker/test_allocator_faults.c.o
+[ 70%] Linking C executable ../../bin/test_gpu_mock
+[ 71%] Linking C executable ../../bin/test_kv_cache
+[ 72%] Building C object src/worker/CMakeFiles/test_device_boundaries.dir/__/__/tests/worker/test_device_boundaries.c.o
+[ 73%] Linking C executable ../../bin/test_paged_kv
+[ 74%] Linking C executable ../../bin/test_allocator_faults
+[ 74%] Built target test_gpu_mock
+[ 74%] Built target test_kv_cache
+[ 75%] Linking C executable ../../bin/test_device_boundaries
+[ 76%] Building C object src/worker/CMakeFiles/test_storage_audit.dir/__/__/tests/worker/test_storage_audit.c.o
+[ 76%] Built target test_paged_kv
+[ 77%] Building C object src/worker/CMakeFiles/test_migration_parallel.dir/__/__/tests/worker/test_migration_parallel.c.o
+[ 77%] Built target test_allocator_faults
+[ 78%] Building C object src/worker/CMakeFiles/test_migration_direct.dir/__/__/tests/worker/test_migration_parallel.c.o
+[ 80%] Building C object src/worker/CMakeFiles/test_direct_io.dir/__/__/tests/worker/test_direct_io.c.o
+[ 80%] Built target test_device_boundaries
+[ 81%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/main.c.o
+[ 82%] Linking C executable ../../bin/test_migration_parallel
+[ 83%] Linking C executable ../../bin/kvf-cache-service
+[ 84%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/cli.c.o
+[ 85%] Linking C executable ../../bin/test_migration_direct
+[ 86%] Linking C executable ../../bin/test_storage_audit
+[ 86%] Built target test_migration_parallel
+[ 86%] Built target test_migration_direct
+[ 87%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/cache.c.o
+[ 88%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/engine.c.o
+[ 90%] Linking C executable ../../bin/test_direct_io
+[ 90%] Built target test_storage_audit
+[ 90%] Built target kvf-cache-service
+[ 91%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/model.c.o
+[ 92%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/sampler.c.o
+[ 92%] Built target test_direct_io
+[ 93%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/tokenizer.c.o
+[ 94%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_spill.c.o
+[ 95%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_remote_kv.c.o
+[ 96%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_tcp.c.o
+[ 97%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_tcp_ntyco.c.o
+[ 98%] Building C object src/integration/CMakeFiles/miniinfer.dir/__/nanovllm/nano_tcp_proactor.c.o
+[100%] Linking C executable ../../bin/miniinfer
+[100%] Built target miniinfer

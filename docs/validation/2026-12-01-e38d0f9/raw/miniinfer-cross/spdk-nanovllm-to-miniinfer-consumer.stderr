@@ -1,0 +1,15 @@
+model: dim=32 layers=2 heads=4 kv_heads=2 vocab=260 context=192
+KV pool: 0.05 MiB; requests=1 device=cpu
+step=2 forwards=8 generated=0 cache_hits=0 preemptions=0
+step=3 forwards=12 generated=1 cache_hits=0 preemptions=0
+step=4 forwards=13 generated=2 cache_hits=0 preemptions=0
+step=5 forwards=14 generated=3 cache_hits=0 preemptions=0
+step=6 forwards=15 generated=4 cache_hits=0 preemptions=0
+step=7 forwards=16 generated=5 cache_hits=0 preemptions=0
+step=8 forwards=17 generated=6 cache_hits=0 preemptions=0
+step=9 forwards=18 generated=7 cache_hits=0 preemptions=0
+step=10 forwards=19 generated=8 cache_hits=0 preemptions=0
+request=0 ttft_ns=1142210 dir_lookup_ns=133337 conn_acquire_ns=0 net_recv_ns=793559 crc_verify_ns=0 cpu_stage_ns=1693 cuda_h2d_ns=0 cuda_sync_ns=0 kv_commit_ns=5001 sched_resume_ns=43293 first_decode_ns=8436 prefetch_queue_ns=6165 lease_check_ns=0 received_bytes=20480 data_requests=1
+generated=8 forwards=19 reused=0 preemptions=0 elapsed=0.001s output_tok/s=6635.11 prefilled=12
+active_transport: TCP
+remote_lookup_requests=1 remote_lookup_hits=1 remote_hit_pages=5 remote_hit_tokens=20 remote_import_bytes=5120 remote_prefetch_requests=1 remote_prefetch_failures=0 remote_prefetch_cancelled=0 remote_admission_skips=0 remote_publish_retries=0 remote_publish_failures=0 remote_prefill_skipped_tokens=20 remote_prefill_fallbacks=0 remote_cache_evictions=0 remote_transfer_latency_ns=793559 remote_transfer_samples=1 remote_published_pages=3 active_transport=TCP

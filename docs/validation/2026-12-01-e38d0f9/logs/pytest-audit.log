@@ -1,0 +1,36 @@
+$ python3 -m pytest -v -ra tests/vllm/test_audit.py --junitxml=../output/raw/pytest-audit.xml
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.7.0 -- /home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/wty/kvf-validation-20261201-1300/source
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 25 items
+
+tests/vllm/test_audit.py::test_metrics_concurrent PASSED                 [  4%]
+tests/vllm/test_audit.py::test_partial_blocks[5-2-27] PASSED             [  8%]
+tests/vllm/test_audit.py::test_partial_blocks[16-2-32] PASSED            [ 12%]
+tests/vllm/test_audit.py::test_partial_blocks[5-0-0] PASSED              [ 16%]
+tests/vllm/test_audit.py::test_partial_blocks[31-1-1] PASSED             [ 20%]
+tests/vllm/test_audit.py::test_gpu_prefix_hit_uses_scheduler_position[16-2] PASSED [ 24%]
+tests/vllm/test_audit.py::test_gpu_prefix_hit_uses_scheduler_position[31-1] PASSED [ 28%]
+tests/vllm/test_audit.py::test_gpu_prefix_hit_uses_scheduler_position[4096-256] PASSED [ 32%]
+tests/vllm/test_audit.py::test_gpu_prefix_hit_uses_scheduler_position[5424-173] PASSED [ 36%]
+tests/vllm/test_audit.py::test_lookup_future_exception[error0] PASSED    [ 40%]
+tests/vllm/test_audit.py::test_lookup_future_exception[error1] PASSED    [ 44%]
+tests/vllm/test_audit.py::test_missing_prior PASSED                      [ 48%]
+tests/vllm/test_audit.py::test_receive_future_exception PASSED           [ 52%]
+tests/vllm/test_audit.py::test_background_publish_exception_reported PASSED [ 56%]
+tests/vllm/test_audit.py::test_legacy_save_prefix_limit[0-3-expected0] PASSED [ 60%]
+tests/vllm/test_audit.py::test_legacy_save_prefix_limit[2-3-expected1] PASSED [ 64%]
+tests/vllm/test_audit.py::test_legacy_save_prefix_limit[3-3-expected2] PASSED [ 68%]
+tests/vllm/test_audit.py::test_legacy_save_prefix_limit[4-3-expected3] PASSED [ 72%]
+tests/vllm/test_audit.py::test_legacy_save_prefix_limit[0-0-expected4] PASSED [ 76%]
+tests/vllm/test_audit.py::test_pipeline_overlaps_and_drains PASSED       [ 80%]
+tests/vllm/test_audit.py::test_pipeline_failure_drains_previous_copies[status] PASSED [ 84%]
+tests/vllm/test_audit.py::test_pipeline_failure_drains_previous_copies[fetch_exception] PASSED [ 88%]
+tests/vllm/test_audit.py::test_pipeline_failure_drains_previous_copies[enqueue_exception] PASSED [ 92%]
+tests/vllm/test_audit.py::test_pipeline_chunks_shared_rpc_with_correct_offsets PASSED [ 96%]
+tests/vllm/test_audit.py::test_pipeline_timeout_still_drains PASSED      [100%]
+
+- generated xml file: /home/wty/kvf-validation-20261201-1300/output/raw/pytest-audit.xml -
+============================== 25 passed in 0.23s ==============================

@@ -1,0 +1,897 @@
+Start testing: Dec 01 12:59 AWST
+----------------------------------------------------------
+1/49 Testing: kvf_protocol
+1/49 Test: kvf_protocol
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_kvf_protocol"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/control
+"kvf_protocol" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+KV-Fabric protocol: PASS
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"kvf_protocol" end time: Dec 01 12:59 AWST
+"kvf_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/49 Testing: kvf_directory
+2/49 Test: kvf_directory
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_kvf_directory"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/control
+"kvf_directory" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+KV-Fabric directory and control RPC: PASS
+<end of output>
+Test time =   0.68 sec
+----------------------------------------------------------
+Test Passed.
+"kvf_directory" end time: Dec 01 12:59 AWST
+"kvf_directory" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/49 Testing: shared_cache_uring
+3/49 Test: shared_cache_uring
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_cache_service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "uring"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"shared_cache_uring" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS
+<end of output>
+Test time =   0.39 sec
+----------------------------------------------------------
+Test Passed.
+"shared_cache_uring" end time: Dec 01 12:59 AWST
+"shared_cache_uring" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/49 Testing: shared_cache_uring_event
+4/49 Test: shared_cache_uring_event
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_cache_service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "uring" "event"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"shared_cache_uring_event" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS
+<end of output>
+Test time =   0.38 sec
+----------------------------------------------------------
+Test Passed.
+"shared_cache_uring_event" end time: Dec 01 12:59 AWST
+"shared_cache_uring_event" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/49 Testing: shared_cache_spdk
+5/49 Test: shared_cache_spdk
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_cache_service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "spdk"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"shared_cache_spdk" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:27.031911] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:27.031992] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33075 ]
+[2026-12-01 12:59:27.046894] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:27.065223] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 12:59:27.386843] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:27.386918] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33104 ]
+[2026-12-01 12:59:27.397609] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:27.415734] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 12:59:27.553072] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:27.553201] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33128 ]
+[2026-12-01 12:59:27.560617] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:27.579356] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 12:59:27.636093] bdev_aio.c: 406:bdev_aio_try_hot_remove: *ERROR*: [CacheTest,fdisk:0x765ca0023230,filename:/tmp/kvf-shared-test-wl8vzL/ssd.bin] hot-remove detected, unregistering bdev...
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"shared_cache_spdk" end time: Dec 01 12:59 AWST
+"shared_cache_spdk" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/49 Testing: shared_cache_spdk_threaded
+6/49 Test: shared_cache_spdk_threaded
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_cache_service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "spdk" "threaded"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"shared_cache_spdk_threaded" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:27.800342] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:27.800423] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33149 ]
+[2026-12-01 12:59:27.806872] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:27.825212] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 12:59:28.165537] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:28.165613] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33182 ]
+[2026-12-01 12:59:28.176423] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:28.194836] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 12:59:28.299334] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:28.299415] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 264 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33209 ]
+[2026-12-01 12:59:28.310440] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:28.328812] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 12:59:28.376120] bdev_aio.c: 406:bdev_aio_try_hot_remove: *ERROR*: [CacheTest,fdisk:0x727be8023230,filename:/tmp/kvf-shared-test-LuejYM/ssd.bin] hot-remove detected, unregistering bdev...
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS
+<end of output>
+Test time =   0.74 sec
+----------------------------------------------------------
+Test Passed.
+"shared_cache_spdk_threaded" end time: Dec 01 12:59 AWST
+"shared_cache_spdk_threaded" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/49 Testing: pool
+7/49 Test: pool
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_pool"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"pool" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+pool ok
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"pool" end time: Dec 01 12:59 AWST
+"pool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/49 Testing: graph
+8/49 Test: graph
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_graph"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"graph" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+graph ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"graph" end time: Dec 01 12:59 AWST
+"graph" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/49 Testing: tiered
+9/49 Test: tiered
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_tiered"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"tiered" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+tiered ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tiered" end time: Dec 01 12:59 AWST
+"tiered" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/49 Testing: kv_cache
+10/49 Test: kv_cache
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_kv_cache"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"kv_cache" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+kv cache ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"kv_cache" end time: Dec 01 12:59 AWST
+"kv_cache" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/49 Testing: paged_kv
+11/49 Test: paged_kv
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_paged_kv"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"paged_kv" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+paged kv ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"paged_kv" end time: Dec 01 12:59 AWST
+"paged_kv" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/49 Testing: gpu_mock
+12/49 Test: gpu_mock
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_gpu_mock"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"gpu_mock" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+CUDA leases, staging and reuse ok
+<end of output>
+Test time =   2.16 sec
+----------------------------------------------------------
+Test Passed.
+"gpu_mock" end time: Dec 01 12:59 AWST
+"gpu_mock" time elapsed: 00:00:02
+----------------------------------------------------------
+
+13/49 Testing: allocator_faults
+13/49 Test: allocator_faults
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_allocator_faults"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"allocator_faults" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+allocator metadata allocation failure recovery: 10 points PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"allocator_faults" end time: Dec 01 12:59 AWST
+"allocator_faults" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/49 Testing: device_boundaries_cpu
+14/49 Test: device_boundaries_cpu
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_device_boundaries"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"device_boundaries_cpu" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+device boundaries + 4 streams x 100 bidirectional copies: PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"device_boundaries_cpu" end time: Dec 01 12:59 AWST
+"device_boundaries_cpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/49 Testing: device_boundaries_cuda
+15/49 Test: device_boundaries_cuda
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_device_boundaries" "cuda"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"device_boundaries_cuda" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+device boundaries + 4 streams x 100 bidirectional copies: PASS
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"device_boundaries_cuda" end time: Dec 01 12:59 AWST
+"device_boundaries_cuda" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/49 Testing: storage_audit
+16/49 Test: storage_audit
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_storage_audit"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"storage_audit" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=64
+migration rollback + replica preservation; lease retirement; direct boundaries/CRC: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"storage_audit" end time: Dec 01 12:59 AWST
+"storage_audit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/49 Testing: storage_retirement_cuda
+17/49 Test: storage_retirement_cuda
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_storage_audit" "cuda"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"storage_retirement_cuda" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+CUDA lease/snapshot/Direct retirement survives all parent destructors: PASS
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"storage_retirement_cuda" end time: Dec 01 12:59 AWST
+"storage_retirement_cuda" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/49 Testing: spdk_lifecycle
+18/49 Test: spdk_lifecycle
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_lifecycle" "normal"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_lifecycle" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:31.465171] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:31.465254] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 288 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x100000000 --file-prefix=spdk_pid33354 ]
+[2026-12-01 12:59:31.473283] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:31.491747] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+SPDK malloc bdev I/O + owning-thread close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_lifecycle" end time: Dec 01 12:59 AWST
+"spdk_lifecycle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/49 Testing: spdk_init_failure
+19/49 Test: spdk_init_failure
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_lifecycle" "missing"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_init_failure" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:31.563891] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:31.563937] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 288 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33357 ]
+[2026-12-01 12:59:31.570988] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:31.589207] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+[2026-12-01 12:59:31.614372] bdev.c:9114:bdev_open_ext: *NOTICE*: Currently unable to find bdev with name: Absent
+SPDK initialization failure returned safely: PASS
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_init_failure" end time: Dec 01 12:59 AWST
+"spdk_init_failure" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/49 Testing: uring_faults
+20/49 Test: uring_faults
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_faults"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_faults" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer: quarantining io_uring with unconfirmed I/O completion
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+uring SQE NULL, submit/wait EINTR/errors, CQE errors/zero/short/EINTR, accepted submit failure: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_faults" end time: Dec 01 12:59 AWST
+"uring_faults" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/49 Testing: spdk_faults
+21/49 Test: spdk_faults
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_faults"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_faults" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:31.669387] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:31.669468] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 288 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33400 ]
+[2026-12-01 12:59:31.677416] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:31.694438] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+SPDK ENOMEM/wakeup, submit/completion errors, removal event, reclaim: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_faults" end time: Dec 01 12:59 AWST
+"spdk_faults" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/49 Testing: spdk_async_qd1
+22/49 Test: spdk_async_qd1
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_async" "1"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_async_qd1" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:31.764321] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:31.764396] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33403 ]
+[2026-12-01 12:59:31.770892] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:31.789128] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=1 qd=1 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_async_qd1" end time: Dec 01 12:59 AWST
+"spdk_async_qd1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/49 Testing: spdk_async_qd4
+23/49 Test: spdk_async_qd4
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_async" "4"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_async_qd4" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:31.854542] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:31.854619] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33409 ]
+[2026-12-01 12:59:31.865123] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:31.883275] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=4 qd=4 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_async_qd4" end time: Dec 01 12:59 AWST
+"spdk_async_qd4" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/49 Testing: spdk_async_qd8
+24/49 Test: spdk_async_qd8
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_async" "8"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_async_qd8" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:31.947996] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:31.948075] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33415 ]
+[2026-12-01 12:59:31.957856] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:31.975943] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=8 qd=8 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_async_qd8" end time: Dec 01 12:59 AWST
+"spdk_async_qd8" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/49 Testing: spdk_async_qd16
+25/49 Test: spdk_async_qd16
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_async" "16"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_async_qd16" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:32.039282] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:32.039367] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33421 ]
+[2026-12-01 12:59:32.049582] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:32.068033] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=16 qd=16 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_async_qd16" end time: Dec 01 12:59 AWST
+"spdk_async_qd16" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/49 Testing: spdk_async_qd32
+26/49 Test: spdk_async_qd32
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_async" "32"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_async_qd32" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:32.133361] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:32.133436] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33427 ]
+[2026-12-01 12:59:32.140978] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:32.158103] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=32 qd=32 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_async_qd32" end time: Dec 01 12:59 AWST
+"spdk_async_qd32" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/49 Testing: spdk_async_qd64
+27/49 Test: spdk_async_qd64
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_async" "64"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_async_qd64" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:32.221380] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:32.221452] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33433 ]
+[2026-12-01 12:59:32.230756] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:32.248919] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=64 qd=64 queue_waits=1 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_async_qd64" end time: Dec 01 12:59 AWST
+"spdk_async_qd64" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/49 Testing: spdk_async_qd128
+28/49 Test: spdk_async_qd128
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_spdk_async" "128"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"spdk_async_qd128" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:32.313086] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:32.313169] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 256 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33439 ]
+[2026-12-01 12:59:32.322763] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:32.340990] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+submitted=2044 completed=2044 max_inflight=128 qd=128 queue_waits=3 pool_waits=0
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"spdk_async_qd128" end time: Dec 01 12:59 AWST
+"spdk_async_qd128" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/49 Testing: uring_async_qd1
+29/49 Test: uring_async_qd1
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "1"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_async_qd1" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1536 completed=1536 max_inflight=1 qd=1 queue_waits=129
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"uring_async_qd1" end time: Dec 01 12:59 AWST
+"uring_async_qd1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/49 Testing: uring_async_qd4
+30/49 Test: uring_async_qd4
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "4"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_async_qd4" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1548 completed=1548 max_inflight=4 qd=4 queue_waits=87
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_async_qd4" end time: Dec 01 12:59 AWST
+"uring_async_qd4" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/49 Testing: uring_async_qd8
+31/49 Test: uring_async_qd8
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "8"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_async_qd8" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1564 completed=1564 max_inflight=8 qd=8 queue_waits=53
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_async_qd8" end time: Dec 01 12:59 AWST
+"uring_async_qd8" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/49 Testing: uring_async_qd16
+32/49 Test: uring_async_qd16
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "16"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_async_qd16" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1596 completed=1596 max_inflight=16 qd=16 queue_waits=28
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_async_qd16" end time: Dec 01 12:59 AWST
+"uring_async_qd16" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/49 Testing: uring_async_qd32
+33/49 Test: uring_async_qd32
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "32"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_async_qd32" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1661 completed=1661 max_inflight=32 qd=32 queue_waits=10
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_async_qd32" end time: Dec 01 12:59 AWST
+"uring_async_qd32" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/49 Testing: uring_async_qd64
+34/49 Test: uring_async_qd64
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "64"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_async_qd64" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1788 completed=1788 max_inflight=64 qd=64 queue_waits=7
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"uring_async_qd64" end time: Dec 01 12:59 AWST
+"uring_async_qd64" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/49 Testing: uring_async_qd128
+35/49 Test: uring_async_qd128
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "128"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_async_qd128" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=2044 completed=2044 max_inflight=128 qd=128 queue_waits=3
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_async_qd128" end time: Dec 01 12:59 AWST
+"uring_async_qd128" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/49 Testing: uring_sqpoll_qd1
+36/49 Test: uring_sqpoll_qd1
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "1"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_sqpoll_qd1" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1536 completed=1536 max_inflight=1 qd=1 queue_waits=127
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_sqpoll_qd1" end time: Dec 01 12:59 AWST
+"uring_sqpoll_qd1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/49 Testing: uring_sqpoll_qd32
+37/49 Test: uring_sqpoll_qd32
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "32"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_sqpoll_qd32" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=1660 completed=1660 max_inflight=32 qd=32 queue_waits=12
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_sqpoll_qd32" end time: Dec 01 12:59 AWST
+"uring_sqpoll_qd32" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/49 Testing: uring_sqpoll_qd128
+38/49 Test: uring_sqpoll_qd128
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_uring_async" "128"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"uring_sqpoll_qd128" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+submitted=2044 completed=2044 max_inflight=128 qd=128 queue_waits=3
+async pool/batch/concurrent windows/cancel/close: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"uring_sqpoll_qd128" end time: Dec 01 12:59 AWST
+"uring_sqpoll_qd128" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/49 Testing: migration_parallel
+39/49 Test: migration_parallel
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_migration_parallel"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"migration_parallel" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"migration_parallel" end time: Dec 01 12:59 AWST
+"migration_parallel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/49 Testing: migration_direct_backpressure
+40/49 Test: migration_direct_backpressure
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_migration_direct"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"migration_direct_backpressure" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=1
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"migration_direct_backpressure" end time: Dec 01 12:59 AWST
+"migration_direct_backpressure" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/49 Testing: migration_spdk
+41/49 Test: migration_spdk
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_migration_spdk"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"migration_spdk" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:32.786413] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:32.786484] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 260 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33520 ]
+[2026-12-01 12:59:32.796038] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:32.813828] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"migration_spdk" end time: Dec 01 12:59 AWST
+"migration_spdk" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/49 Testing: migration_spdk_strict
+42/49 Test: migration_spdk_strict
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_migration_spdk" "strict"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"migration_spdk_strict" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+[2026-12-01 12:59:32.883660] Starting SPDK v27.01-pre git sha1 4828014 / DPDK 25.11.0 initialization...
+[2026-12-01 12:59:32.883756] [ DPDK EAL parameters: miniinfer_storage --no-shconf -l 0 -m 260 --no-pci --no-huge --legacy-mem --iova-mode=va --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --base-virtaddr=0x200000000000 --file-prefix=spdk_pid33527 ]
+[2026-12-01 12:59:32.891763] app.c: 993:spdk_app_start: *NOTICE*: Total cores available: 1
+[2026-12-01 12:59:32.909743] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 0
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"migration_spdk_strict" end time: Dec 01 12:59 AWST
+"migration_spdk_strict" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/49 Testing: direct_io_cpu
+43/49 Test: direct_io_cpu
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_direct_io"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"direct_io_cpu" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=2
+observed file mode: direct-uring-fixed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"direct_io_cpu" end time: Dec 01 12:59 AWST
+"direct_io_cpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/49 Testing: direct_io_cuda
+44/49 Test: direct_io_cuda
+Command: "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_direct_io" "cuda"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/worker
+"direct_io_cuda" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=2
+observed file mode: direct-uring-fixed
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"direct_io_cuda" end time: Dec 01 12:59 AWST
+"direct_io_cuda" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/49 Testing: nano_tcp_inference_reactor
+45/49 Test: nano_tcp_inference_reactor
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_tcp_inference.py" "--cli" "/home/wty/kvf-validation-20261201-1300/build-full/bin/nanovllm" "--cli" "/home/wty/kvf-validation-20261201-1300/build-full/bin/miniinfer" "--service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "--backend" "reactor"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/nanovllm
+"nano_tcp_inference_reactor" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+nanovllm/reactor: framing, streaming and KV reuse passed
+miniinfer/reactor: framing, streaming and KV reuse passed
+<end of output>
+Test time =   1.16 sec
+----------------------------------------------------------
+Test Passed.
+"nano_tcp_inference_reactor" end time: Dec 01 12:59 AWST
+"nano_tcp_inference_reactor" time elapsed: 00:00:01
+----------------------------------------------------------
+
+46/49 Testing: nano_tcp_inference_ntyco
+46/49 Test: nano_tcp_inference_ntyco
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_tcp_inference.py" "--cli" "/home/wty/kvf-validation-20261201-1300/build-full/bin/nanovllm" "--cli" "/home/wty/kvf-validation-20261201-1300/build-full/bin/miniinfer" "--service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "--backend" "ntyco"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/nanovllm
+"nano_tcp_inference_ntyco" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+nanovllm/ntyco: framing, streaming and KV reuse passed
+miniinfer/ntyco: framing, streaming and KV reuse passed
+<end of output>
+Test time =   1.67 sec
+----------------------------------------------------------
+Test Passed.
+"nano_tcp_inference_ntyco" end time: Dec 01 12:59 AWST
+"nano_tcp_inference_ntyco" time elapsed: 00:00:01
+----------------------------------------------------------
+
+47/49 Testing: nano_tcp_inference_proactor
+47/49 Test: nano_tcp_inference_proactor
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_tcp_inference.py" "--cli" "/home/wty/kvf-validation-20261201-1300/build-full/bin/nanovllm" "--cli" "/home/wty/kvf-validation-20261201-1300/build-full/bin/miniinfer" "--service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "--backend" "proactor"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/nanovllm
+"nano_tcp_inference_proactor" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+nanovllm/proactor: framing, streaming and KV reuse passed
+miniinfer/proactor: framing, streaming and KV reuse passed
+<end of output>
+Test time =   1.29 sec
+----------------------------------------------------------
+Test Passed.
+"nano_tcp_inference_proactor" end time: Dec 01 12:59 AWST
+"nano_tcp_inference_proactor" time elapsed: 00:00:01
+----------------------------------------------------------
+
+48/49 Testing: nano_shared_inference_cpu
+48/49 Test: nano_shared_inference_cpu
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_shared_inference.py" "--service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "--worker" "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_nano_remote_worker" "--device" "cpu"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/nanovllm
+"nano_shared_inference_cpu" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+shared cache: cpu/tcp, 5 exact pages after publisher exit, misses and fallback passed
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"nano_shared_inference_cpu" end time: Dec 01 12:59 AWST
+"nano_shared_inference_cpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/49 Testing: nano_shared_inference_cuda
+49/49 Test: nano_shared_inference_cuda
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_shared_inference.py" "--service" "/home/wty/kvf-validation-20261201-1300/build-full/bin/kvf-cache-service" "--worker" "/home/wty/kvf-validation-20261201-1300/build-full/bin/test_nano_remote_worker" "--device" "cuda"
+Directory: /home/wty/kvf-validation-20261201-1300/build-full/src/nanovllm
+"nano_shared_inference_cuda" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+shared cache: cuda/tcp, 5 exact pages after publisher exit, misses and fallback passed
+<end of output>
+Test time =   1.27 sec
+----------------------------------------------------------
+Test Passed.
+"nano_shared_inference_cuda" end time: Dec 01 12:59 AWST
+"nano_shared_inference_cuda" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 01 12:59 AWST

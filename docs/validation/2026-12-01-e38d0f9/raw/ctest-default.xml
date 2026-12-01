@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="17"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-01T12:59:15"
+	>
+	<testcase name="kvf_protocol" classname="kvf_protocol" time="0.0390996" status="run">
+		<system-out>KV-Fabric protocol: PASS
+</system-out>
+	</testcase>
+	<testcase name="kvf_directory" classname="kvf_directory" time="0.679734" status="run">
+		<system-out>KV-Fabric directory and control RPC: PASS
+</system-out>
+	</testcase>
+	<testcase name="pool" classname="pool" time="0.302224" status="run">
+		<system-out>pool ok
+</system-out>
+	</testcase>
+	<testcase name="graph" classname="graph" time="0.000909686" status="run">
+		<system-out>graph ok
+</system-out>
+	</testcase>
+	<testcase name="tiered" classname="tiered" time="0.00145036" status="run">
+		<system-out>tiered ok
+</system-out>
+	</testcase>
+	<testcase name="kv_cache" classname="kv_cache" time="0.00130215" status="run">
+		<system-out>kv cache ok
+</system-out>
+	</testcase>
+	<testcase name="paged_kv" classname="paged_kv" time="0.000943935" status="run">
+		<system-out>paged kv ok
+</system-out>
+	</testcase>
+	<testcase name="gpu_mock" classname="gpu_mock" time="0.000838647" status="run">
+		<system-out>CUDA-disabled contract ok
+</system-out>
+	</testcase>
+	<testcase name="allocator_faults" classname="allocator_faults" time="0.000849888" status="run">
+		<system-out>allocator metadata allocation failure recovery: 10 points PASS
+</system-out>
+	</testcase>
+	<testcase name="device_boundaries_cpu" classname="device_boundaries_cpu" time="0.002164" status="run">
+		<system-out>device boundaries + 4 streams x 100 bidirectional copies: PASS
+</system-out>
+	</testcase>
+	<testcase name="storage_audit" classname="storage_audit" time="0.0123546" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=1
+MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=64
+migration rollback + replica preservation; lease retirement; direct boundaries/CRC: PASS
+</system-out>
+	</testcase>
+	<testcase name="migration_parallel" classname="migration_parallel" time="0.00630009" status="run">
+		<system-out>256-page parallel batch, actual running=4, CRC/version/lease: PASS
+</system-out>
+	</testcase>
+	<testcase name="migration_direct_backpressure" classname="migration_direct_backpressure" time="0.141556" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=1
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+</system-out>
+	</testcase>
+	<testcase name="direct_io_cpu" classname="direct_io_cpu" time="0.0049776" status="run">
+		<system-out>MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=2
+observed file mode: direct-posix
+</system-out>
+	</testcase>
+	<testcase name="nano_tcp_inference_reactor" classname="nano_tcp_inference_reactor" time="0.0585891" status="run">
+		<system-out>nanovllm/reactor: framing, streaming and KV reuse passed
+miniinfer/reactor: framing, streaming and KV reuse passed
+</system-out>
+	</testcase>
+	<testcase name="nano_tcp_inference_ntyco" classname="nano_tcp_inference_ntyco" time="0.546326" status="run">
+		<system-out>nanovllm/ntyco: framing, streaming and KV reuse passed
+miniinfer/ntyco: framing, streaming and KV reuse passed
+</system-out>
+	</testcase>
+	<testcase name="nano_tcp_inference_proactor" classname="nano_tcp_inference_proactor" time="0.0562705" status="run">
+		<system-out>nanovllm/proactor: framing, streaming and KV reuse passed
+miniinfer/proactor: framing, streaming and KV reuse passed
+</system-out>
+	</testcase>
+</testsuite>

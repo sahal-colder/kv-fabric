@@ -1,0 +1,9 @@
+{"event": "backend", "tier": "shared", "time_ns": 12089093721297, "process_cpu_ns": 6159269902, "pid": 37696, "io_mode": "shared-uring"}
+{"event": "kv_registered", "tier": "shared", "time_ns": 12089096229893, "process_cpu_ns": 6161778231, "pid": 37696}
+{"event": "save_queued", "tier": "shared", "time_ns": 12089612190314, "process_cpu_ns": 6410417220, "pid": 37696, "request_id": "cmpl-b69fc111162fed54-0-b4253fcc", "first": 0, "tokens": 512}
+{"event": "snapshot_exported", "tier": "shared", "time_ns": 12089614348462, "process_cpu_ns": 6412927671, "pid": 37696, "first": 0, "pages": 32}
+{"event": "stored", "tier": "shared", "time_ns": 12089619308836, "process_cpu_ns": 6418204083, "pid": 37696, "request_id": "cmpl-b69fc111162fed54-0-b4253fcc", "tokens": 128}
+{"event": "stored", "tier": "shared", "time_ns": 12089619814860, "process_cpu_ns": 6418341900, "pid": 37696, "request_id": "cmpl-b69fc111162fed54-0-b4253fcc", "tokens": 128}
+{"event": "stored", "tier": "shared", "time_ns": 12089620284712, "process_cpu_ns": 6419456013, "pid": 37696, "request_id": "cmpl-b69fc111162fed54-0-b4253fcc", "tokens": 128}
+{"event": "stored", "tier": "shared", "time_ns": 12089620733565, "process_cpu_ns": 6419553465, "pid": 37696, "request_id": "cmpl-b69fc111162fed54-0-b4253fcc", "tokens": 128}
+{"event": "save_complete", "tier": "shared", "time_ns": 12089620767554, "process_cpu_ns": 6419587092, "pid": 37696, "request_id": "cmpl-b69fc111162fed54-0-b4253fcc", "first": 0, "tokens": 512}

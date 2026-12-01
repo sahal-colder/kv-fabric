@@ -1,0 +1,38 @@
+[
+  {
+    "backend": "uring",
+    "mode": "full",
+    "n": 30,
+    "ttft_p50_ms": 166.3589825,
+    "ttft_p95_ms": 167.7502,
+    "ttft_mean_ms": 165.8427046,
+    "req_s": 2.2365331140683584,
+    "read_payload_bytes": 0,
+    "written_payload_bytes": 0,
+    "all_output_token_ids_match": true
+  },
+  {
+    "backend": "uring",
+    "mode": "local",
+    "n": 30,
+    "ttft_p50_ms": 100.1939565,
+    "ttft_p95_ms": 102.837519,
+    "ttft_mean_ms": 100.2184753,
+    "req_s": 2.606793026480734,
+    "read_payload_bytes": 0,
+    "written_payload_bytes": 0,
+    "all_output_token_ids_match": true
+  },
+  {
+    "backend": "uring",
+    "mode": "shared",
+    "n": 30,
+    "ttft_p50_ms": 115.34661550000001,
+    "ttft_p95_ms": 119.865062,
+    "ttft_mean_ms": 115.02597246666667,
+    "req_s": 2.5257720340385124,
+    "read_payload_bytes": 283115520,
+    "written_payload_bytes": 283115520,
+    "all_output_token_ids_match": true
+  }
+]

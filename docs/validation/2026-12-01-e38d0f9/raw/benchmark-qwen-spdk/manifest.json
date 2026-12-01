@@ -1,0 +1,65 @@
+{
+  "model": "/home/wty/Infra/.kvfabric-local/native-linux-final/20261125T153218+0800/models/Qwen2.5-3B-Instruct",
+  "assets": {
+    "config.json": {
+      "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+      "bytes": 661
+    },
+    "generation_config.json": {
+      "sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+      "bytes": 242
+    },
+    "model-00001-of-00002.safetensors": {
+      "sha256": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+      "bytes": 3968658944
+    },
+    "model-00002-of-00002.safetensors": {
+      "sha256": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+      "bytes": 2203268048
+    },
+    "model.safetensors.index.json": {
+      "sha256": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+      "bytes": 35581
+    },
+    "tokenizer.json": {
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "bytes": 7031645
+    },
+    "tokenizer_config.json": {
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "bytes": 7305
+    },
+    "vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    }
+  },
+  "checkpoint_id": "c39d6e3776b260a2667fcabfc8ff0e814e9014e1ba6e2e33cc92538d9196c28b",
+  "backend": "spdk",
+  "page_bytes": 589824,
+  "shared_capacity_bytes": 536870912,
+  "gpu_kv_budget_bytes": 67108864,
+  "prompt_tokens": 513,
+  "prefix_tokens": 256,
+  "output_tokens": 8,
+  "concurrency": 1,
+  "samples_per_mode": 30,
+  "rounds": 2,
+  "warmups_per_server": 3,
+  "mode_orders": [
+    [
+      "full",
+      "local",
+      "shared"
+    ],
+    [
+      "shared",
+      "local",
+      "full"
+    ]
+  ],
+  "ttft_scope": "HTTP request start to first SSE token",
+  "throughput_scope": "sequential measured HTTP request burst; startup, priming, warmup and final publication drain excluded; asynchronous publication overlaps requests",
+  "cache_budget_scope": "same GPU KV allocation and same reserved shared-service file capacity in every mode; full/local leave the service idle",
+  "source_scope": "pre-existing model assets freshly hashed; all measurements produced in this run"
+}

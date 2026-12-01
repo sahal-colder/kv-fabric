@@ -1,0 +1,4 @@
+$ ['findmnt', '-T', '/home/wty/kvf-validation-20261201-1300/output', '--output', 'SOURCE,FSTYPE,OPTIONS']
+exit=0
+SOURCE         FSTYPE OPTIONS
+/dev/nvme0n1p6 ext4   rw,relatime,errors=remount-ro

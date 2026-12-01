@@ -1,0 +1,29 @@
+$ ['lsblk', '-o', 'NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS,MODEL']
+exit=0
+NAME          SIZE TYPE FSTYPE   MOUNTPOINTS                         MODEL
+loop0        55.5M loop squashfs /snap/core18/3084                   
+loop1           4K loop squashfs /snap/bare/5                        
+loop2        55.5M loop squashfs /snap/core18/3267                   
+loop3        63.8M loop squashfs /snap/core20/2922                   
+loop4        63.8M loop squashfs /snap/core20/3015                   
+loop5        66.8M loop squashfs /snap/core24/2124                   
+loop6        66.8M loop squashfs /snap/core24/2307                   
+loop7       255.6M loop squashfs /snap/gnome-3-34-1804/36            
+loop8       283.9M loop squashfs /snap/firefox/9113                  
+loop9       218.4M loop squashfs /snap/gnome-3-34-1804/93            
+loop10      349.7M loop squashfs /snap/gnome-3-38-2004/143           
+loop11        616M loop squashfs /snap/gnome-46-2404/177             
+loop12        616M loop squashfs /snap/gnome-46-2404/184             
+loop13       62.1M loop squashfs /snap/gtk-common-themes/1506        
+loop14       91.7M loop squashfs /snap/gtk-common-themes/1535        
+loop15        402M loop squashfs /snap/mesa-2404/1839                
+loop16       49.8M loop squashfs /snap/snap-store/467                
+loop17       44.7M loop squashfs /snap/snapd/28254                   
+loop18        828K loop squashfs /snap/snapd-desktop-integration/391 
+nvme0n1     953.9G disk                                              UMIS RPEYJ1T24MKN2QWY
+├─nvme0n1p1   260M part vfat     /boot/efi                           
+├─nvme0n1p2    16M part                                              
+├─nvme0n1p3   200G part ntfs                                         
+├─nvme0n1p4 551.6G part ntfs                                         
+├─nvme0n1p5     2G part ntfs                                         
+└─nvme0n1p6   200G part ext4     /                                   

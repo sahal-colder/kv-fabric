@@ -1,0 +1,5 @@
+$ strace -f -qq -e trace=io_uring_setup,io_uring_register,io_uring_enter,io_setup,io_submit,io_getevents,socket,connect,bind,openat -o ../output/raw/strace-uring.log ../build-full/bin/test_cache_service ../build-full/bin/kvf-cache-service uring
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+MiniInfer SSD: statfs=0xef53 mode=direct-uring-fixed slots=8
+shared cache: producer exit, 4 concurrent processes, isolation, immutable dedup, quotas, eviction, CRC and cold service restart PASS

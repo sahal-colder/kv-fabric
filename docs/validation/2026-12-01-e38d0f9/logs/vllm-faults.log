@@ -1,0 +1,5 @@
+$ /usr/bin/python3 ../output/repro/vllm_faults.py
+Traceback (most recent call last):
+  File "/home/wty/kvf-validation-20261201-1300/source/../output/repro/vllm_faults.py", line 26, in <module>
+    exported=(pub/'export/kv.bin').read_bytes();assert len(exported)==32*16384
+AssertionError

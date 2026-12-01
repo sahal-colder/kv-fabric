@@ -1,0 +1,4 @@
+$ ['bash', '-c', 'id; sudo -n true']
+exit=1
+uid=1000(wty) gid=1000(wty) 组=1000(wty),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),120(lpadmin),131(lxd),132(sambashare)
+sudo: 需要密码

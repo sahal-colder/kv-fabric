@@ -1,0 +1,15 @@
+{
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "executable": "/usr/bin/python3",
+  "versions": {
+    "vllm": "0.31.0",
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "nvtx": "0.2.15",
+    "numpy": "2.2.6",
+    "psutil": "7.2.2"
+  },
+  "cuda": "13.0",
+  "available": true,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

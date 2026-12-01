@@ -1,0 +1,105 @@
+$ ctest --test-dir ../build-full --output-on-failure --output-junit ../output/raw/ctest-full.xml -j 1
+Internal ctest changing into directory: /home/wty/kvf-validation-20261201-1300/build-full
+Test project /home/wty/kvf-validation-20261201-1300/build-full
+      Start  1: kvf_protocol
+ 1/49 Test  #1: kvf_protocol .....................   Passed    0.04 sec
+      Start  2: kvf_directory
+ 2/49 Test  #2: kvf_directory ....................   Passed    0.68 sec
+      Start  3: shared_cache_uring
+ 3/49 Test  #3: shared_cache_uring ...............   Passed    0.39 sec
+      Start  4: shared_cache_uring_event
+ 4/49 Test  #4: shared_cache_uring_event .........   Passed    0.38 sec
+      Start  5: shared_cache_spdk
+ 5/49 Test  #5: shared_cache_spdk ................   Passed    0.77 sec
+      Start  6: shared_cache_spdk_threaded
+ 6/49 Test  #6: shared_cache_spdk_threaded .......   Passed    0.74 sec
+      Start  7: pool
+ 7/49 Test  #7: pool .............................   Passed    0.30 sec
+      Start  8: graph
+ 8/49 Test  #8: graph ............................   Passed    0.01 sec
+      Start  9: tiered
+ 9/49 Test  #9: tiered ...........................   Passed    0.01 sec
+      Start 10: kv_cache
+10/49 Test #10: kv_cache .........................   Passed    0.01 sec
+      Start 11: paged_kv
+11/49 Test #11: paged_kv .........................   Passed    0.01 sec
+      Start 12: gpu_mock
+12/49 Test #12: gpu_mock .........................   Passed    2.16 sec
+      Start 13: allocator_faults
+13/49 Test #13: allocator_faults .................   Passed    0.01 sec
+      Start 14: device_boundaries_cpu
+14/49 Test #14: device_boundaries_cpu ............   Passed    0.01 sec
+      Start 15: device_boundaries_cuda
+15/49 Test #15: device_boundaries_cuda ...........   Passed    0.19 sec
+      Start 16: storage_audit
+16/49 Test #16: storage_audit ....................   Passed    0.02 sec
+      Start 17: storage_retirement_cuda
+17/49 Test #17: storage_retirement_cuda ..........   Passed    0.19 sec
+      Start 18: spdk_lifecycle
+18/49 Test #18: spdk_lifecycle ...................   Passed    0.09 sec
+      Start 19: spdk_init_failure
+19/49 Test #19: spdk_init_failure ................   Passed    0.08 sec
+      Start 20: uring_faults
+20/49 Test #20: uring_faults .....................   Passed    0.02 sec
+      Start 21: spdk_faults
+21/49 Test #21: spdk_faults ......................   Passed    0.09 sec
+      Start 22: spdk_async_qd1
+22/49 Test #22: spdk_async_qd1 ...................   Passed    0.09 sec
+      Start 23: spdk_async_qd4
+23/49 Test #23: spdk_async_qd4 ...................   Passed    0.09 sec
+      Start 24: spdk_async_qd8
+24/49 Test #24: spdk_async_qd8 ...................   Passed    0.09 sec
+      Start 25: spdk_async_qd16
+25/49 Test #25: spdk_async_qd16 ..................   Passed    0.09 sec
+      Start 26: spdk_async_qd32
+26/49 Test #26: spdk_async_qd32 ..................   Passed    0.09 sec
+      Start 27: spdk_async_qd64
+27/49 Test #27: spdk_async_qd64 ..................   Passed    0.09 sec
+      Start 28: spdk_async_qd128
+28/49 Test #28: spdk_async_qd128 .................   Passed    0.09 sec
+      Start 29: uring_async_qd1
+29/49 Test #29: uring_async_qd1 ..................   Passed    0.03 sec
+      Start 30: uring_async_qd4
+30/49 Test #30: uring_async_qd4 ..................   Passed    0.02 sec
+      Start 31: uring_async_qd8
+31/49 Test #31: uring_async_qd8 ..................   Passed    0.02 sec
+      Start 32: uring_async_qd16
+32/49 Test #32: uring_async_qd16 .................   Passed    0.02 sec
+      Start 33: uring_async_qd32
+33/49 Test #33: uring_async_qd32 .................   Passed    0.02 sec
+      Start 34: uring_async_qd64
+34/49 Test #34: uring_async_qd64 .................   Passed    0.01 sec
+      Start 35: uring_async_qd128
+35/49 Test #35: uring_async_qd128 ................   Passed    0.02 sec
+      Start 36: uring_sqpoll_qd1
+36/49 Test #36: uring_sqpoll_qd1 .................   Passed    0.02 sec
+      Start 37: uring_sqpoll_qd32
+37/49 Test #37: uring_sqpoll_qd32 ................   Passed    0.02 sec
+      Start 38: uring_sqpoll_qd128
+38/49 Test #38: uring_sqpoll_qd128 ...............   Passed    0.02 sec
+      Start 39: migration_parallel
+39/49 Test #39: migration_parallel ...............   Passed    0.02 sec
+      Start 40: migration_direct_backpressure
+40/49 Test #40: migration_direct_backpressure ....   Passed    0.17 sec
+      Start 41: migration_spdk
+41/49 Test #41: migration_spdk ...................   Passed    0.09 sec
+      Start 42: migration_spdk_strict
+42/49 Test #42: migration_spdk_strict ............   Passed    0.10 sec
+      Start 43: direct_io_cpu
+43/49 Test #43: direct_io_cpu ....................   Passed    0.02 sec
+      Start 44: direct_io_cuda
+44/49 Test #44: direct_io_cuda ...................   Passed    0.18 sec
+      Start 45: nano_tcp_inference_reactor
+45/49 Test #45: nano_tcp_inference_reactor .......   Passed    1.16 sec
+      Start 46: nano_tcp_inference_ntyco
+46/49 Test #46: nano_tcp_inference_ntyco .........   Passed    1.67 sec
+      Start 47: nano_tcp_inference_proactor
+47/49 Test #47: nano_tcp_inference_proactor ......   Passed    1.29 sec
+      Start 48: nano_shared_inference_cpu
+48/49 Test #48: nano_shared_inference_cpu ........   Passed    0.21 sec
+      Start 49: nano_shared_inference_cuda
+49/49 Test #49: nano_shared_inference_cuda .......   Passed    1.27 sec
+
+100% tests passed, 0 tests failed out of 49
+
+Total Test time (real) =  13.24 sec

@@ -1,0 +1,4 @@
+{"event": "backend", "tier": "shared", "time_ns": 11558022951825, "process_cpu_ns": 6210888369, "pid": 34208, "io_mode": "shared-uring"}
+{"event": "kv_registered", "tier": "shared", "time_ns": 11558025530399, "process_cpu_ns": 6213503494, "pid": 34208}
+{"event": "hit", "tier": "shared", "time_ns": 11558708951555, "process_cpu_ns": 6475704815, "pid": 34208, "request_id": "cmpl-8d4b384870e3a336-0-8563e687", "tokens": 512, "blocks_checked": 0}
+{"event": "hit", "tier": "shared", "time_ns": 11559202380422, "process_cpu_ns": 6552779082, "pid": 34208, "request_id": "cmpl-8d549c4753de78b6-0-90a432fa", "tokens": 512, "blocks_checked": 0}

@@ -1,0 +1,2 @@
+$ ../build-full/bin/kvf-cache-service --backend uring --transport rdma --target ../output/raw/rdma-unavailable.bin --listen 127.0.0.1:0
+cache RDMA unavailable: no IB/RoCE devices

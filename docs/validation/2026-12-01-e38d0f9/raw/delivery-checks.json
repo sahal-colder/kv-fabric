@@ -1,0 +1,14 @@
+{
+  "report_links_verified": 32,
+  "performance_csv_rows": 180,
+  "expected_nonzero_experiments": [
+    "default-service-backend-probe",
+    "nano-evidence-cpu",
+    "rdma-service-probe",
+    "supplemental-cross-device-exact",
+    "vllm-faults"
+  ],
+  "source_head": "e38d0f96fde24875066dc17f8cad26b1a3b9ad5e",
+  "source_status": "",
+  "all_validation_services_stopped": true
+}

@@ -1,0 +1,12 @@
+{
+  "executable": "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3",
+  "version": "3.12.15 (main, Oct 13 2026, 16:52:04) [GCC 15.3.0]",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.20.2",
+    "pytest": "9.1.1",
+    "vllm": null,
+    "nanovllm": null,
+    "triton": "3.6.0"
+  }
+}

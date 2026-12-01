@@ -1,0 +1,8 @@
+$ ['bash', '-c', 'rdma link show; ibv_devices; ls -la /sys/class/infiniband; ls -l /dev/infiniband']
+exit=2
+    device          	   node GUID
+    ------          	----------------
+总计 0
+drwxr-xr-x  2 root root 0 Dec  1 12:58 .
+drwxr-xr-x 91 root root 0 Dec  1 09:47 ..
+ls: 无法访问 '/dev/infiniband': 没有那个文件或目录

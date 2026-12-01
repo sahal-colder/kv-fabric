@@ -1,0 +1,7 @@
+{
+  "requests": 180,
+  "identical_prompt_groups": 30,
+  "six_comparisons_per_prompt": true,
+  "all_output_ids_identical_across_modes_and_backends": true,
+  "samples_per_mode_backend": 30
+}

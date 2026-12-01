@@ -1,0 +1,2 @@
+$ ../build-default/bin/kvf-cache-service --backend uring --target ../output/raw/default-uring-probe.bin --listen 127.0.0.1:0
+MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=16

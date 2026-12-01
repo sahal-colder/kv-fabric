@@ -1,0 +1,810 @@
+{
+  "mode": "shared",
+  "round": 1,
+  "backend": "spdk",
+  "n": 15,
+  "wall_s": 5.989364678,
+  "req_s": 2.504439252980815,
+  "sources": {
+    "local_cache_hit": 0,
+    "external_kv_transfer": 3840,
+    "local_compute": 3855
+  },
+  "service_before": {
+    "boot": "5823785977804b50a80abd149841fe0a",
+    "backend": "spdk",
+    "page_bytes": 589824,
+    "capacity_pages": 903,
+    "event_mode": 0,
+    "shards": 8,
+    "io_workers": 8,
+    "write_workers": 4,
+    "queue_capacity": 32,
+    "queued": 0,
+    "active": 0,
+    "max_active": 1,
+    "read_pages": 48,
+    "misses": 0,
+    "written_pages": 64,
+    "reused_pages": 0,
+    "evictions": 0,
+    "crc_failures": 0,
+    "io_failures": 0,
+    "rejected": 0,
+    "quota_rejected": 0,
+    "completed": 14,
+    "queue_ns": 334963,
+    "read_requests": 6,
+    "write_requests": 8,
+    "io_ns": 56591681,
+    "crc_ns": 4085320,
+    "host_copy_ns": 8064664,
+    "connections": 20,
+    "rpc_count": 27,
+    "receive_ns": 12980742,
+    "send_ns": 7542774,
+    "cpu_ms": 73611.563,
+    "uptime_ms": 73487.512
+  },
+  "service_after": {
+    "boot": "5823785977804b50a80abd149841fe0a",
+    "backend": "spdk",
+    "page_bytes": 589824,
+    "capacity_pages": 903,
+    "event_mode": 0,
+    "shards": 8,
+    "io_workers": 8,
+    "write_workers": 4,
+    "queue_capacity": 32,
+    "queued": 0,
+    "active": 0,
+    "max_active": 1,
+    "read_pages": 288,
+    "misses": 0,
+    "written_pages": 304,
+    "reused_pages": 0,
+    "evictions": 0,
+    "crc_failures": 0,
+    "io_failures": 0,
+    "rejected": 0,
+    "quota_rejected": 0,
+    "completed": 74,
+    "queue_ns": 2066831,
+    "read_requests": 36,
+    "write_requests": 38,
+    "io_ns": 287018741,
+    "crc_ns": 21704616,
+    "host_copy_ns": 31978778,
+    "connections": 66,
+    "rpc_count": 103,
+    "receive_ns": 52724165,
+    "send_ns": 40654590,
+    "cpu_ms": 79700.967,
+    "uptime_ms": 79477.402
+  },
+  "read_payload_bytes": 141557760,
+  "written_payload_bytes": 141557760,
+  "reused_put_payload_bytes": 0,
+  "events": [
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11995621331911,
+      "process_cpu_ns": 8858267923,
+      "pid": 36824,
+      "request_id": "cmpl-abe38c9424b41c11-0-b5db57fb",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11995636980071,
+      "process_cpu_ns": 8872096269,
+      "pid": 36824,
+      "request_id": "cmpl-abe38c9424b41c11-0-b5db57fb",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11995730462422,
+      "process_cpu_ns": 8983041653,
+      "pid": 36824,
+      "request_id": "cmpl-abe38c9424b41c11-0-b5db57fb",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11995734599755,
+      "process_cpu_ns": 8988979595,
+      "pid": 36824,
+      "request_id": "cmpl-abe38c9424b41c11-0-b5db57fb",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11995734726319,
+      "process_cpu_ns": 8989146118,
+      "pid": 36824,
+      "request_id": "cmpl-abe38c9424b41c11-0-b5db57fb",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11996019726345,
+      "process_cpu_ns": 9079663459,
+      "pid": 36824,
+      "request_id": "cmpl-a19607aece133a9a-0-9d66795b",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11996035473577,
+      "process_cpu_ns": 9093544800,
+      "pid": 36824,
+      "request_id": "cmpl-a19607aece133a9a-0-9d66795b",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11996127995781,
+      "process_cpu_ns": 9203650862,
+      "pid": 36824,
+      "request_id": "cmpl-a19607aece133a9a-0-9d66795b",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11996132162783,
+      "process_cpu_ns": 9208241500,
+      "pid": 36824,
+      "request_id": "cmpl-a19607aece133a9a-0-9d66795b",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11996132203767,
+      "process_cpu_ns": 9208281505,
+      "pid": 36824,
+      "request_id": "cmpl-a19607aece133a9a-0-9d66795b",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11996419499377,
+      "process_cpu_ns": 9296415488,
+      "pid": 36824,
+      "request_id": "cmpl-b4cd1477ba38de62-0-a57ab7c7",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11996435246126,
+      "process_cpu_ns": 9310216453,
+      "pid": 36824,
+      "request_id": "cmpl-b4cd1477ba38de62-0-a57ab7c7",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11996521844728,
+      "process_cpu_ns": 9414650518,
+      "pid": 36824,
+      "request_id": "cmpl-b4cd1477ba38de62-0-a57ab7c7",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11996526736969,
+      "process_cpu_ns": 9420125689,
+      "pid": 36824,
+      "request_id": "cmpl-b4cd1477ba38de62-0-a57ab7c7",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11996526773592,
+      "process_cpu_ns": 9420912157,
+      "pid": 36824,
+      "request_id": "cmpl-b4cd1477ba38de62-0-a57ab7c7",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11996821085809,
+      "process_cpu_ns": 9510896035,
+      "pid": 36824,
+      "request_id": "cmpl-88efa2081f71fd91-0-a84d2943",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11996836978454,
+      "process_cpu_ns": 9524933701,
+      "pid": 36824,
+      "request_id": "cmpl-88efa2081f71fd91-0-a84d2943",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11996924146727,
+      "process_cpu_ns": 9628579700,
+      "pid": 36824,
+      "request_id": "cmpl-88efa2081f71fd91-0-a84d2943",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11996928318316,
+      "process_cpu_ns": 9633948246,
+      "pid": 36824,
+      "request_id": "cmpl-88efa2081f71fd91-0-a84d2943",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11996928408917,
+      "process_cpu_ns": 9634049357,
+      "pid": 36824,
+      "request_id": "cmpl-88efa2081f71fd91-0-a84d2943",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11997217541950,
+      "process_cpu_ns": 9723973548,
+      "pid": 36824,
+      "request_id": "cmpl-9017a828039327ba-0-bc1d0c42",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11997233320606,
+      "process_cpu_ns": 9737778082,
+      "pid": 36824,
+      "request_id": "cmpl-9017a828039327ba-0-bc1d0c42",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11997328077297,
+      "process_cpu_ns": 9849441826,
+      "pid": 36824,
+      "request_id": "cmpl-9017a828039327ba-0-bc1d0c42",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11997333075229,
+      "process_cpu_ns": 9856112183,
+      "pid": 36824,
+      "request_id": "cmpl-9017a828039327ba-0-bc1d0c42",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11997333151719,
+      "process_cpu_ns": 9856187712,
+      "pid": 36824,
+      "request_id": "cmpl-9017a828039327ba-0-bc1d0c42",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11997620714347,
+      "process_cpu_ns": 9941234775,
+      "pid": 36824,
+      "request_id": "cmpl-97294b8542be8d6c-0-a0a14f2c",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11997637014347,
+      "process_cpu_ns": 9955649636,
+      "pid": 36824,
+      "request_id": "cmpl-97294b8542be8d6c-0-a0a14f2c",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11997727088970,
+      "process_cpu_ns": 10063607909,
+      "pid": 36824,
+      "request_id": "cmpl-97294b8542be8d6c-0-a0a14f2c",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11997731930045,
+      "process_cpu_ns": 10070970166,
+      "pid": 36824,
+      "request_id": "cmpl-97294b8542be8d6c-0-a0a14f2c",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11997732102992,
+      "process_cpu_ns": 10071227957,
+      "pid": 36824,
+      "request_id": "cmpl-97294b8542be8d6c-0-a0a14f2c",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11998022250090,
+      "process_cpu_ns": 10163231722,
+      "pid": 36824,
+      "request_id": "cmpl-8c2ee229912d29e3-0-aaf0a58e",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11998038433976,
+      "process_cpu_ns": 10177718868,
+      "pid": 36824,
+      "request_id": "cmpl-8c2ee229912d29e3-0-aaf0a58e",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11998128202490,
+      "process_cpu_ns": 10285427601,
+      "pid": 36824,
+      "request_id": "cmpl-8c2ee229912d29e3-0-aaf0a58e",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11998132686031,
+      "process_cpu_ns": 10291998616,
+      "pid": 36824,
+      "request_id": "cmpl-8c2ee229912d29e3-0-aaf0a58e",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11998132830017,
+      "process_cpu_ns": 10292183998,
+      "pid": 36824,
+      "request_id": "cmpl-8c2ee229912d29e3-0-aaf0a58e",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11998416474845,
+      "process_cpu_ns": 10380457271,
+      "pid": 36824,
+      "request_id": "cmpl-94b44b442108251e-0-9995da9f",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11998432483102,
+      "process_cpu_ns": 10394741212,
+      "pid": 36824,
+      "request_id": "cmpl-94b44b442108251e-0-9995da9f",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11998522824606,
+      "process_cpu_ns": 10510885868,
+      "pid": 36824,
+      "request_id": "cmpl-94b44b442108251e-0-9995da9f",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11998526406324,
+      "process_cpu_ns": 10515646379,
+      "pid": 36824,
+      "request_id": "cmpl-94b44b442108251e-0-9995da9f",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11998526472949,
+      "process_cpu_ns": 10515692438,
+      "pid": 36824,
+      "request_id": "cmpl-94b44b442108251e-0-9995da9f",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11998816679007,
+      "process_cpu_ns": 10607653831,
+      "pid": 36824,
+      "request_id": "cmpl-8a2383d3f0a72ea1-0-97e5a203",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11998832774582,
+      "process_cpu_ns": 10621940990,
+      "pid": 36824,
+      "request_id": "cmpl-8a2383d3f0a72ea1-0-97e5a203",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11998922818513,
+      "process_cpu_ns": 10730578120,
+      "pid": 36824,
+      "request_id": "cmpl-8a2383d3f0a72ea1-0-97e5a203",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11998926533869,
+      "process_cpu_ns": 10735640681,
+      "pid": 36824,
+      "request_id": "cmpl-8a2383d3f0a72ea1-0-97e5a203",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11998926585940,
+      "process_cpu_ns": 10735691105,
+      "pid": 36824,
+      "request_id": "cmpl-8a2383d3f0a72ea1-0-97e5a203",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11999217813917,
+      "process_cpu_ns": 10833141547,
+      "pid": 36824,
+      "request_id": "cmpl-b1c07f5cecb64bed-0-9fbdbf94",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11999233634947,
+      "process_cpu_ns": 10847016052,
+      "pid": 36824,
+      "request_id": "cmpl-b1c07f5cecb64bed-0-9fbdbf94",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11999324562569,
+      "process_cpu_ns": 10959513244,
+      "pid": 36824,
+      "request_id": "cmpl-b1c07f5cecb64bed-0-9fbdbf94",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11999329031026,
+      "process_cpu_ns": 10965107997,
+      "pid": 36824,
+      "request_id": "cmpl-b1c07f5cecb64bed-0-9fbdbf94",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11999329084167,
+      "process_cpu_ns": 10965160154,
+      "pid": 36824,
+      "request_id": "cmpl-b1c07f5cecb64bed-0-9fbdbf94",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 11999616536126,
+      "process_cpu_ns": 11058515803,
+      "pid": 36824,
+      "request_id": "cmpl-89ffee4d46ad3c41-0-9fad5338",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 11999632685389,
+      "process_cpu_ns": 11072723458,
+      "pid": 36824,
+      "request_id": "cmpl-89ffee4d46ad3c41-0-9fad5338",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11999723309681,
+      "process_cpu_ns": 11181190344,
+      "pid": 36824,
+      "request_id": "cmpl-89ffee4d46ad3c41-0-9fad5338",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 11999727737408,
+      "process_cpu_ns": 11186839833,
+      "pid": 36824,
+      "request_id": "cmpl-89ffee4d46ad3c41-0-9fad5338",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 11999727824363,
+      "process_cpu_ns": 11186940262,
+      "pid": 36824,
+      "request_id": "cmpl-89ffee4d46ad3c41-0-9fad5338",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 12000015941049,
+      "process_cpu_ns": 11275773862,
+      "pid": 36824,
+      "request_id": "cmpl-ba25a26add45345a-0-9d7da3f4",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 12000031990683,
+      "process_cpu_ns": 11289998167,
+      "pid": 36824,
+      "request_id": "cmpl-ba25a26add45345a-0-9d7da3f4",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12000122255466,
+      "process_cpu_ns": 11398081587,
+      "pid": 36824,
+      "request_id": "cmpl-ba25a26add45345a-0-9d7da3f4",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12000128590518,
+      "process_cpu_ns": 11405599574,
+      "pid": 36824,
+      "request_id": "cmpl-ba25a26add45345a-0-9d7da3f4",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 12000128634009,
+      "process_cpu_ns": 11405641970,
+      "pid": 36824,
+      "request_id": "cmpl-ba25a26add45345a-0-9d7da3f4",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 12000413321794,
+      "process_cpu_ns": 11491157855,
+      "pid": 36824,
+      "request_id": "cmpl-8f20d44ca079a729-0-a687b7d4",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 12000429510276,
+      "process_cpu_ns": 11505262373,
+      "pid": 36824,
+      "request_id": "cmpl-8f20d44ca079a729-0-a687b7d4",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12000522521001,
+      "process_cpu_ns": 11616216309,
+      "pid": 36824,
+      "request_id": "cmpl-8f20d44ca079a729-0-a687b7d4",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12000526891047,
+      "process_cpu_ns": 11621893779,
+      "pid": 36824,
+      "request_id": "cmpl-8f20d44ca079a729-0-a687b7d4",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 12000526952063,
+      "process_cpu_ns": 11621953970,
+      "pid": 36824,
+      "request_id": "cmpl-8f20d44ca079a729-0-a687b7d4",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 12000812229306,
+      "process_cpu_ns": 11707225213,
+      "pid": 36824,
+      "request_id": "cmpl-befeda2aa6150ee5-0-888faea3",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 12000827986753,
+      "process_cpu_ns": 11721012459,
+      "pid": 36824,
+      "request_id": "cmpl-befeda2aa6150ee5-0-888faea3",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12000915539103,
+      "process_cpu_ns": 11825018929,
+      "pid": 36824,
+      "request_id": "cmpl-befeda2aa6150ee5-0-888faea3",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12000919884149,
+      "process_cpu_ns": 11831182052,
+      "pid": 36824,
+      "request_id": "cmpl-befeda2aa6150ee5-0-888faea3",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 12000919954859,
+      "process_cpu_ns": 11831272575,
+      "pid": 36824,
+      "request_id": "cmpl-befeda2aa6150ee5-0-888faea3",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "hit",
+      "tier": "shared",
+      "time_ns": 12001211227273,
+      "process_cpu_ns": 11921236529,
+      "pid": 36824,
+      "request_id": "cmpl-8c98fa5f6fdc2554-0-b564f5a4",
+      "tokens": 256,
+      "blocks_checked": 0
+    },
+    {
+      "event": "save_queued",
+      "tier": "shared",
+      "time_ns": 12001227350159,
+      "process_cpu_ns": 11935351971,
+      "pid": 36824,
+      "request_id": "cmpl-8c98fa5f6fdc2554-0-b564f5a4",
+      "first": 16,
+      "tokens": 256
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12001318959817,
+      "process_cpu_ns": 12044470514,
+      "pid": 36824,
+      "request_id": "cmpl-8c98fa5f6fdc2554-0-b564f5a4",
+      "tokens": 128
+    },
+    {
+      "event": "stored",
+      "tier": "shared",
+      "time_ns": 12001322362503,
+      "process_cpu_ns": 12049080336,
+      "pid": 36824,
+      "request_id": "cmpl-8c98fa5f6fdc2554-0-b564f5a4",
+      "tokens": 128
+    },
+    {
+      "event": "save_complete",
+      "tier": "shared",
+      "time_ns": 12001322432633,
+      "process_cpu_ns": 12049168675,
+      "pid": 36824,
+      "request_id": "cmpl-8c98fa5f6fdc2554-0-b564f5a4",
+      "first": 16,
+      "tokens": 256
+    }
+  ]
+}

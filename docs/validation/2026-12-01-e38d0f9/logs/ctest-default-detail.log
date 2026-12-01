@@ -1,0 +1,282 @@
+Start testing: Dec 01 12:59 AWST
+----------------------------------------------------------
+4/17 Testing: graph
+4/17 Test: graph
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_graph"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"graph" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+graph ok
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"graph" end time: Dec 01 12:59 AWST
+"graph" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/17 Testing: tiered
+5/17 Test: tiered
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_tiered"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"tiered" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+tiered ok
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"tiered" end time: Dec 01 12:59 AWST
+"tiered" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/17 Testing: kv_cache
+6/17 Test: kv_cache
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_kv_cache"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"kv_cache" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+kv cache ok
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"kv_cache" end time: Dec 01 12:59 AWST
+"kv_cache" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/17 Testing: paged_kv
+7/17 Test: paged_kv
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_paged_kv"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"paged_kv" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+paged kv ok
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"paged_kv" end time: Dec 01 12:59 AWST
+"paged_kv" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/17 Testing: gpu_mock
+8/17 Test: gpu_mock
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_gpu_mock"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"gpu_mock" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+CUDA-disabled contract ok
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"gpu_mock" end time: Dec 01 12:59 AWST
+"gpu_mock" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/17 Testing: allocator_faults
+9/17 Test: allocator_faults
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_allocator_faults"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"allocator_faults" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+allocator metadata allocation failure recovery: 10 points PASS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"allocator_faults" end time: Dec 01 12:59 AWST
+"allocator_faults" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/17 Testing: device_boundaries_cpu
+10/17 Test: device_boundaries_cpu
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_device_boundaries"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"device_boundaries_cpu" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+device boundaries + 4 streams x 100 bidirectional copies: PASS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"device_boundaries_cpu" end time: Dec 01 12:59 AWST
+"device_boundaries_cpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/17 Testing: storage_audit
+11/17 Test: storage_audit
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_storage_audit"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"storage_audit" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=1
+MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=64
+migration rollback + replica preservation; lease retirement; direct boundaries/CRC: PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"storage_audit" end time: Dec 01 12:59 AWST
+"storage_audit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/17 Testing: migration_parallel
+12/17 Test: migration_parallel
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_migration_parallel"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"migration_parallel" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"migration_parallel" end time: Dec 01 12:59 AWST
+"migration_parallel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+1/17 Testing: kvf_protocol
+1/17 Test: kvf_protocol
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_kvf_protocol"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/control
+"kvf_protocol" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+KV-Fabric protocol: PASS
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"kvf_protocol" end time: Dec 01 12:59 AWST
+"kvf_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/17 Testing: direct_io_cpu
+14/17 Test: direct_io_cpu
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_direct_io"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"direct_io_cpu" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=2
+observed file mode: direct-posix
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"direct_io_cpu" end time: Dec 01 12:59 AWST
+"direct_io_cpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/17 Testing: nano_tcp_inference_reactor
+15/17 Test: nano_tcp_inference_reactor
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_tcp_inference.py" "--cli" "/home/wty/kvf-validation-20261201-1300/build-default/bin/nanovllm" "--cli" "/home/wty/kvf-validation-20261201-1300/build-default/bin/miniinfer" "--backend" "reactor"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/nanovllm
+"nano_tcp_inference_reactor" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+nanovllm/reactor: framing, streaming and KV reuse passed
+miniinfer/reactor: framing, streaming and KV reuse passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"nano_tcp_inference_reactor" end time: Dec 01 12:59 AWST
+"nano_tcp_inference_reactor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/17 Testing: migration_direct_backpressure
+13/17 Test: migration_direct_backpressure
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_migration_direct"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"migration_direct_backpressure" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+MiniInfer SSD: statfs=0xef53 mode=direct-posix slots=1
+256-page parallel batch, actual running=4, CRC/version/lease: PASS
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"migration_direct_backpressure" end time: Dec 01 12:59 AWST
+"migration_direct_backpressure" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/17 Testing: nano_tcp_inference_proactor
+17/17 Test: nano_tcp_inference_proactor
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_tcp_inference.py" "--cli" "/home/wty/kvf-validation-20261201-1300/build-default/bin/nanovllm" "--cli" "/home/wty/kvf-validation-20261201-1300/build-default/bin/miniinfer" "--backend" "proactor"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/nanovllm
+"nano_tcp_inference_proactor" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+nanovllm/proactor: framing, streaming and KV reuse passed
+miniinfer/proactor: framing, streaming and KV reuse passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"nano_tcp_inference_proactor" end time: Dec 01 12:59 AWST
+"nano_tcp_inference_proactor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/17 Testing: pool
+3/17 Test: pool
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_pool"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/worker
+"pool" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+pool ok
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"pool" end time: Dec 01 12:59 AWST
+"pool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/17 Testing: nano_tcp_inference_ntyco
+16/17 Test: nano_tcp_inference_ntyco
+Command: "/home/wty/Documents/Codex/2026-10-26/python-office-python-conda-cuda-cpu/.conda-envs/unified/bin/python3.1" "/home/wty/kvf-validation-20261201-1300/source/tests/nanovllm/test_tcp_inference.py" "--cli" "/home/wty/kvf-validation-20261201-1300/build-default/bin/nanovllm" "--cli" "/home/wty/kvf-validation-20261201-1300/build-default/bin/miniinfer" "--backend" "ntyco"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/nanovllm
+"nano_tcp_inference_ntyco" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+nanovllm/ntyco: framing, streaming and KV reuse passed
+miniinfer/ntyco: framing, streaming and KV reuse passed
+<end of output>
+Test time =   0.55 sec
+----------------------------------------------------------
+Test Passed.
+"nano_tcp_inference_ntyco" end time: Dec 01 12:59 AWST
+"nano_tcp_inference_ntyco" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/17 Testing: kvf_directory
+2/17 Test: kvf_directory
+Command: "/home/wty/kvf-validation-20261201-1300/build-default/bin/test_kvf_directory"
+Directory: /home/wty/kvf-validation-20261201-1300/build-default/src/control
+"kvf_directory" start time: Dec 01 12:59 AWST
+Output:
+----------------------------------------------------------
+KV-Fabric directory and control RPC: PASS
+<end of output>
+Test time =   0.68 sec
+----------------------------------------------------------
+Test Passed.
+"kvf_directory" end time: Dec 01 12:59 AWST
+"kvf_directory" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 01 12:59 AWST

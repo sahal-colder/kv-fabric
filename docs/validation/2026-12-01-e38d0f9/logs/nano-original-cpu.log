@@ -1,0 +1,2 @@
+$ python3 tests/nanovllm/test_shared_inference.py --service ../build-full/bin/kvf-cache-service --worker ../build-full/bin/test_nano_remote_worker --device cpu
+shared cache: cpu/tcp, 5 exact pages after publisher exit, misses and fallback passed

@@ -1,0 +1,39 @@
+$ python3 ../output/repro/summarize.py
+{
+  "registered_tests": {
+    "ctest-default": {
+      "PASS": 17,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "ctest-full": {
+      "PASS": 49,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "pytest-audit": {
+      "PASS": 25,
+      "FAIL": 0,
+      "SKIP": 0
+    }
+  },
+  "performance_rows": 180,
+  "trace_counts": {
+    "uring": {
+      "io_uring_setup": 6,
+      "io_uring_register": 15,
+      "io_uring_enter": 2215,
+      "io_setup": 0,
+      "io_submit": 0,
+      "io_getevents": 0
+    },
+    "spdk_aio": {
+      "io_uring_setup": 3,
+      "io_uring_register": 3,
+      "io_uring_enter": 0,
+      "io_setup": 6,
+      "io_submit": 1446,
+      "io_getevents": 0
+    }
+  }
+}

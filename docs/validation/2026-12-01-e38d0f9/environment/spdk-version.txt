@@ -1,0 +1,3 @@
+$ ['bash', '-c', 'PKG_CONFIG_PATH=/opt/spdk/lib/pkgconfig pkg-config --modversion spdk_event']
+exit=0
+16.0

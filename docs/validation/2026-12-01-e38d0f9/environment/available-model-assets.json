@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/home/wty/Infra/.kvfabric-local/native-linux-final/20261125T153218+0800/models/Qwen2.5-3B-Instruct/config.json",
+    "bytes": 661
+  },
+  {
+    "path": "/home/wty/Infra/.kvfabric-local/native-linux-final/20261125T153218+0800/models/Qwen2.5-3B-Instruct/model-00001-of-00002.safetensors",
+    "bytes": 3968658944
+  },
+  {
+    "path": "/home/wty/Infra/.kvfabric-local/native-linux-final/20261125T153218+0800/models/Qwen2.5-3B-Instruct/model-00002-of-00002.safetensors",
+    "bytes": 2203268048
+  },
+  {
+    "path": "/home/wty/Infra/.kvfabric-local/shared-kv/tiny-llama/config.json",
+    "bytes": 716
+  },
+  {
+    "path": "/home/wty/Infra/.kvfabric-local/shared-kv/tiny-llama/model.safetensors",
+    "bytes": 1708696
+  },
+  {
+    "path": "/home/wty/models/Qwen3-0.6B/config.json",
+    "bytes": 726
+  },
+  {
+    "path": "/home/wty/models/Qwen3-0.6B/model.safetensors",
+    "bytes": 1503300328
+  }
+]
