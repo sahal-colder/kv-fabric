@@ -1,0 +1,16 @@
+{
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "executable": "/usr/bin/python3",
+  "vllm_file": "/home/wty/.local/lib/python3.10/site-packages/vllm/__init__.py",
+  "versions": {
+    "vllm": "0.31.0",
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "nvtx": "0.2.15",
+    "numpy": "2.2.6",
+    "psutil": "7.2.2"
+  },
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vllm_launcher_sha256": "5f96b9324e1df36d2c93e62485ca3809d09cf01a77fad1c9bb26e83fb517920c"
+}

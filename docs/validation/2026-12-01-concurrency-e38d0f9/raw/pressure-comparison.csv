@@ -1,0 +1,5 @@
+config,client32_req_s,client64_req_s,gain_fraction,client32_ttft_p95_ms,client64_ttft_p95_ms,throughput_winner,knee_95pct_concurrency,runner_max_num_seqs,interpretation
+rdma-uring,12.001615098786921,12.122622971531735,0.010082632358126897,2149.013887,4842.262393,64,32,32,offered HTTP concurrency; runner remains32; finite512-request fill/drain window; no universal optimum claim
+tcp-spdk,11.977042900560491,12.15446304201852,0.01481335108599513,2023.849894,4809.131744,64,32,32,offered HTTP concurrency; runner remains32; finite512-request fill/drain window; no universal optimum claim
+rdma-spdk,11.956048743866669,12.020552634399714,0.005395084271978545,2170.477537,4910.591727,64,32,32,offered HTTP concurrency; runner remains32; finite512-request fill/drain window; no universal optimum claim
+tcp-uring,12.026107132949004,12.194340732967824,0.013989032207928354,2006.816121,4768.793106,64,32,32,offered HTTP concurrency; runner remains32; finite512-request fill/drain window; no universal optimum claim

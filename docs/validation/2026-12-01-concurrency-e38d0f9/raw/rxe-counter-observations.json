@@ -1,0 +1,128 @@
+[
+  {
+    "counter": "completer_retry_err",
+    "increment": 1,
+    "interval_utc": [
+      "2026-12-01T10:35:17.625277+00:00",
+      "2026-12-01T10:35:19.645269+00:00"
+    ],
+    "nearby_result_files": [
+      {
+        "path": "raw/pressure-rdma-uring/round1-shared/c32/result.json",
+        "result_write_utc": "2026-12-01T10:35:12.123353+00:00",
+        "seconds_to_sample": -7.521915435791016
+      },
+      {
+        "path": "raw/pressure-rdma-uring/round1-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:35:44.783033+00:00",
+        "seconds_to_sample": 25.13776421546936
+      }
+    ],
+    "interpretation": "2-second counter observation window; nearby result file times do not identify the RPC or prove cause; may include warmup/teardown"
+  },
+  {
+    "counter": "completer_retry_err",
+    "increment": 1,
+    "interval_utc": [
+      "2026-12-01T10:35:23.682497+00:00",
+      "2026-12-01T10:35:25.703543+00:00"
+    ],
+    "nearby_result_files": [
+      {
+        "path": "raw/pressure-rdma-uring/round1-shared/c32/result.json",
+        "result_write_utc": "2026-12-01T10:35:12.123353+00:00",
+        "seconds_to_sample": -13.58018946647644
+      },
+      {
+        "path": "raw/pressure-rdma-uring/round1-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:35:44.783033+00:00",
+        "seconds_to_sample": 19.079490184783936
+      }
+    ],
+    "interpretation": "2-second counter observation window; nearby result file times do not identify the RPC or prove cause; may include warmup/teardown"
+  },
+  {
+    "counter": "completer_retry_err",
+    "increment": 1,
+    "interval_utc": [
+      "2026-12-01T10:36:22.291718+00:00",
+      "2026-12-01T10:36:24.310206+00:00"
+    ],
+    "nearby_result_files": [
+      {
+        "path": "raw/pressure-rdma-uring/round2-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:36:32.345567+00:00",
+        "seconds_to_sample": 8.03536057472229
+      },
+      {
+        "path": "raw/pressure-rdma-uring/round2-shared/c32/result.json",
+        "result_write_utc": "2026-12-01T10:37:00.218293+00:00",
+        "seconds_to_sample": 35.90808701515198
+      }
+    ],
+    "interpretation": "2-second counter observation window; nearby result file times do not identify the RPC or prove cause; may include warmup/teardown"
+  },
+  {
+    "counter": "completer_retry_err",
+    "increment": 1,
+    "interval_utc": [
+      "2026-12-01T10:40:35.085527+00:00",
+      "2026-12-01T10:40:37.108378+00:00"
+    ],
+    "nearby_result_files": [
+      {
+        "path": "raw/pressure-rdma-spdk/round1-shared/c32/result.json",
+        "result_write_utc": "2026-12-01T10:40:23.765296+00:00",
+        "seconds_to_sample": -13.343081951141357
+      },
+      {
+        "path": "raw/pressure-rdma-spdk/round1-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:40:56.604974+00:00",
+        "seconds_to_sample": 19.496595859527588
+      }
+    ],
+    "interpretation": "2-second counter observation window; nearby result file times do not identify the RPC or prove cause; may include warmup/teardown"
+  },
+  {
+    "counter": "completer_retry_err",
+    "increment": 1,
+    "interval_utc": [
+      "2026-12-01T10:41:23.635054+00:00",
+      "2026-12-01T10:41:25.657732+00:00"
+    ],
+    "nearby_result_files": [
+      {
+        "path": "raw/pressure-rdma-spdk/round2-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:41:45.485494+00:00",
+        "seconds_to_sample": 19.827762126922607
+      },
+      {
+        "path": "raw/pressure-rdma-spdk/round1-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:40:56.604974+00:00",
+        "seconds_to_sample": -29.05275821685791
+      }
+    ],
+    "interpretation": "2-second counter observation window; nearby result file times do not identify the RPC or prove cause; may include warmup/teardown"
+  },
+  {
+    "counter": "completer_retry_err",
+    "increment": 1,
+    "interval_utc": [
+      "2026-12-01T10:41:25.657732+00:00",
+      "2026-12-01T10:41:27.680256+00:00"
+    ],
+    "nearby_result_files": [
+      {
+        "path": "raw/pressure-rdma-spdk/round2-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:41:45.485494+00:00",
+        "seconds_to_sample": 17.805238246917725
+      },
+      {
+        "path": "raw/pressure-rdma-spdk/round1-shared/c64/result.json",
+        "result_write_utc": "2026-12-01T10:40:56.604974+00:00",
+        "seconds_to_sample": -31.075282096862793
+      }
+    ],
+    "interpretation": "2-second counter observation window; nearby result file times do not identify the RPC or prove cause; may include warmup/teardown"
+  }
+]

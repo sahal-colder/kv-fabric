@@ -1,0 +1,9 @@
+{
+  "criterion": "shared-hit QPS at32 exceeds16 by more than5%; recheck client32/64 with runner fixed32",
+  "selected": [
+    "rdma-uring",
+    "tcp-spdk",
+    "rdma-spdk",
+    "tcp-uring"
+  ]
+}

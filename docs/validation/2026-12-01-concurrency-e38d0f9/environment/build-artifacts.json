@@ -1,0 +1,14 @@
+{
+  "build/bin/kvf-cache-service": {
+    "bytes": 197496,
+    "sha256": "59f3014328dfc20df2a6575754dc1ec55f4e082640356925d150ba828ede6e79"
+  },
+  "build/src/integration/libkvf_vllm.so": {
+    "bytes": 1169904,
+    "sha256": "d1264454d3737c5fe2b5fc624b5e706f891e771a541831a989105767634f4924"
+  },
+  "build/CMakeCache.txt": {
+    "bytes": 64664,
+    "sha256": "578b9a7a92305f90247b2478d8dde1211dd0c90e3222372cdb348a4d51fdaf3d"
+  }
+}

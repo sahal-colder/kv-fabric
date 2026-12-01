@@ -1,0 +1,16 @@
+{
+  "formal_requests": 13056,
+  "formal_cells": 60,
+  "unique_prompts": 256,
+  "all_output_token_ids_match": true,
+  "smoke_requests_excluded": 192,
+  "samples_per_candidate_cell": 256,
+  "baseline_samples": 64,
+  "expected_hit_sources_verified": true,
+  "http_failures": 0,
+  "load_failures": 0,
+  "save_failures": 0,
+  "save_skipped_events": 1060,
+  "preemptions": 0.0,
+  "fresh_service_boots_verified": 120
+}

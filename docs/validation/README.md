@@ -2,6 +2,7 @@
 
 | 报告 | 固定被测提交 | 结果与范围 |
 |---|---|---|
+| [2026-12-01 并发性能补测](2026-12-01-concurrency-e38d0f9/REPORT.zh-CN.md) | `e38d0f9` | 512 MiB GPU/共享预算，1/4/8/16/32 三路径矩阵及 32/64 压力复核；请求吞吐和完整写回分别报告；同机 RXE / SPDK AIO |
 | [2026-12-01 RDMA 补测](2026-12-01-rdma-e38d0f9/REPORT.zh-CN.md) | `e38d0f9` | 同机 RXE RoCE v2，180 RDMA + 180 新测 TCP 请求，io_uring / SPDK AIO，全部输出 ID 一致；物理跨机 RDMA 未测 |
 | [2026-12-01 初次 TCP 验证](2026-12-01-e38d0f9/REPORT.zh-CN.md) | `e38d0f9` | 180 TCP 请求，单服务路径、发布者退出、坏页重算；该轮未配置 RDMA |
 

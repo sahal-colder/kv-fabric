@@ -1,0 +1,16 @@
+{
+  "first_utc": "2026-12-01T09:47:10.655892+00:00",
+  "last_utc": "2026-12-01T10:45:01.947798+00:00",
+  "samples": 1718,
+  "rxe_counter_delta": {
+    "sent_pkts": 87734759,
+    "rcvd_pkts": 87444611,
+    "rdma_sends": 32834,
+    "rdma_recvs": 5050895,
+    "send_err": 0,
+    "retry_exceeded_err": 0,
+    "completer_retry_err": 6
+  },
+  "gpu_memory_peak_mib": 7417.0,
+  "gpu_temperature_peak_c": 63.0
+}
