@@ -1,25 +1,13 @@
-# nano-vLLM C
+# MiniInfer 推理服务与共享缓存
 
-独立的 C 推理引擎，包含分词、调度、分页 KV、前缀复用、采样和模型加载。
-支持 legacy FP32 Llama 权重。从仓库根目录构建：
-
-```bash
-cmake -S . -B build-nano -DCMAKE_BUILD_TYPE=Release \
-  -DMINIINFER_WITH_KVFABRIC=OFF -DMINIINFER_BUILD_STORAGE=OFF -DMINIINFER_BUILD_INTEGRATION=OFF
-cmake --build build-nano -j
-./build-nano/bin/nanovllm /path/to/stories15M.bin -z /path/to/tokenizer.bin
-```
-
-用 `-DNANO_WITH_CUDA=ON` 构建 CUDA 版，再传 `--device cuda`。这个产品
-自带模型映射和默认缓冲区分配。`include/nanovllm/nv.h` 提供直接调用的引擎和
-KV 缓存 API。仓库根目录的 `miniinfer` 目标接入 MiniInfer Storage。
+MiniInfer 支持 legacy FP32 Llama 权重。CPU 和 CUDA 版本的构建方法见 [MiniInfer 构建说明](miniinfer.md#build-and-test)。
 
 ## TCP 推理服务（Linux）
 
-`nanovllm` 和 `miniinfer` 可用 `--tcp-listen` 启动 TCP 推理服务，并通过 `--tcp-backend reactor|proactor|ntyco` 选择网络后端。服务加载模型和词表并初始化后端后，输出 `READY <IPv4>:<port>`。
+`miniinfer` 可用 `--tcp-listen` 启动 TCP 推理服务，并通过 `--tcp-backend reactor|proactor|ntyco` 选择网络后端。服务加载模型和词表并初始化后端后，输出 `READY <IPv4>:<port>`。
 
 ```sh
-build-release/bin/nanovllm "$MODEL" -z "$TOKENIZER" \
+build-release/bin/miniinfer "$MODEL" -z "$TOKENIZER" \
   --tcp-listen 127.0.0.1:7000 --tcp-backend proactor -n 64
 ```
 
@@ -69,7 +57,7 @@ with socket.create_connection(('127.0.0.1', 7000)) as conn, conn.makefile('rb') 
 
 ## 跨 Worker 前缀复用
 
-`nanovllm` 和 `miniinfer` 通过 `--remote-kv` 访问 [共享缓存服务](SHARED-KV-SERVICE.md)。Worker 对相同模型、词表、KV 布局和租户计算相同页键。读取和写回在后台执行。Worker 退出前排空已排队的写回，缓存随后由常驻服务持有。
+`miniinfer` 通过 `--remote-kv` 访问 [共享缓存服务](SHARED-KV-SERVICE.md)。Worker 对相同模型、词表、KV 布局和租户计算相同页键。读取和写回在后台执行。Worker 退出前排空已排队的写回，缓存随后由常驻服务持有。
 
 | 选项 | 含义 |
 | --- | --- |
@@ -82,6 +70,6 @@ with socket.create_connection(('127.0.0.1', 7000)) as conn, conn.makefile('rb') 
 | `--kv-prefetch-timeout MS` | 缓存操作时间上限，默认 1000 毫秒 |
 | `--kv-publish-generated` | 允许写回已前向计算的完整生成页。默认只写 Prompt 页 |
 
-本地前缀缺页时，Worker 请求最长连续的外部前缀，并留最后一个 Prompt Token 用于生成 logits。服务未命中或不可用时继续本地 Prefill。Nano-VLLM 的 FP32 页会填充至 4 KiB 对齐，服务端 `--page-bytes` 应至少覆盖填充后的页大小。
+本地前缀缺页时，Worker 请求最长连续的外部前缀，并留最后一个 Prompt Token 用于生成 logits。服务未命中或不可用时继续本地 Prefill。MiniInfer 的 FP32 页会填充至 4 KiB 对齐，服务端 `--page-bytes` 应至少覆盖填充后的页大小。
 
-嵌入式引擎启用远程 KV 后，`nv_engine_step()` 等待远程页时可以返回零，用 `nv_engine_has_work()` 判断是否还有在途请求。端到端验证运行 `ctest -R nano_shared_inference`，测试检查发布者退出后的完整页、生成 ID 和实际 Prefill 计数。
+端到端验证运行 `ctest -R nano_shared_inference`，测试检查发布者退出后的完整页、生成 ID 和实际 Prefill 计数。

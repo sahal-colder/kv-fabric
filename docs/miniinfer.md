@@ -9,12 +9,12 @@ CPU, GPU and SSD backends through C APIs. CUDA inference requires the CUDA compi
 
 | Source | Output |
 | --- | --- |
-| [`src/nanovllm`](../src/nanovllm/) | `nanovllm` and its C inference library, with CPU and optional CUDA inference. |
+| [`src/nanovllm`](../src/nanovllm/) | Internal inference sources for the MiniInfer CLI and test worker. |
 | [`src/worker`](../src/worker/) | `libminiinfer_storage.a`, C headers and a storage demo. Includes CPU/CUDA pools, tiered KV, POSIX, io_uring and SPDK backends. |
 | [`src/integration`](../src/integration/) | `miniinfer` CLI using the inference sources and the MiniInfer storage APIs. |
 
-All targets build from the repository root. To build a single component, see
-[CPU storage](#standalone-storage) or [nano-vLLM](nanovllm.md).
+All targets build from the repository root. See [standalone storage](#standalone-storage)
+for a storage-only build and [MiniInfer serving](miniinfer-serving.md) for TCP inference.
 
 `NANO_WITH_CUDA=ON` enables the legacy optional inference kernels.
 `MINIINFER_WITH_CUDA=ON` enables the Storage product's C CUDA Runtime backend.
@@ -61,7 +61,7 @@ Build and test MiniInfer Storage by itself from the repository root.
 
 ```bash
 cmake -S . -B build-storage -DCMAKE_BUILD_TYPE=Debug \
-  -DMINIINFER_WITH_KVFABRIC=OFF -DMINIINFER_BUILD_NANOVLLM=OFF -DMINIINFER_BUILD_INTEGRATION=OFF
+  -DMINIINFER_WITH_KVFABRIC=OFF -DMINIINFER_BUILD_INTEGRATION=OFF
 cmake --build build-storage -j
 ./build-storage/bin/miniinfer_basic
 ctest --test-dir build-storage --output-on-failure
@@ -84,7 +84,7 @@ storage APIs and spill settings apply within the inference process.
 |---|---|
 | `MINIINFER_NANO_POOL` | `MINIINFER` (default) uses the preallocated host pool for CPU KV. `NANO` uses nano-vLLM's original contiguous arrays. Both keep the same paging and prefix policy. |
 | `MINIINFER_WITH_CUDA` | Builds the CUDA C Runtime transfer backend and the `cuda[:ID]` Worker device. |
-| `NANO_WITH_CUDA` | Enables the existing optional CUDA inference kernels for nano-vLLM and the integrated CLI. Default `OFF`. |
+| `NANO_WITH_CUDA` | Enables MiniInfer's optional CUDA inference kernels. Default `OFF`. |
 | `MINIINFER_SANITIZE` | Enables the same ASan and UBSan build as `KVF_SANITIZE`. On Linux ASan also supports LSan. |
 | `MINIINFER_NANO_CUDA_POOL` | `MINIINFER` (default) allocates weights, KV and workspace from one preallocated region. `DIRECT` allocates the same buffers individually with `cudaMalloc`. CUDA support is implemented in this repository. |
 | `MINIINFER_WITH_URING` | Enables legacy buffered io_uring and the fixed-buffer path for aligned file records. |

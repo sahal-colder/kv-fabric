@@ -20,7 +20,7 @@
 #endif
 
 void nv_fatal(const char *message) {
-    fprintf(stderr, "nanovllm: %s\n", message);
+    fprintf(stderr, "miniinfer: %s\n", message);
     exit(EXIT_FAILURE);
 }
 

@@ -2,38 +2,43 @@ set(MINIINFER_NANO_POOL "MINIINFER" CACHE STRING "Integrated host KV buffers: NA
 set_property(CACHE MINIINFER_NANO_POOL PROPERTY STRINGS NANO MINIINFER)
 set(MINIINFER_NANO_CUDA_POOL "MINIINFER" CACHE STRING "Integrated CUDA buffers: DIRECT or MINIINFER")
 set_property(CACHE MINIINFER_NANO_CUDA_POOL PROPERTY STRINGS DIRECT MINIINFER)
+option(MINIINFER_NANO_OPENMP "Use OpenMP in MiniInfer CPU kernels" OFF)
+option(MINIINFER_NANO_BLAS "Use OpenBLAS for CPU matrix-vector products when available" ON)
 
 set(NANO_DIR "${PROJECT_SOURCE_DIR}/src/nanovllm")
-# 集成目标用同一套推理源码直接接入存储库。
-add_executable(miniinfer
-    "${NANO_DIR}/main.c"
-    "${NANO_DIR}/cli.c"
+add_library(miniinfer_engine OBJECT
     "${NANO_DIR}/cache.c"
     "${NANO_DIR}/engine.c"
     "${NANO_DIR}/model.c"
     "${NANO_DIR}/sampler.c"
     "${NANO_DIR}/tokenizer.c"
     "${NANO_DIR}/nano_spill.c")
-target_compile_features(miniinfer PRIVATE c_std_11)
-target_include_directories(miniinfer PRIVATE "${PROJECT_SOURCE_DIR}/include/nanovllm")
-target_compile_definitions(miniinfer PRIVATE NANO_WITH_STORAGE=1)
+target_compile_features(miniinfer_engine PUBLIC c_std_11)
+target_include_directories(miniinfer_engine PUBLIC "${PROJECT_SOURCE_DIR}/include/nanovllm")
+target_compile_definitions(miniinfer_engine PUBLIC NANO_WITH_STORAGE=1)
+target_compile_options(miniinfer_engine PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-Wpedantic>)
+target_link_libraries(miniinfer_engine PUBLIC miniinfer_storage m)
+
+add_executable(miniinfer "${NANO_DIR}/main.c" "${NANO_DIR}/cli.c")
 target_compile_options(miniinfer PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-Wpedantic>)
-target_link_libraries(miniinfer PRIVATE miniinfer_storage m)
+target_link_libraries(miniinfer PRIVATE miniinfer_engine)
 
 if(TARGET nano_tcp_network)
     target_link_libraries(miniinfer PRIVATE nano_tcp_network)
 endif()
 
 if(TARGET KVFabric::kvfabric)
-    target_sources(miniinfer PRIVATE "${NANO_DIR}/nano_remote_kv.c")
-    target_compile_definitions(miniinfer PRIVATE NANO_WITH_REMOTE_KV=1)
-    target_link_libraries(miniinfer PRIVATE KVFabric::kvfabric)
+    target_sources(miniinfer_engine PRIVATE "${NANO_DIR}/nano_remote_kv.c")
+    target_compile_definitions(miniinfer_engine PUBLIC NANO_WITH_REMOTE_KV=1)
+    target_link_libraries(miniinfer_engine PUBLIC KVFabric::kvfabric)
 endif()
 
 if(NANO_WITH_CUDA)
-    target_sources(miniinfer PRIVATE "${NANO_DIR}/nano_cuda.cu")
-    target_compile_definitions(miniinfer PRIVATE NANO_WITH_CUDA=1)
-    set_target_properties(miniinfer PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+    target_sources(miniinfer_engine PRIVATE "${NANO_DIR}/nano_cuda.cu")
+    target_compile_definitions(miniinfer_engine PUBLIC NANO_WITH_CUDA=1)
+    set_target_properties(miniinfer_engine PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+    find_package(CUDAToolkit REQUIRED)
+    target_link_libraries(miniinfer_engine PUBLIC CUDA::cudart)
 endif()
 if(MINIINFER_NANO_BLAS)
     find_package(PkgConfig QUIET)
@@ -41,13 +46,13 @@ if(MINIINFER_NANO_BLAS)
         pkg_check_modules(OPENBLAS QUIET IMPORTED_TARGET openblas)
     endif()
     if(TARGET PkgConfig::OPENBLAS)
-        target_compile_definitions(miniinfer PRIVATE NV_USE_OPENBLAS=1)
-        target_link_libraries(miniinfer PRIVATE PkgConfig::OPENBLAS)
+        target_compile_definitions(miniinfer_engine PRIVATE NV_USE_OPENBLAS=1)
+        target_link_libraries(miniinfer_engine PRIVATE PkgConfig::OPENBLAS)
     endif()
 endif()
 if(MINIINFER_NANO_OPENMP)
     find_package(OpenMP REQUIRED COMPONENTS C)
-    target_link_libraries(miniinfer PRIVATE OpenMP::OpenMP_C)
+    target_link_libraries(miniinfer_engine PRIVATE OpenMP::OpenMP_C)
 endif()
 
 # 选择由 MiniInfer 内存池提供主机 KV 缓冲区。

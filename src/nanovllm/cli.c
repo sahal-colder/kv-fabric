@@ -37,8 +37,9 @@
 #define NV_DEFAULT_IDS 0
 #define NV_DEFAULT_IGNORE_EOS 0
 
-#ifdef NANO_WITH_STORAGE
 static const char cli_name[] = "miniinfer";
+
+#ifdef NANO_WITH_STORAGE
 /* 从集成 CLI 参数解析出的 SSD 后端配置。 */
 typedef struct {
     const char *ssd_mode;
@@ -49,9 +50,6 @@ typedef struct {
     int spdk_offset_set;
     mi_spdk_config spdk;
 } StorageOptions;
-
-#else
-static const char cli_name[] = "nanovllm";
 #endif
 
 static void usage(FILE *file) {
